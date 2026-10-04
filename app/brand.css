@@ -1,0 +1,55 @@
+/* Paleta del logo original: tinta azul, oro y superficies c?lidas. */
+:root { --brand-ink: #071522; --brand-gold: #d8b574; --brand-gold-text: #86602c; --brand-paper: #f7f5ef; --black: var(--brand-ink); --lighter-black: #263442; --gray: #626b73; --secondary-green: var(--brand-gold-text); }
+body { color: var(--brand-ink); background: var(--brand-paper); }
+.brand-logo { width: 250px; height: auto; flex: none; }
+.header-logo-image-wrapper._2 { width: auto; flex: none; }
+.brand-logo-footer { width: 380px; height: auto; }
+.footer-logo { width: auto; max-width: 100%; }
+.header-nav-container.is-new { padding: 8px 20px; }
+.brand-app-icon { display: grid; place-items: center; width: 100%; height: 100%; border-radius: 20%; background: #102333; color: #ead2a7; font-size: clamp(12px, 1.8vw, 26px); font-weight: 600; }
+.brand-panel { width: 100%; height: auto; }
+.brand-case-label { display: inline-block; color: #86602c; font-size: 11px; white-space: nowrap; }
+.review-card-container { min-height: 200px; }
+.text-block.reviewer-name { font-style: normal; }
+.brand-cta-note { display: block; padding: 18px; font-size: 14px; color: var(--brand-ink); }
+.qr-div-overflow { display: none !important; }
+.search-section { background-image: none; }
+.search-form-flex { border-color: #102333; }
+.search-popup-box { position: relative; }
+.brand-popup-close { position: absolute; right: 16px; top: 12px; background: transparent; color: #102333; font-size: 26px; }
+.brand-popup-action { margin: 20px auto 0; }
+.text-span-13, .orange-2, .blue-2, .green-2, .hc-hl { color: var(--brand-gold-text); }
+.hc-eyebrow { color: #715020; }
+.hc-lead { background: #fffdf8; }
+.lx-bubble-ico { background: #102333; color: #ead2a7; }
+.phone-screen_img { object-fit: contain; background: #f7f5ef; }
+:where(a, button, input, textarea, select):focus-visible { outline: 3px solid #a67b3c; outline-offset: 4px; }
+:where([id]) { scroll-margin-top: 110px; }
+.lx-screen { scroll-margin-top: 0; }
+@media (max-width: 991px) {
+ .brand-logo { width: 215px; height: auto; }
+ .header-nav-container.is-new { padding: 6px 16px; }
+}
+@media (max-width: 479px) {
+ .brand-logo { width: 180px; height: auto; }
+ .header-nav-container.is-new { padding: 6px 10px; }
+ .nav-buttons-desktop.is-mob .primary-btn { padding: 10px 12px; font-size: 13px; }
+ .tab-right-wrap { gap: 4px; }
+ .brand-logo-footer { width: 290px; height: auto; }
+}
+
+.h1-heading, .h2-heading.primary-green, .text-block-5, .button.primary-green { text-transform: none; }
+
+.hc-icon-home { background: #f0e6d3; }
+.hc-dot.a, .hc-bar-a { background: #d8b574; color: #39290f; }
+.hc-dot.c, .hc-bar-c { background: #acbac5; color: #102333; }
+.hc-svg-c { fill: #acbac5; }
+.hc-msg-ai { background: #f4eee3; }
+.video-float { background: #102333; padding-top: 32px; height: auto; }
+.video-float a { color: #f7f5ef; text-decoration: none; }
+.video-float .text-block-2, .video-float .text-block-3 { color: #f7f5ef; }
+.brand-float-close { position: absolute; top: 4px; right: 8px; background: transparent; color: #f7f5ef; font-size: 22px; }
+
+/* Hero: botones centrados bajo el texto */
+.hero-17-section .button-wrap.is-qr { display: flex; flex-direction: column; align-items: center; text-align: center; }
+.hero-17-section .hc-alt-cta { display: block; width: fit-content; margin: 14px auto 0; }
