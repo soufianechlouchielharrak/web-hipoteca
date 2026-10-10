@@ -6,7 +6,7 @@ export const SITE_NAME = "TuHipotecaFácil.es";
 export const RESPONSABLE = {
   nombre: process.env.SITE_LEGAL_NAME || "Soufiane Chlouchi El Harrak",
   nif: process.env.SITE_LEGAL_NIF || "55224937M",
-  domicilio: process.env.SITE_LEGAL_ADDRESS || "Carrer del Mas d'en Garrot, 25",
+  domicilio: process.env.SITE_LEGAL_ADDRESS || "Carrer del Mas d'en Garrot, 25, 43130 Tarragona (Tarragona)",
   email: process.env.SITE_CONTACT_EMAIL || "dauriainmobiliaria@gmail.com",
 };
 export const LEGAL_COMPLETO = Object.values(RESPONSABLE).every(Boolean);

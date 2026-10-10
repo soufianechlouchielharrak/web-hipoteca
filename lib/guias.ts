@@ -338,7 +338,7 @@ export const GUIAS = [
   {
     "fecha": "2026-10-11",
     "slug": "subrogacion-novacion-hipoteca",
-    "title": "Cambiar la hipoteca de banco o renegociarla: subrogación y novación",
+    "title": "Cambiar la hipoteca de banco: subrogación y novación",
     "short": "Subrogación y novación",
     "description": "Diferencias entre subrogación y novación de una hipoteca, cuándo tiene sentido cada una y qué revisar antes de cambiar las condiciones de tu préstamo.",
     "sections": [
@@ -396,7 +396,7 @@ export const GUIAS = [
   {
     "fecha": "2026-10-11",
     "slug": "hipoteca-en-pareja",
-    "title": "Comprar casa en pareja: cómo funciona una hipoteca con dos titulares",
+    "title": "Comprar casa en pareja: hipoteca con dos titulares",
     "short": "Hipoteca en pareja",
     "description": "Cómo calcula el banco la capacidad de una pareja, qué implica ser cotitular de una hipoteca y qué conviene acordar antes de comprar juntos.",
     "sections": [
@@ -509,6 +509,1398 @@ export const GUIAS = [
       {
         "label": "Banco de España: seguros hipotecarios",
         "url": "https://clientebancario.bde.es/pcb/es/menu-horizontal/productosservici/financiacion/hipotecas/guia-textual/primerospasoscon/Seguros_hipotecarios.html"
+      }
+    ]
+  },
+  {
+    "fecha": "2026-10-11",
+    "slug": "que-es-el-euribor",
+    "title": "Qué es el euríbor y cómo afecta a tu hipoteca variable",
+    "short": "Entiende el euríbor",
+    "description": "Qué es el euríbor, cómo se revisa una hipoteca variable, qué papel tiene el diferencial y cómo prepararte para subidas o bajadas del índice.",
+    "sections": [
+      {
+        "title": "Un índice de referencia, no un precio del banco",
+        "paragraphs": [
+          "El euríbor es un índice que refleja a qué tipo de interés se prestan dinero entre sí los bancos de la zona euro. Lo publica un organismo europeo, no tu banco, y se calcula a distintos plazos. En las hipotecas españolas el más habitual es el euríbor a doce meses.",
+          "Que el índice sea público tiene una consecuencia práctica: dos entidades distintas parten del mismo valor de referencia. Lo que cambia entre ofertas es el diferencial que añade cada una, las comisiones y las condiciones que acompañan al préstamo."
+        ]
+      },
+      {
+        "title": "Cómo se forma el tipo de una hipoteca variable",
+        "paragraphs": [
+          "El tipo de interés de una hipoteca variable se compone de dos partes: el índice de referencia y un diferencial fijo que pactas al firmar. Si el euríbor está en el 2,5 % y tu diferencial es del 0,9 %, el tipo aplicado en esa revisión sería del 3,4 %.",
+          "El diferencial no cambia durante la vida del préstamo salvo que lo renegocies, y por eso es la cifra que más conviene comparar entre entidades. A igualdad de índice, medio punto de diferencial supone una diferencia notable de intereses a lo largo de veinte o treinta años."
+        ]
+      },
+      {
+        "title": "Cada cuánto se revisa y qué ocurre con la cuota",
+        "paragraphs": [
+          "El contrato fija cada cuánto tiempo se recalcula el tipo, normalmente cada seis o doce meses. Entre revisiones, la cuota se mantiene. En la revisión se toma el valor del euríbor que indique el contrato y se recalcula la cuota con el capital pendiente y los años que quedan.",
+          "Si el índice sube, la cuota sube en la siguiente revisión; si baja, se reduce. Por eso quien tiene una hipoteca variable debería conocer su fecha de revisión y mantener un margen en su presupuesto mensual para absorber variaciones."
+        ]
+      },
+      {
+        "title": "Un ejemplo para medir el riesgo",
+        "paragraphs": [
+          "Imagina un préstamo de 150.000 euros a 25 años con un tipo total del 3 %: la cuota es de unos 711 euros. Si el tipo total sube al 4 % sobre el mismo capital y plazo, la cuota pasaría a rondar los 792 euros, unos 80 euros más al mes. Son cifras ilustrativas con un caso simplificado, no una previsión.",
+          "Haz siempre esta prueba de estrés antes de contratar: simula tu cuota con uno o dos puntos más de tipo y comprueba si tu presupuesto lo soportaría. La calculadora te permite cambiar el diferencial para ver ese escenario."
+        ]
+      },
+      {
+        "title": "Variable, fija o mixta: qué te conviene",
+        "paragraphs": [
+          "No existe una opción mejor en abstracto. Una hipoteca fija da certeza a cambio de un tipo inicial que suele ser distinto; una variable puede abaratar la cuota si el índice baja, pero te expone a subidas. La mixta combina un periodo fijo y otro variable.",
+          "La decisión depende de tu margen de ahorro mensual, de tu tolerancia al riesgo y de cuánto tiempo prevés mantener el préstamo. Compáralas con el mismo importe y plazo y revisa también la TAE y las condiciones de bonificación."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "Banco de España: guía de acceso al préstamo hipotecario",
+        "url": "https://www.bde.es/wbe/es/publicaciones/miscelanea/guia-de-acceso-al-prestamo-hipotecario.html"
+      },
+      {
+        "label": "Banco de España: hipoteca a tipo fijo o variable",
+        "url": "https://clientebancario.bde.es/pcb/es/menu-horizontal/productosservici/financiacion/hipotecas/guia-textual/primerospasoscon/Hipoteca_a_tipo_2ada24e53ab1d51.html"
+      },
+      {
+        "label": "BOE: Ley 5/2019, reguladora de los contratos de crédito inmobiliario",
+        "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2019-3814"
+      }
+    ]
+  },
+  {
+    "fecha": "2026-10-11",
+    "slug": "productos-vinculados-bonificaciones-hipoteca",
+    "title": "Productos vinculados y bonificaciones: cuándo compensan",
+    "short": "Vinculación y bonificaciones",
+    "description": "Qué son los productos vinculados a una hipoteca, cuánto bonifican realmente el tipo y cómo calcular si te compensa contratarlos.",
+    "sections": [
+      {
+        "title": "Qué es una bonificación",
+        "paragraphs": [
+          "Muchas entidades ofrecen un tipo de interés más bajo a cambio de que contrates otros productos con ellas: domiciliar la nómina, un seguro de hogar o de vida, un plan de pensiones o el uso de tarjetas. Esa rebaja se llama bonificación y los productos exigidos se llaman productos vinculados.",
+          "La clave es que la bonificación es una ventaja condicionada. Si dejas de cumplir los requisitos, el tipo puede subir en la siguiente revisión y tu cuota con él. Por eso hay que leer el detalle de cada condición, no solo el titular de la oferta."
+        ]
+      },
+      {
+        "title": "Lo que dice la normativa",
+        "paragraphs": [
+          "La ley de contratos de crédito inmobiliario distingue entre ofrecer un producto a cambio de una mejora en las condiciones y obligar a contratarlo. Las bonificaciones están permitidas siempre que se informe de forma clara y conste en los documentos precontractuales. En el caso de los seguros, la entidad debe aceptar una póliza alternativa que ofrezca prestaciones equivalentes.",
+          "Esto significa que puedes comparar el seguro que te propone el banco con el de otra aseguradora. Si el tuyo es equivalente, la entidad no debería rechazarlo para aplicarte la bonificación. Consulta la ficha de información precontractual para ver qué se exige exactamente."
+        ]
+      },
+      {
+        "title": "Cómo calcular si compensa",
+        "paragraphs": [
+          "Suma el coste anual de cada producto vinculado: primas de seguros, comisiones de mantenimiento o de tarjeta que se evitan o se pagan, aportaciones a un plan. Después calcula cuánto ahorras en intereses con el tipo bonificado frente al no bonificado.",
+          "Por ejemplo, en un préstamo de 200.000 euros, una bonificación de 0,5 puntos reduce los intereses del primer año en unos 1.000 euros. Si los productos que te piden cuestan 700 euros al año y no los necesitarías, el ahorro real es de 300 euros. Si cuestan 1.200 euros, la bonificación te sale cara."
+        ]
+      },
+      {
+        "title": "Riesgos a vigilar",
+        "paragraphs": [
+          "Revisa durante cuánto tiempo debes mantener los productos, qué ocurre si cambias de banco para cobrar la nómina y quién puede modificar las primas. Un seguro con una prima que sube cada año puede acabar anulando la ventaja.",
+          "Desconfía de las ofertas que presentan el tipo bonificado como si fuera el único. Pide siempre el tipo sin bonificaciones y la TAE en ambos escenarios para comparar con honestidad."
+        ]
+      },
+      {
+        "title": "Cómo comparar ofertas con distinta vinculación",
+        "paragraphs": [
+          "Pon las ofertas en una tabla con el mismo importe y plazo: tipo sin bonificar, tipo bonificado, coste anual de los productos y TAE. Así verás cuál es mejor sin que el nombre comercial te distraiga.",
+          "Una hipoteca algo más cara pero sin vinculaciones puede ser preferible si no quieres depender de una sola entidad. Si dudas, una broker puede ayudarte a ordenar las ofertas y entender sus condiciones."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "Banco de España: productos vinculados a la hipoteca",
+        "url": "https://clientebancario.bde.es/pcb/es/menu-horizontal/productosservici/financiacion/hipotecas/guia-textual/primerospasoscon/Productos_vincu_68ea24e53ab1d51.html"
+      },
+      {
+        "label": "Banco de España: seguros hipotecarios",
+        "url": "https://clientebancario.bde.es/pcb/es/menu-horizontal/productosservici/financiacion/hipotecas/guia-textual/primerospasoscon/Seguros_hipotecarios.html"
+      },
+      {
+        "label": "BOE: Ley 5/2019, reguladora de los contratos de crédito inmobiliario",
+        "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2019-3814"
+      }
+    ]
+  },
+  {
+    "fecha": "2026-10-11",
+    "slug": "tasacion-vivienda-hipoteca",
+    "title": "La tasación de la vivienda: qué es y cuánto te prestan",
+    "short": "Entiende la tasación",
+    "description": "Cómo funciona la tasación de una vivienda para una hipoteca, quién la paga, cuánto tiempo vale y qué hacer si sale por debajo del precio.",
+    "sections": [
+      {
+        "title": "Para qué sirve la tasación",
+        "paragraphs": [
+          "La tasación es la valoración oficial de la vivienda que encarga el banco para decidir cuánto dinero te presta. El préstamo no se calcula sobre el precio que pactas con el vendedor, sino sobre el menor entre ese precio y el valor tasado.",
+          "Esto tiene una consecuencia importante: si la tasación sale por debajo del precio de compra, tendrás que cubrir la diferencia con ahorros propios, además de la entrada que ya tenías prevista."
+        ]
+      },
+      {
+        "title": "Quién la hace y quién la paga",
+        "paragraphs": [
+          "La realiza una sociedad de tasación homologada y supervisada por el Banco de España, mediante una visita al inmueble. La tasación es un gasto que corresponde al cliente, a diferencia de otros gastos del préstamo que asume la entidad. Su importe depende del tipo de vivienda y de la sociedad.",
+          "Pregunta al banco si acepta la tasación de otra sociedad homologada, o una que ya tengas hecha, porque la normativa prevé que las entidades reconozcan las tasaciones de sociedades homologadas en condiciones normales. Pide siempre el informe completo: tienes derecho a conocerlo."
+        ]
+      },
+      {
+        "title": "Cuánto tiempo es válida",
+        "paragraphs": [
+          "El certificado de tasación tiene una validez limitada, de seis meses desde su fecha. Si el trámite se retrasa más allá de ese plazo, habrá que renovarla. Conviene coordinar los tiempos de arras, notaría y firma para evitar costes repetidos.",
+          "Tampoco conviene encargar la tasación antes de tener claro el resto del estudio. Primero confirma con el banco o con una broker que tu perfil es viable; después se tasa."
+        ]
+      },
+      {
+        "title": "Qué hacer si sale por debajo del precio",
+        "paragraphs": [
+          "Si el valor tasado es inferior al precio, tienes tres caminos: negociar con el vendedor una rebaja, aportar la diferencia con tus ahorros o buscar otra entidad que trabaje con otra sociedad de tasación. Las valoraciones pueden variar entre sociedades, aunque no siempre.",
+          "Un ejemplo: compras por 200.000 euros y la tasación es 185.000. Con una financiación máxima del 80 %, el banco prestaría 148.000 euros, no 160.000. Tu aportación sube de 40.000 a 52.000 euros, sin contar los gastos."
+        ]
+      },
+      {
+        "title": "Cómo prepararte",
+        "paragraphs": [
+          "Ten a mano la nota simple, la referencia catastral y el certificado de eficiencia energética, y facilita el acceso al técnico. Una vivienda ordenada y con la documentación al día evita incidencias.",
+          "Antes de firmar las arras, incluye una cláusula que condicione la compra a la concesión de la hipoteca por el importe que necesitas. Así, si la tasación no acompaña, no pierdes lo entregado."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "Banco de España: gastos asociados a la hipoteca",
+        "url": "https://clientebancario.bde.es/pcb/es/menu-horizontal/productosservici/financiacion/hipotecas/guia-textual/primerospasoscon/Gastos_asociados_a_la_hipoteca.html"
+      },
+      {
+        "label": "Banco de España: guía de acceso al préstamo hipotecario",
+        "url": "https://www.bde.es/wbe/es/publicaciones/miscelanea/guia-de-acceso-al-prestamo-hipotecario.html"
+      },
+      {
+        "label": "BOE: Ley 5/2019, reguladora de los contratos de crédito inmobiliario",
+        "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2019-3814"
+      }
+    ]
+  },
+  {
+    "fecha": "2026-10-11",
+    "slug": "nota-simple-registro-propiedad",
+    "title": "La nota simple: cómo leerla antes de comprar",
+    "short": "Lee la nota simple",
+    "description": "Qué es la nota simple del Registro de la Propiedad, qué datos debes revisar antes de comprar y qué cargas pueden complicar la operación.",
+    "sections": [
+      {
+        "title": "Qué es y dónde se pide",
+        "paragraphs": [
+          "La nota simple es un documento informativo del Registro de la Propiedad que resume la situación jurídica de un inmueble: quién es el propietario, cómo se describe la finca y qué cargas tiene. Puede solicitarla cualquier persona con un interés legítimo y se puede pedir por internet o en las oficinas del Registro.",
+          "No es una certificación con valor de garantía, pero sirve para tomar decisiones con información. Es imprescindible antes de firmar arras o comprometer dinero, y el banco también la pedirá para estudiar la operación."
+        ]
+      },
+      {
+        "title": "Qué debes comprobar primero",
+        "paragraphs": [
+          "Verifica que quien vende figura como titular y en qué porcentaje. Si hay varios propietarios, todos deben firmar. Comprueba que la descripción coincide con la vivienda real: superficie, planta, anejos como garaje o trastero y referencia catastral.",
+          "Si faltan anejos que el anuncio incluye, o la superficie registrada es muy distinta, pide explicaciones antes de seguir. Una discrepancia puede afectar al valor de tasación y a la propia inscripción de tu compra."
+        ]
+      },
+      {
+        "title": "Las cargas: lo que más importa",
+        "paragraphs": [
+          "En el apartado de cargas aparecen las hipotecas vigentes, los embargos, las servidumbres y otras limitaciones. Una hipoteca anterior no es un obstáculo si el vendedor la cancela en la firma con parte del precio, pero debe quedar organizado y por escrito.",
+          "Un embargo o una anotación preventiva sí exigen cautela: pueden impedir la venta o dejarla condicionada. En esos casos, consulta con un abogado o un gestor antes de entregar ninguna cantidad."
+        ]
+      },
+      {
+        "title": "Lo que la nota simple no te cuenta",
+        "paragraphs": [
+          "No informa de deudas con la comunidad de propietarios, del estado real de la vivienda ni de recibos pendientes como el IBI. Para eso debes pedir un certificado de la comunidad y los últimos recibos, y revisar el estado en la visita.",
+          "Tampoco sustituye a la comprobación de la situación urbanística o de la cédula de habitabilidad. Cada comunidad tiene sus requisitos, por lo que conviene preguntar en tu municipio."
+        ]
+      },
+      {
+        "title": "Cuándo actualizarla",
+        "paragraphs": [
+          "La información del Registro cambia, así que una nota simple vieja puede quedar desfasada. Pide una actualizada poco antes de firmar la escritura para confirmar que no han aparecido cargas nuevas.",
+          "Con la nota simple en la mano y tu presupuesto claro, el siguiente paso es comprobar con una calculadora o con una broker que la operación es viable para tu perfil."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "Banco de España: guía de acceso al préstamo hipotecario",
+        "url": "https://www.bde.es/wbe/es/publicaciones/miscelanea/guia-de-acceso-al-prestamo-hipotecario.html"
+      },
+      {
+        "label": "Banco de España: contratación de la hipoteca",
+        "url": "https://clientebancario.bde.es/pcb/es/menu-horizontal/productosservici/financiacion/hipotecas/guia-textual/primerospasoscon/Contratacion_de_la_hipoteca.html"
+      },
+      {
+        "label": "BOE: Código Civil",
+        "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1889-4763"
+      }
+    ]
+  },
+  {
+    "fecha": "2026-10-11",
+    "slug": "arras-contrato-reserva-compra",
+    "title": "Arras y contrato de reserva: cómo no perder dinero al comprar",
+    "short": "Arras y reserva",
+    "description": "Diferencia entre reserva, arras penitenciales y confirmatorias, qué pasa si desistes y qué cláusulas conviene incluir antes de firmar.",
+    "sections": [
+      {
+        "title": "Reserva y arras no son lo mismo",
+        "paragraphs": [
+          "Una reserva es una cantidad pequeña que se entrega para que el vendedor retire la vivienda del mercado durante unos días mientras se estudia la operación. Las arras son un compromiso más serio, con un importe mayor, que se firma en un contrato de arras antes de la escritura.",
+          "Conviene tener claro qué firmas y cuánto entregas, porque de esa diferencia depende lo que puedes perder si la operación no llega a buen puerto."
+        ]
+      },
+      {
+        "title": "Arras penitenciales: el supuesto más habitual",
+        "paragraphs": [
+          "Según el Código Civil, si no se pacta otra cosa, las arras se consideran penitenciales: permiten desistir del contrato perdiendo lo entregado si desiste el comprador, o devolviendo el doble si desiste el vendedor. Es una forma de salida pactada y con coste.",
+          "Es habitual fijar un importe en torno al diez por ciento del precio, pero no hay una cifra legal. Cuanto mayor sea, más pierdes si te echas atrás. Por eso no deberías firmar unas arras sin tener claro el estudio de tu hipoteca."
+        ]
+      },
+      {
+        "title": "Otros tipos de arras",
+        "paragraphs": [
+          "Las arras confirmatorias son una señal que se descuenta del precio y confirman el contrato: no permiten desistir sin consecuencias, y el incumplimiento puede llevar a exigir el cumplimiento o a reclamar daños. Las arras penales fijan una indemnización concreta si alguien incumple.",
+          "El contrato debe decir expresamente de qué tipo son. Si el texto es ambiguo, se interpreta con las reglas generales, y eso genera discusiones. Pide que se redacte con claridad."
+        ]
+      },
+      {
+        "title": "La cláusula que debes pedir: condición hipotecaria",
+        "paragraphs": [
+          "Si necesitas financiación, solicita que el contrato incluya una cláusula que supedite la compra a la concesión de la hipoteca por un importe y condiciones razonables. Si el banco la deniega en un plazo pactado, recuperas lo entregado.",
+          "Sin esa cláusula, una denegación no te exime de las consecuencias del contrato. Por eso conviene saber, antes de las arras, si tu perfil es viable, con una pre-simulación realista."
+        ]
+      },
+      {
+        "title": "Qué revisar antes de firmar",
+        "paragraphs": [
+          "Comprueba la nota simple, la identidad del vendedor, el estado de cargas y el plazo hasta la escritura. Verifica quién asume cada gasto y qué ocurre si el vendedor no puede cancelar su hipoteca anterior.",
+          "Si tienes dudas, consulta con un abogado o un profesional inmobiliario antes de entregar dinero. Un contrato de arras bien redactado cuesta poco frente al coste de un error."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "BOE: Código Civil",
+        "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1889-4763"
+      },
+      {
+        "label": "Banco de España: guía de acceso al préstamo hipotecario",
+        "url": "https://www.bde.es/wbe/es/publicaciones/miscelanea/guia-de-acceso-al-prestamo-hipotecario.html"
+      },
+      {
+        "label": "BOE: Ley 5/2019, reguladora de los contratos de crédito inmobiliario",
+        "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2019-3814"
+      }
+    ]
+  },
+  {
+    "fecha": "2026-10-11",
+    "slug": "impuestos-compra-vivienda-itp-iva-ajd",
+    "title": "Impuestos al comprar vivienda: ITP, IVA y AJD",
+    "short": "Impuestos de la compra",
+    "description": "Qué impuestos pagas al comprar una vivienda nueva o de segunda mano, cómo varían por comunidad y cuándo hay que pagarlos.",
+    "sections": [
+      {
+        "title": "Segunda mano y obra nueva se gravan distinto",
+        "paragraphs": [
+          "Si compras una vivienda usada a un particular, pagas el Impuesto de Transmisiones Patrimoniales (ITP), que gestionan las comunidades autónomas. Si compras una vivienda nueva a un promotor, pagas IVA y el Impuesto de Actos Jurídicos Documentados (AJD).",
+          "No son acumulables entre sí: el ITP sustituye al IVA en la segunda mano. Por eso la primera pregunta para calcular tu presupuesto es qué tipo de vivienda quieres comprar."
+        ]
+      },
+      {
+        "title": "ITP: un porcentaje que depende del territorio",
+        "paragraphs": [
+          "El tipo del ITP lo fija cada comunidad autónoma y suele moverse entre cifras cercanas al 4 % y el 10 %, con tipos reducidos para determinados colectivos, como jóvenes, familias numerosas o personas con discapacidad, según el territorio. Canarias aplica su propio impuesto.",
+          "Sobre una vivienda de 200.000 euros, la diferencia entre un 6 % y un 10 % son 8.000 euros. Comprueba el tipo vigente y los requisitos de bonificación en la web de la Agencia Tributaria de tu comunidad antes de dar nada por hecho."
+        ]
+      },
+      {
+        "title": "IVA y AJD en obra nueva",
+        "paragraphs": [
+          "En la compra de una vivienda nueva, el IVA aplicable es en general del 10 % sobre el precio, y el AJD lo fija también cada comunidad, normalmente entre el 0,5 % y el 1,5 %. En Canarias, Ceuta y Melilla rigen otros impuestos indirectos.",
+          "Los garajes y trasteros pueden tener un tratamiento distinto según estén o no vinculados a la vivienda. Pide al promotor el desglose y confirma qué tipo se aplica a cada elemento."
+        ]
+      },
+      {
+        "title": "Qué impuestos paga el banco y cuáles tú",
+        "paragraphs": [
+          "El AJD de la escritura de la hipoteca lo asume el banco desde la ley de contratos de crédito inmobiliario, igual que la notaría, el registro y la gestoría del préstamo. El impuesto de la compraventa, en cambio, lo pagas tú, el comprador.",
+          "La plusvalía municipal, por su parte, corresponde por defecto al vendedor, aunque puede pactarse otra cosa. Revisa quién la asume en el contrato."
+        ]
+      },
+      {
+        "title": "Plazos y cómo prepararlo",
+        "paragraphs": [
+          "El impuesto de la compra suele liquidarse en los treinta días hábiles siguientes a la firma, y la gestoría o notaría suele encargarse del trámite. Ten ese dinero disponible desde el principio, porque no lo cubre la hipoteca.",
+          "Las cifras de esta guía son de referencia. Confirma tipos y requisitos en la administración tributaria correspondiente, ya que cambian con frecuencia."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "Banco de España: gastos asociados a la hipoteca",
+        "url": "https://clientebancario.bde.es/pcb/es/menu-horizontal/productosservici/financiacion/hipotecas/guia-textual/primerospasoscon/Gastos_asociados_a_la_hipoteca.html"
+      },
+      {
+        "label": "Banco de España: guía de acceso al préstamo hipotecario",
+        "url": "https://www.bde.es/wbe/es/publicaciones/miscelanea/guia-de-acceso-al-prestamo-hipotecario.html"
+      },
+      {
+        "label": "BOE: Ley 5/2019, reguladora de los contratos de crédito inmobiliario",
+        "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2019-3814"
+      }
+    ]
+  },
+  {
+    "fecha": "2026-10-11",
+    "slug": "hipoteca-obra-nueva",
+    "title": "Comprar vivienda de obra nueva con hipoteca: qué comprobar",
+    "short": "Hipoteca en obra nueva",
+    "description": "Cómo funciona comprar sobre plano o recién construido: pagos a cuenta, garantías, subrogación de la hipoteca del promotor y documentos clave.",
+    "sections": [
+      {
+        "title": "Sobre plano o terminada",
+        "paragraphs": [
+          "Puedes comprar una vivienda ya construida o sobre plano, cuando todavía no existe. En el segundo caso pagas cantidades a cuenta durante la obra y la escritura se firma al entregar las llaves. Entre la reserva y la entrega pueden pasar uno o dos años.",
+          "Ese plazo es un factor clave para la hipoteca: la oferta que consigas hoy puede caducar y tu situación laboral o los tipos pueden cambiar antes de la firma. Planifícalo y pregunta a tu banco o a tu broker por los plazos."
+        ]
+      },
+      {
+        "title": "Las cantidades que adelantas deben estar garantizadas",
+        "paragraphs": [
+          "La normativa de edificación obliga al promotor a garantizar las cantidades que recibes a cuenta del precio mediante un aval o un seguro, para que las recuperes si la obra no se termina. Pide una copia de la póliza o del aval y comprueba que cubre tus pagos.",
+          "No entregues dinero sin recibo y sin esa garantía. Verifica también que el pago se hace en una cuenta especial del promotor, tal y como exige la ley."
+        ]
+      },
+      {
+        "title": "La hipoteca del promotor y la subrogación",
+        "paragraphs": [
+          "Es frecuente que el promotor tenga una hipoteca sobre la promoción para financiar la obra. Al comprar, puedes subrogarte en ella si las condiciones te convienen, o conseguir tu propia hipoteca y que el promotor cancele la suya en la firma.",
+          "Compara siempre las condiciones de la hipoteca ofrecida por el promotor con las que obtendrías en el mercado. Que sea cómoda no significa que sea la más barata."
+        ]
+      },
+      {
+        "title": "Documentos que debes exigir",
+        "paragraphs": [
+          "Antes de la escritura, pide la licencia de primera ocupación o el equivalente en tu comunidad (en Cataluña, la cédula de habitabilidad), el certificado de final de obra, el libro del edificio y el certificado de eficiencia energética, además del seguro decenal.",
+          "Estos documentos acreditan que la vivienda es habitable y legal. Sin ellos, el banco puede no formalizar la hipoteca y tampoco podrás contratar los suministros."
+        ]
+      },
+      {
+        "title": "Costes específicos de la obra nueva",
+        "paragraphs": [
+          "Recuerda que pagarás IVA y AJD, en lugar de ITP, y que pueden aparecer gastos como la conexión de suministros, el mobiliario de cocina o los extras que hayas elegido. Presupuéstalos aparte.",
+          "Y deja siempre un margen de liquidez para los meses de retraso: si la entrega se aplaza, puede que sigas pagando un alquiler al mismo tiempo."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "Banco de España: gastos asociados a la hipoteca",
+        "url": "https://clientebancario.bde.es/pcb/es/menu-horizontal/productosservici/financiacion/hipotecas/guia-textual/primerospasoscon/Gastos_asociados_a_la_hipoteca.html"
+      },
+      {
+        "label": "Banco de España: guía de acceso al préstamo hipotecario",
+        "url": "https://www.bde.es/wbe/es/publicaciones/miscelanea/guia-de-acceso-al-prestamo-hipotecario.html"
+      },
+      {
+        "label": "BOE: Ley 5/2019, reguladora de los contratos de crédito inmobiliario",
+        "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2019-3814"
+      }
+    ]
+  },
+  {
+    "fecha": "2026-10-11",
+    "slug": "hipoteca-segunda-residencia",
+    "title": "Hipoteca para segunda residencia o inversión: qué cambia",
+    "short": "Segunda vivienda",
+    "description": "Cuánto suelen financiar los bancos en una segunda vivienda, qué exigen y qué costes y riesgos conviene valorar antes de comprar.",
+    "sections": [
+      {
+        "title": "Se financia menos que una vivienda habitual",
+        "paragraphs": [
+          "Las entidades consideran que una segunda vivienda es una operación de mayor riesgo y, por eso, suelen financiar un porcentaje menor del valor, frecuentemente en torno al 60-70 %. Esto exige más ahorro propio para la entrada.",
+          "Los tipos de interés también pueden ser algo más altos que en una vivienda habitual y las bonificaciones, menos generosas. Cada entidad decide su política, así que merece la pena comparar."
+        ]
+      },
+      {
+        "title": "Cómo calcula el banco tu capacidad",
+        "paragraphs": [
+          "Al estudiar tu solvencia tendrá en cuenta todas tus cuotas, incluida la hipoteca de tu vivienda actual si la tienes. Si el nuevo inmueble va a generar alquiler, algunas entidades computan una parte de esos ingresos, pero de forma prudente.",
+          "No cuentes con el alquiler como seguro: puede haber meses sin inquilino, impagos o gastos de reparación. Un presupuesto sano aguanta las cuotas aunque la casa esté vacía una temporada."
+        ]
+      },
+      {
+        "title": "Costes de tener una segunda casa",
+        "paragraphs": [
+          "Además de la cuota, hay que pagar IBI, comunidad, seguros, suministros, mantenimiento y, en su caso, impuestos sobre los ingresos del alquiler. Calcula el coste anual y compáralo con lo que esperas ganar o con el uso que le darás.",
+          "Si el destino es el alquiler turístico, comprueba la normativa de tu municipio y comunidad: algunas zonas restringen o prohíben este uso y los estatutos de la comunidad pueden limitarlo."
+        ]
+      },
+      {
+        "title": "Fiscalidad",
+        "paragraphs": [
+          "Al comprar, los impuestos se calculan igual que en una vivienda habitual, sin las ventajas fiscales específicas que algunas comunidades reservan a la vivienda habitual. Si alquilas, tributarás por esos rendimientos, con las reducciones que contemple la normativa vigente.",
+          "Consulta a un asesor fiscal antes de comprar, sobre todo si prevés destinar la vivienda a alquiler o si tienes ya varias propiedades."
+        ]
+      },
+      {
+        "title": "Antes de decidirte",
+        "paragraphs": [
+          "Valora la liquidez que te queda después de la compra, la posibilidad de vender sin pérdidas y el riesgo de concentrar demasiado patrimonio en un solo inmueble.",
+          "Si quieres saber qué financiación podrías conseguir para una segunda vivienda en tu caso, una broker puede estudiarlo sin compromiso con todas las entidades."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "Banco de España: guía de acceso al préstamo hipotecario",
+        "url": "https://www.bde.es/wbe/es/publicaciones/miscelanea/guia-de-acceso-al-prestamo-hipotecario.html"
+      },
+      {
+        "label": "Banco de España: gastos asociados a la hipoteca",
+        "url": "https://clientebancario.bde.es/pcb/es/menu-horizontal/productosservici/financiacion/hipotecas/guia-textual/primerospasoscon/Gastos_asociados_a_la_hipoteca.html"
+      },
+      {
+        "label": "BOE: Ley 5/2019, reguladora de los contratos de crédito inmobiliario",
+        "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2019-3814"
+      }
+    ]
+  },
+  {
+    "fecha": "2026-10-11",
+    "slug": "hipoteca-no-residentes-extranjeros",
+    "title": "Hipoteca para extranjeros y no residentes en España",
+    "short": "Extranjeros y no residentes",
+    "description": "Requisitos, documentación y porcentaje de financiación para extranjeros residentes y no residentes que quieren comprar en España.",
+    "sections": [
+      {
+        "title": "Residente o no residente: dos situaciones distintas",
+        "paragraphs": [
+          "Un extranjero residente en España, con permiso de residencia y vida laboral aquí, se estudia con criterios muy parecidos a los de un español. Un no residente, en cambio, vive y cobra en otro país, y el banco debe valorar ingresos y garantías en el extranjero.",
+          "Las condiciones para ambos grupos varían mucho entre entidades. Algunas tienen un departamento especializado y otras no estudian el caso, por lo que conviene comparar."
+        ]
+      },
+      {
+        "title": "Documentación habitual",
+        "paragraphs": [
+          "Además de la documentación ordinaria (identificación, nóminas, vida laboral o equivalente, extractos), se suele pedir el NIE, el pasaporte y justificantes de ingresos del país de origen, a veces con traducción. Los no residentes necesitan además una cuenta en España.",
+          "Pide siempre el listado exacto de documentos al principio, para evitar retrasos. El NIE se tramita en España o a través de un consulado y es imprescindible para comprar."
+        ]
+      },
+      {
+        "title": "Cuánto financian",
+        "paragraphs": [
+          "El porcentaje de financiación para no residentes suele ser menor que para residentes, a menudo en torno al 60-70 % del valor. Los residentes con contrato estable y antigüedad pueden acercarse a las condiciones de cualquier comprador.",
+          "Cuanta más relación tengas con España (empleo, cuentas, historial), mejores serán las condiciones. Un historial de crédito sólido en tu país también ayuda."
+        ]
+      },
+      {
+        "title": "Impuestos y obligaciones posteriores",
+        "paragraphs": [
+          "Los impuestos de la compra se calculan igual para residentes y no residentes. Pero un no residente propietario de un inmueble en España puede tener obligaciones fiscales anuales, incluso si no lo alquila, derivadas de la tributación de no residentes.",
+          "Por eso es recomendable consultar a un asesor fiscal antes de comprar y planificar quién presentará las declaraciones cada año."
+        ]
+      },
+      {
+        "title": "Cómo empezar",
+        "paragraphs": [
+          "Reúne la documentación, calcula tu presupuesto realista incluyendo el cambio de divisa y los gastos de la compra, y habla con un intermediario que conozca perfiles internacionales. Comparar varias entidades marca una diferencia importante.",
+          "Una simulación gratuita de viabilidad te permitirá saber cuánto podrías pedir antes de empezar a visitar viviendas."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "Banco de España: guía de acceso al préstamo hipotecario",
+        "url": "https://www.bde.es/wbe/es/publicaciones/miscelanea/guia-de-acceso-al-prestamo-hipotecario.html"
+      },
+      {
+        "label": "Banco de España: gastos asociados a la hipoteca",
+        "url": "https://clientebancario.bde.es/pcb/es/menu-horizontal/productosservici/financiacion/hipotecas/guia-textual/primerospasoscon/Gastos_asociados_a_la_hipoteca.html"
+      },
+      {
+        "label": "BOE: Ley 5/2019, reguladora de los contratos de crédito inmobiliario",
+        "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2019-3814"
+      }
+    ]
+  },
+  {
+    "fecha": "2026-10-11",
+    "slug": "hipoteca-jovenes-ayudas-aval",
+    "title": "Hipoteca para jóvenes: avales y ayudas para la entrada",
+    "short": "Ayudas para jóvenes",
+    "description": "Qué son los avales públicos y las ayudas autonómicas para jóvenes que compran su primera vivienda, y cómo comprobar si cumples los requisitos.",
+    "sections": [
+      {
+        "title": "El problema de la entrada",
+        "paragraphs": [
+          "Para muchos jóvenes la dificultad no es pagar la cuota, sino reunir la entrada y los gastos. Con ingresos suficientes para una cuota, pero con pocos ahorros, la financiación habitual del 80 % se queda corta.",
+          "Existen programas pensados precisamente para ese caso, tanto estatales como autonómicos, aunque sus condiciones cambian con frecuencia. Esta guía te explica cómo funcionan y qué verificar."
+        ]
+      },
+      {
+        "title": "Los avales públicos",
+        "paragraphs": [
+          "Un aval público es una garantía que el sector público ofrece al banco sobre una parte del préstamo. No te regala dinero, pero permite que la entidad financie un porcentaje mayor del precio, con menos entrada propia.",
+          "El Instituto de Crédito Oficial (ICO) gestiona una línea de avales para primera vivienda destinada a determinados colectivos, como jóvenes y familias con menores. Los requisitos de edad, ingresos, patrimonio, precio máximo y plazo de vigencia están en la web del ICO y se han modificado y prorrogado en varias ocasiones, por lo que debes consultarlos siempre en la fuente oficial."
+        ]
+      },
+      {
+        "title": "Ayudas y ventajas autonómicas",
+        "paragraphs": [
+          "Muchas comunidades autónomas tienen ayudas propias: tipos reducidos en el impuesto de la compra para jóvenes, subvenciones, avales autonómicos o programas de acceso a la vivienda protegida. Cada territorio fija sus requisitos y su presupuesto, que puede agotarse.",
+          "Consulta la web de vivienda de tu comunidad y del ayuntamiento donde quieres comprar. En Cataluña, por ejemplo, la Agencia de la Vivienda publica sus programas vigentes."
+        ]
+      },
+      {
+        "title": "Cómo comprobar si cumples",
+        "paragraphs": [
+          "Reúne tus datos: edad, ingresos del último ejercicio, patrimonio, si has tenido otra vivienda, y el precio de la vivienda que buscas. Compáralos con los requisitos de cada ayuda.",
+          "Pregunta además si la entidad con la que quieres operar está adherida al programa. No todos los bancos participan en las líneas de aval, así que es otro motivo para comparar."
+        ]
+      },
+      {
+        "title": "Cuidado con el sobreendeudamiento",
+        "paragraphs": [
+          "Financiar más del 80 % supone cuotas mayores y menos margen ante imprevistos. No basta con conseguir la hipoteca: debes poder asumirla con comodidad, incluso con una subida de tipos.",
+          "Usa la calculadora para ver tu cuota y el porcentaje de ingresos que representa, y pide a una broker que estudie tu caso para confirmar qué ayudas te corresponden."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "ICO: línea de avales",
+        "url": "https://www.ico.es/web/ico/linea-de-avales"
+      },
+      {
+        "label": "Banco de España: guía de acceso al préstamo hipotecario",
+        "url": "https://www.bde.es/wbe/es/publicaciones/miscelanea/guia-de-acceso-al-prestamo-hipotecario.html"
+      },
+      {
+        "label": "BOE: Ley 5/2019, reguladora de los contratos de crédito inmobiliario",
+        "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2019-3814"
+      }
+    ]
+  },
+  {
+    "fecha": "2026-10-11",
+    "slug": "comision-amortizacion-anticipada-hipoteca",
+    "title": "Comisión por amortización anticipada: cuánto cobra el banco",
+    "short": "Comisión por amortizar",
+    "description": "Límites legales de la comisión por reembolso anticipado en hipotecas fijas y variables, cuándo se aplica y cómo calcular si te conviene amortizar.",
+    "sections": [
+      {
+        "title": "Qué es la comisión",
+        "paragraphs": [
+          "Cuando devuelves antes de tiempo parte o todo el préstamo, el banco deja de ingresar los intereses que esperaba. Para compensar esa pérdida, la ley permite cobrar una comisión por amortización anticipada, pero con límites.",
+          "Debe figurar en la ficha de información precontractual y en la oferta. Si ya tienes la hipoteca, localízala en tu contrato, porque las condiciones dependen de la fecha y de la escritura."
+        ]
+      },
+      {
+        "title": "En hipotecas variables",
+        "paragraphs": [
+          "La ley de contratos de crédito inmobiliario establece topes bajos para las hipotecas a tipo variable: la comisión máxima puede ser del 0,25 % del capital amortizado durante los tres primeros años, o del 0,15 % durante los cinco primeros, según lo pactado. Pasado ese periodo, no se puede cobrar.",
+          "Sobre 20.000 euros amortizados, un 0,25 % supone 50 euros. Una cifra pequeña, pero que conviene conocer antes de decidir."
+        ]
+      },
+      {
+        "title": "En hipotecas fijas",
+        "paragraphs": [
+          "En las hipotecas a tipo fijo el límite es mayor: la compensación puede llegar al 2 % del capital amortizado durante los diez primeros años y al 1,5 % a partir de entonces, y solo si el banco acredita una pérdida financiera real.",
+          "Sobre 20.000 euros, un 2 % serían 400 euros. Eso puede modificar tu decisión de amortizar o hacerlo más adelante. Pregunta a tu entidad el importe exacto para tu contrato."
+        ]
+      },
+      {
+        "title": "Contratos anteriores a la ley",
+        "paragraphs": [
+          "Las hipotecas firmadas antes de la entrada en vigor de esta normativa se rigen, en lo esencial, por lo que pactaron en su momento. Las condiciones pueden ser distintas, incluso si después se ha modificado el préstamo.",
+          "Por eso es útil pedir a la entidad un certificado de las condiciones vigentes. No des por hecho que se aplican los límites actuales sin comprobarlo."
+        ]
+      },
+      {
+        "title": "Cuándo compensa amortizar",
+        "paragraphs": [
+          "Compara el ahorro de intereses con la comisión y con el uso alternativo que darías a ese dinero. Si tu hipoteca cuesta un 3 % y puedes obtener una rentabilidad segura superior, o necesitas mantener liquidez, amortizar no siempre es lo mejor.",
+          "Antes de decidir, revisa nuestra guía sobre amortizar la cuota o el plazo, y usa un simulador para ver el efecto real en tu caso."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "BOE: Ley 5/2019, reguladora de los contratos de crédito inmobiliario",
+        "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2019-3814"
+      },
+      {
+        "label": "Banco de España: guía de acceso al préstamo hipotecario",
+        "url": "https://www.bde.es/wbe/es/publicaciones/miscelanea/guia-de-acceso-al-prestamo-hipotecario.html"
+      },
+      {
+        "label": "Banco de España: contratación de la hipoteca",
+        "url": "https://clientebancario.bde.es/pcb/es/menu-horizontal/productosservici/financiacion/hipotecas/guia-textual/primerospasoscon/Contratacion_de_la_hipoteca.html"
+      }
+    ]
+  },
+  {
+    "fecha": "2026-10-11",
+    "slug": "clausulas-hipoteca-revisar-antes-de-firmar",
+    "title": "Cláusulas de la hipoteca que debes revisar antes de firmar",
+    "short": "Cláusulas clave",
+    "description": "Las cláusulas más importantes de un contrato hipotecario: vencimiento anticipado, intereses de demora, suelo, índice y gastos.",
+    "sections": [
+      {
+        "title": "Por qué leer el contrato",
+        "paragraphs": [
+          "La escritura es un documento largo y técnico, pero contiene los compromisos que asumirás durante décadas. Conviene leerla con calma, con la ficha de información precontractual al lado, y preguntar todo lo que no entiendas al notario o al banco.",
+          "La ley te garantiza que recibirás la documentación con antelación y que el notario te explicará el contenido. Aprovecha esa oportunidad."
+        ]
+      },
+      {
+        "title": "El tipo de interés y el índice",
+        "paragraphs": [
+          "Comprueba si el tipo es fijo, variable o mixto, cuál es el índice de referencia, cuál es el diferencial y cada cuánto se revisa. Si el contrato incluye un límite al tipo mínimo (suelo) o máximo (techo), debe estar claro y explicado de forma destacada.",
+          "Una cláusula suelo impide que tu tipo baje de un cierto nivel aunque el índice caiga. Si aparece, valora si te compensa el diferencial que te ofrecen a cambio."
+        ]
+      },
+      {
+        "title": "Vencimiento anticipado",
+        "paragraphs": [
+          "Es la cláusula que permite al banco reclamar toda la deuda si dejas de pagar. La ley limita su uso: en la primera mitad del plazo exige un impago equivalente al 3 % del capital o a doce cuotas, y en la segunda mitad, al 7 % o a quince cuotas, además de un requerimiento previo de pago.",
+          "Esto no significa que un único impago sea inocuo, pero sí que existen garantías antes de que el banco pueda ejecutar. Aun así, si prevés dificultades, contacta pronto con la entidad."
+        ]
+      },
+      {
+        "title": "Intereses de demora",
+        "paragraphs": [
+          "Si te retrasas en el pago, se aplican intereses de demora. La ley los limita a tres veces el interés legal del dinero y solo pueden aplicarse sobre el capital vencido y no pagado.",
+          "Fíjate en este porcentaje, sobre todo si tu situación laboral es incierta. Una demora prolongada puede encarecer mucho la deuda."
+        ]
+      },
+      {
+        "title": "Gastos, comisiones y vinculaciones",
+        "paragraphs": [
+          "Comprueba qué gastos asumes tú y cuáles el banco, la comisión de apertura, la de amortización anticipada y los productos vinculados con su bonificación. Todo debe coincidir con la oferta que recibiste.",
+          "Si encuentras diferencias entre la oferta y la escritura, plantéalas antes de firmar. Una vez firmado, es mucho más difícil cambiar nada."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "BOE: Ley 5/2019, reguladora de los contratos de crédito inmobiliario",
+        "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2019-3814"
+      },
+      {
+        "label": "Banco de España: contratación de la hipoteca",
+        "url": "https://clientebancario.bde.es/pcb/es/menu-horizontal/productosservici/financiacion/hipotecas/guia-textual/primerospasoscon/Contratacion_de_la_hipoteca.html"
+      },
+      {
+        "label": "Banco de España: guía de acceso al préstamo hipotecario",
+        "url": "https://www.bde.es/wbe/es/publicaciones/miscelanea/guia-de-acceso-al-prestamo-hipotecario.html"
+      }
+    ]
+  },
+  {
+    "fecha": "2026-10-11",
+    "slug": "seguros-hipoteca-vida-hogar",
+    "title": "Seguros de la hipoteca: hogar, vida y cómo no pagar de más",
+    "short": "Seguros de la hipoteca",
+    "description": "Qué seguros te pueden pedir al contratar una hipoteca, cuáles son obligatorios, cómo comparar pólizas y qué ocurre si cambias de aseguradora.",
+    "sections": [
+      {
+        "title": "Qué seguros aparecen en una hipoteca",
+        "paragraphs": [
+          "Al contratar una hipoteca es habitual que el banco te ofrezca un seguro de hogar (o de daños), un seguro de vida o ambos. También pueden sugerirte otros, como un seguro de protección de pagos. No todos son obligatorios ni tienen el mismo papel.",
+          "El seguro de daños sobre el inmueble suele exigirse porque la vivienda es la garantía del préstamo y debe estar protegida frente a incendio y otros riesgos. El de vida, en cambio, suele plantearse como condición para una bonificación del tipo."
+        ]
+      },
+      {
+        "title": "Puedes elegir tu propia aseguradora",
+        "paragraphs": [
+          "La normativa permite que aportes una póliza contratada con otra compañía, siempre que ofrezca prestaciones equivalentes a las que exige la entidad. Un banco no debería obligarte a contratar con su aseguradora, aunque sí puede bonificarte si lo haces.",
+          "Pide por escrito qué coberturas y capitales mínimos exige. Con esa información puedes pedir presupuestos a varias aseguradoras y comparar con el de la oferta."
+        ]
+      },
+      {
+        "title": "Cómo comparar",
+        "paragraphs": [
+          "Compara tres cosas: las coberturas, el capital asegurado y la prima. En vida, el capital debe cubrir al menos lo que debes, y suele decrecer con la deuda. En hogar, fíjate en la diferencia entre continente (el edificio) y contenido (tus bienes).",
+          "Una prima muy baja puede esconder exclusiones importantes. Lee las condiciones particulares, no solo el resumen comercial."
+        ]
+      },
+      {
+        "title": "Prima anual o prima única",
+        "paragraphs": [
+          "Algunas entidades ofrecen pagar el seguro de vida en una prima única al inicio, a veces financiada con el préstamo. Esto aumenta el importe que debes y los intereses que pagas por él.",
+          "Si cancelas el préstamo o cambias de póliza, tienes derecho a que se te devuelva la parte de la prima no consumida. Solicítalo por escrito."
+        ]
+      },
+      {
+        "title": "Revísalos cada año",
+        "paragraphs": [
+          "Las primas se revisan y las coberturas cambian. Compara cada año o cada dos, porque la competencia entre aseguradoras puede ahorrarte dinero. Si tu hipoteca está bonificada, comprueba antes que la nueva póliza sigue cumpliendo las condiciones.",
+          "Una broker puede ayudarte a valorar si te conviene mantener los seguros del banco o llevar los tuyos sin perder bonificación."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "Banco de España: seguros hipotecarios",
+        "url": "https://clientebancario.bde.es/pcb/es/menu-horizontal/productosservici/financiacion/hipotecas/guia-textual/primerospasoscon/Seguros_hipotecarios.html"
+      },
+      {
+        "label": "Banco de España: productos vinculados a la hipoteca",
+        "url": "https://clientebancario.bde.es/pcb/es/menu-horizontal/productosservici/financiacion/hipotecas/guia-textual/primerospasoscon/Productos_vincu_68ea24e53ab1d51.html"
+      },
+      {
+        "label": "BOE: Ley 5/2019, reguladora de los contratos de crédito inmobiliario",
+        "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2019-3814"
+      }
+    ]
+  },
+  {
+    "fecha": "2026-10-11",
+    "slug": "proceso-firma-hipoteca-notaria",
+    "title": "Cómo es la firma de la hipoteca en la notaría, paso a paso",
+    "short": "Firma en notaría",
+    "description": "Qué ocurre desde la oferta vinculante hasta la inscripción: documentación previa, acta notarial, firma, copia de la escritura y registro.",
+    "sections": [
+      {
+        "title": "Antes de ir a la notaría",
+        "paragraphs": [
+          "Cuando el banco aprueba tu operación, te entrega la oferta vinculante y la ficha de información personalizada. A partir de ahí, comprueba la tasación, la nota simple y los gastos de la compra, y reserva dinero para la parte que te corresponde.",
+          "Cuentas con la opción de elegir notario, tanto para la hipoteca como para la compraventa. Pregunta si el mismo notario puede hacer las dos escrituras el mismo día."
+        ]
+      },
+      {
+        "title": "La documentación con antelación y el acta previa",
+        "paragraphs": [
+          "La ley exige que recibas la documentación con al menos diez días naturales de antelación a la firma. Después debes acudir al notario, que comprobará que la has recibido y revisará contigo las cláusulas, y dejará constancia en un acta.",
+          "Este paso es gratuito y su finalidad es protegerte. Aprovéchalo para preguntar cualquier duda, sin prisa y sin presión."
+        ]
+      },
+      {
+        "title": "El día de la firma",
+        "paragraphs": [
+          "Se firma primero la compraventa y después la hipoteca, normalmente el mismo día. Recibirás el justificante de pago del vendedor y entregarás el cheque bancario si se paga así. El notario leerá o explicará los puntos principales.",
+          "Lleva tu documento de identidad en vigor y, si procede, el de tu cónyuge o pareja. Antes de firmar, comprueba que los datos coinciden con la oferta recibida."
+        ]
+      },
+      {
+        "title": "Después de firmar: impuestos y registro",
+        "paragraphs": [
+          "La escritura se envía al Registro de la Propiedad para su inscripción, que es lo que otorga plena seguridad a tu compra. La gestoría o el banco se suele encargar del trámite, y el banco asume los gastos de la hipoteca.",
+          "La liquidación del impuesto de la compra se presenta en el plazo establecido, que suele ser de treinta días hábiles. No lo dejes pasar: los retrasos conllevan recargos."
+        ]
+      },
+      {
+        "title": "Qué debes guardar",
+        "paragraphs": [
+          "Pide una copia de la escritura de compraventa y otra de la de hipoteca, además del cuadro de amortización y de los justificantes de pago de impuestos y gastos. Guárdalos mientras seas propietario.",
+          "Con las llaves y los suministros a tu nombre, solo queda planificar la cuota mensual. Domicilia el pago y revisa tus gastos para evitar impagos."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "Banco de España: contratación de la hipoteca",
+        "url": "https://clientebancario.bde.es/pcb/es/menu-horizontal/productosservici/financiacion/hipotecas/guia-textual/primerospasoscon/Contratacion_de_la_hipoteca.html"
+      },
+      {
+        "label": "BOE: Ley 5/2019, reguladora de los contratos de crédito inmobiliario",
+        "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2019-3814"
+      },
+      {
+        "label": "Banco de España: guía de acceso al préstamo hipotecario",
+        "url": "https://www.bde.es/wbe/es/publicaciones/miscelanea/guia-de-acceso-al-prestamo-hipotecario.html"
+      }
+    ]
+  },
+  {
+    "fecha": "2026-10-11",
+    "slug": "cuanto-ahorrar-entrada-hipoteca",
+    "title": "Cuánto ahorrar para comprar casa con hipoteca",
+    "short": "Cuánto ahorrar",
+    "description": "Cómo calcular la entrada y los gastos que debes tener ahorrados, con un ejemplo y consejos para llegar a la cifra sin comprometer tu economía.",
+    "sections": [
+      {
+        "title": "La entrada: lo que no cubre la hipoteca",
+        "paragraphs": [
+          "Por regla general, los bancos financian hasta un porcentaje del valor de la vivienda, a menudo el 80 % para una vivienda habitual, aunque depende de la entidad y de tu perfil. El resto lo debes aportar tú: es la entrada.",
+          "Para una vivienda de 200.000 euros, la entrada de referencia sería de 40.000 euros. Algunas operaciones permiten más financiación y otras menos, por eso conviene confirmarlo con el banco."
+        ]
+      },
+      {
+        "title": "Los gastos que se suman",
+        "paragraphs": [
+          "A la entrada hay que añadir los gastos de la compra: el impuesto que corresponda, la notaría y el registro de la compraventa, la gestoría y la tasación. En conjunto, suelen ser del orden del 8 al 12 % del precio, según la comunidad y el tipo de vivienda.",
+          "Sobre 200.000 euros, eso son entre 16.000 y 24.000 euros. Sumados a la entrada, el ahorro necesario ronda los 56.000-64.000 euros. Estas cifras son orientativas, no un presupuesto."
+        ]
+      },
+      {
+        "title": "Reserva para después",
+        "paragraphs": [
+          "No gastes todo en la compra. Necesitas liquidez para la mudanza, el mobiliario, posibles reformas y un fondo de emergencia de varios meses de gastos. Una casa sin dinero para imprevistos es una fuente de estrés.",
+          "Una referencia habitual es mantener entre tres y seis meses de gastos fijos en una cuenta accesible. Si trabajas por cuenta propia, conviene tener más."
+        ]
+      },
+      {
+        "title": "Cómo llegar a la cifra",
+        "paragraphs": [
+          "Calcula cuánto puedes ahorrar al mes sin renunciar a lo esencial, fija una fecha objetivo y abre una cuenta separada para ese fin. Reducir gastos hormiga y aportar las pagas extra acelera el proceso.",
+          "Si recibes ayuda familiar, documéntala bien: las donaciones deben justificarse y tienen implicaciones fiscales. El banco querrá conocer el origen de los fondos."
+        ]
+      },
+      {
+        "title": "Comprueba tu caso",
+        "paragraphs": [
+          "Introduce tus ahorros en la calculadora para saber qué precio podrías alcanzar y si tu límite está en la cuota o en el dinero disponible. Si falta ahorro, a veces es más eficaz ajustar el precio objetivo que alargar la búsqueda.",
+          "Una simulación con una broker te dirá si necesitas ahorrar más antes de empezar o si ya estás en condiciones de buscar vivienda."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "Banco de España: guía de acceso al préstamo hipotecario",
+        "url": "https://www.bde.es/wbe/es/publicaciones/miscelanea/guia-de-acceso-al-prestamo-hipotecario.html"
+      },
+      {
+        "label": "Banco de España: gastos asociados a la hipoteca",
+        "url": "https://clientebancario.bde.es/pcb/es/menu-horizontal/productosservici/financiacion/hipotecas/guia-textual/primerospasoscon/Gastos_asociados_a_la_hipoteca.html"
+      },
+      {
+        "label": "BOE: Ley 5/2019, reguladora de los contratos de crédito inmobiliario",
+        "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2019-3814"
+      }
+    ]
+  },
+  {
+    "fecha": "2026-10-11",
+    "slug": "broker-hipotecario-como-funciona",
+    "title": "Qué es un broker hipotecario y cómo te ayuda a conseguir hipoteca",
+    "short": "El broker hipotecario",
+    "description": "Qué hace un intermediario de crédito inmobiliario, qué ventajas tiene frente a ir banco por banco y cómo comprobar que es fiable.",
+    "sections": [
+      {
+        "title": "Qué es un broker hipotecario",
+        "paragraphs": [
+          "Un broker hipotecario, o intermediario de crédito inmobiliario, es un profesional que estudia tu caso y busca la financiación más adecuada entre distintas entidades. En lugar de que recorras banco por banco, él presenta tu perfil donde mejor encaja y te ayuda con los trámites.",
+          "Es una figura regulada: la ley de contratos de crédito inmobiliario establece requisitos de formación, registro y transparencia para quienes se dedican a esta actividad."
+        ]
+      },
+      {
+        "title": "Qué puede hacer por ti",
+        "paragraphs": [
+          "Estudia tu viabilidad, calcula tu capacidad de endeudamiento, te explica las ofertas, negocia condiciones y te acompaña hasta la firma. En casos complicados, como autónomos, contratos recientes o perfiles internacionales, su conocimiento de la política de cada entidad marca la diferencia.",
+          "También puede ayudarte a ordenar la documentación y a anticipar problemas antes de que lleguen al banco, lo que ahorra tiempo y evita negativas innecesarias."
+        ]
+      },
+      {
+        "title": "Cómo se paga",
+        "paragraphs": [
+          "Hay brokers que cobran honorarios al cliente, otros que perciben comisiones de las entidades y otros que combinan ambas fórmulas. La normativa exige que te informen de cómo cobran antes de comprometerte, y no pueden cobrarte sin avisarte.",
+          "Pregunta desde el primer momento: ¿tiene algún coste para mí? ¿Cuándo se devenga? ¿Trabajáis con varias entidades? Una respuesta clara y por escrito es una buena señal."
+        ]
+      },
+      {
+        "title": "Cómo comprobar que es fiable",
+        "paragraphs": [
+          "Pide su número de inscripción en el registro de intermediarios de crédito inmobiliario y verifícalo en el registro correspondiente. Comprueba también sus datos de contacto, su seguro de responsabilidad civil y si actúa como independiente o vinculado a una entidad.",
+          "Desconfía de quien garantiza la aprobación sin estudiar tu caso, pide dinero por adelantado sin explicación o presiona para firmar rápido."
+        ]
+      },
+      {
+        "title": "Cómo empezar con una simulación gratuita",
+        "paragraphs": [
+          "Esta web te permite solicitar una simulación gratuita de viabilidad: una broker certificada estudia tu caso y te llama para decirte si tu hipoteca es viable y en qué condiciones, sin compromiso.",
+          "Antes, usa la calculadora para tener una referencia. Cuanto más claros sean tus datos, más útil será la conversación."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "BOE: Ley 5/2019, reguladora de los contratos de crédito inmobiliario",
+        "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2019-3814"
+      },
+      {
+        "label": "Banco de España: guía de acceso al préstamo hipotecario",
+        "url": "https://www.bde.es/wbe/es/publicaciones/miscelanea/guia-de-acceso-al-prestamo-hipotecario.html"
+      },
+      {
+        "label": "Banco de España: contratación de la hipoteca",
+        "url": "https://clientebancario.bde.es/pcb/es/menu-horizontal/productosservici/financiacion/hipotecas/guia-textual/primerospasoscon/Contratacion_de_la_hipoteca.html"
+      }
+    ]
+  },
+  {
+    "fecha": "2026-10-11",
+    "slug": "historial-credito-cirbe-asnef-hipoteca",
+    "title": "CIRBE, ASNEF y tu historial de crédito",
+    "short": "Historial de crédito",
+    "description": "Qué son la CIRBE y los ficheros de morosidad, cómo consultar tus datos gratis y qué hacer si aparece una deuda o un error.",
+    "sections": [
+      {
+        "title": "Qué miran los bancos de tu historial",
+        "paragraphs": [
+          "Antes de aprobar una hipoteca, la entidad consulta tu historial de crédito: qué deudas tienes, si las pagas puntualmente y si has tenido impagos. Para ello usa su información interna, el Banco de España y los ficheros de solvencia.",
+          "Una mala nota en ese historial es una de las causas más frecuentes de denegación, incluso con buenos ingresos. Por eso conviene revisarlo antes de pedir nada."
+        ]
+      },
+      {
+        "title": "La CIRBE del Banco de España",
+        "paragraphs": [
+          "La Central de Información de Riesgos del Banco de España recoge los préstamos, tarjetas y otros riesgos que tienes con las entidades financieras. Puedes pedir tu informe gratis a través de la web del Banco de España con tu identificación electrónica.",
+          "Revisa que no haya deudas que ya hayas pagado, límites de tarjetas que no usas pero que computan, o riesgos que no reconoces. Los límites de crédito concedidos pesan en tu capacidad de endeudamiento aunque no los utilices."
+        ]
+      },
+      {
+        "title": "Los ficheros de morosidad",
+        "paragraphs": [
+          "Los ficheros de solvencia, como Asnef o Badexcug, recogen deudas impagadas que se han comunicado de forma válida. Estar inscrito por una deuda reciente suele bloquear la hipoteca hasta que se regulariza.",
+          "Tienes derecho a conocer qué datos tuyos constan, a rectificarlos si son erróneos y a pedir su cancelación cuando pagas. Hazlo por escrito al responsable del fichero."
+        ]
+      },
+      {
+        "title": "Cómo limpiar tu perfil",
+        "paragraphs": [
+          "Si hay una deuda real, lo mejor es pagarla o negociarla y conservar el justificante. Si es errónea, reclama a la entidad que la comunicó y al fichero. Reducir tarjetas y límites innecesarios mejora tu ratio de endeudamiento.",
+          "Tarda unas semanas en reflejarse, así que haz estas gestiones con antelación a la solicitud."
+        ]
+      },
+      {
+        "title": "Qué hacer si ya has tenido problemas",
+        "paragraphs": [
+          "No siempre es un final. Algunas entidades valoran la situación actual y el tiempo transcurrido, y el estudio de una broker puede orientar el caso hacia quien lo valore mejor.",
+          "Sé transparente en la solicitud: ocultar una deuda se detecta y daña tu credibilidad. Con un plan claro de regularización, tu caso puede ser viable."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "Banco de España: guía de acceso al préstamo hipotecario",
+        "url": "https://www.bde.es/wbe/es/publicaciones/miscelanea/guia-de-acceso-al-prestamo-hipotecario.html"
+      },
+      {
+        "label": "BOE: Ley 5/2019, reguladora de los contratos de crédito inmobiliario",
+        "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2019-3814"
+      },
+      {
+        "label": "Banco de España: contratación de la hipoteca",
+        "url": "https://clientebancario.bde.es/pcb/es/menu-horizontal/productosservici/financiacion/hipotecas/guia-textual/primerospasoscon/Contratacion_de_la_hipoteca.html"
+      }
+    ]
+  },
+  {
+    "fecha": "2026-10-11",
+    "slug": "gastos-mantenimiento-propietario",
+    "title": "Cuánto cuesta mantener una vivienda en propiedad cada año",
+    "short": "Gastos de ser propietario",
+    "description": "IBI, comunidad, seguros, suministros y mantenimiento: los costes recurrentes de tener casa que no incluye la cuota de la hipoteca.",
+    "sections": [
+      {
+        "title": "La hipoteca no es el único pago",
+        "paragraphs": [
+          "Al calcular lo que puedes permitirte, muchos compradores se centran en la cuota. Pero ser propietario implica una serie de gastos recurrentes que no aparecen en el cuadro de amortización y que deben entrar en tu presupuesto desde el principio.",
+          "Ignorarlos es una de las razones por las que una hipoteca aparentemente asumible acaba generando tensión financiera."
+        ]
+      },
+      {
+        "title": "Impuestos y comunidad",
+        "paragraphs": [
+          "El Impuesto sobre Bienes Inmuebles (IBI) se paga cada año a tu ayuntamiento y varía mucho entre municipios. A él se suman las tasas de basuras u otras y, en algunas ciudades, un impuesto de circulación que no depende de la vivienda.",
+          "La cuota de comunidad cubre limpieza, ascensor, jardines y administración. Puede ir de unos pocos euros a cientos al mes según los servicios. Pide a la comunidad las últimas actas y comprueba si hay derramas aprobadas o previstas."
+        ]
+      },
+      {
+        "title": "Seguros y suministros",
+        "paragraphs": [
+          "El seguro de hogar es casi imprescindible y suele exigirlo el banco. Añade electricidad, agua, gas, internet y calefacción: sus importes dependen del tamaño y de la eficiencia energética de la casa.",
+          "Un certificado energético desfavorable anticipa facturas altas o una reforma pendiente. Mira la letra del certificado al comparar viviendas."
+        ]
+      },
+      {
+        "title": "Mantenimiento y reparaciones",
+        "paragraphs": [
+          "Una referencia orientativa es reservar cada año un porcentaje del valor de la vivienda, en torno al uno por ciento, para mantenimiento y reparaciones, aunque varía con la antigüedad y el estado. Una caldera, una fachada o una humedad pueden costar mucho.",
+          "Si compras una vivienda antigua, valora una inspección previa y negocia el precio con lo que detectes."
+        ]
+      },
+      {
+        "title": "Cómo incluirlo en tu presupuesto",
+        "paragraphs": [
+          "Suma cuota, IBI, comunidad, seguros, suministros y mantenimiento, y comprueba que el total no supera lo que puedes pagar con holgura. Mejor que quede margen que ir justo.",
+          "La calculadora te ayuda a ver la cuota; lo demás conviene estimarlo con datos reales de la vivienda concreta que te interesa."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "Banco de España: guía de acceso al préstamo hipotecario",
+        "url": "https://www.bde.es/wbe/es/publicaciones/miscelanea/guia-de-acceso-al-prestamo-hipotecario.html"
+      },
+      {
+        "label": "Banco de España: gastos asociados a la hipoteca",
+        "url": "https://clientebancario.bde.es/pcb/es/menu-horizontal/productosservici/financiacion/hipotecas/guia-textual/primerospasoscon/Gastos_asociados_a_la_hipoteca.html"
+      },
+      {
+        "label": "BOE: Ley 5/2019, reguladora de los contratos de crédito inmobiliario",
+        "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2019-3814"
+      }
+    ]
+  },
+  {
+    "fecha": "2026-10-11",
+    "slug": "que-hacer-si-no-puedes-pagar-hipoteca",
+    "title": "Qué hacer si no puedes pagar la hipoteca",
+    "short": "Si no puedes pagar",
+    "description": "Pasos prácticos ante dificultades de pago: hablar con el banco, renegociar plazos, derechos del deudor y dónde pedir ayuda.",
+    "sections": [
+      {
+        "title": "Actúa pronto",
+        "paragraphs": [
+          "Si prevés que no vas a poder pagar una cuota, lo peor que puedes hacer es esperar. Cuanto antes hables con tu entidad, más opciones tendrás y menos intereses de demora se acumularán.",
+          "Reúne tus datos: ingresos actuales, gastos esenciales, deudas y el motivo de la dificultad. Con esa información podrás negociar con criterio."
+        ]
+      },
+      {
+        "title": "Opciones que puedes pedir al banco",
+        "paragraphs": [
+          "Según tu caso, puedes solicitar un periodo de carencia en el que solo pagas intereses, una ampliación del plazo para reducir la cuota, o una reestructuración de la deuda. Cada medida tiene un coste, normalmente más intereses totales.",
+          "Pide siempre que la propuesta conste por escrito y que te informen de cómo cambia el coste total. No aceptes nada que no entiendas."
+        ]
+      },
+      {
+        "title": "Protecciones para situaciones de vulnerabilidad",
+        "paragraphs": [
+          "Existen medidas de protección para hogares en situación de especial vulnerabilidad, como los códigos de buenas prácticas bancarias, que pueden incluir reestructuraciones o la dación en pago. Sus requisitos y su vigencia se han modificado en el tiempo.",
+          "Consulta su situación actual en el Banco de España o en servicios municipales de vivienda y atención al consumidor. Muchos ayuntamientos y comunidades ofrecen asesoramiento gratuito."
+        ]
+      },
+      {
+        "title": "Lo que ocurre si el impago continúa",
+        "paragraphs": [
+          "El banco no puede reclamar toda la deuda por un impago aislado: la ley exige un nivel de mora determinado y un requerimiento previo. Si se llega a una ejecución, hay un procedimiento judicial con garantías para el deudor.",
+          "Las consecuencias de ser inscrito en un fichero de morosos o de perder la vivienda son graves, por lo que conviene buscar asesoramiento jurídico en cuanto aparezcan los primeros problemas."
+        ]
+      },
+      {
+        "title": "Dónde pedir ayuda",
+        "paragraphs": [
+          "Puedes reclamar ante el servicio de atención al cliente del banco, luego ante el Banco de España, y consultar a asociaciones de consumidores o abogados especializados. Algunas personas pueden acceder a asistencia jurídica gratuita.",
+          "Y prevenir es mejor: antes de contratar, usa la calculadora para comprobar que tu cuota deja margen, incluso ante una subida de tipos."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "BOE: Ley 5/2019, reguladora de los contratos de crédito inmobiliario",
+        "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2019-3814"
+      },
+      {
+        "label": "Banco de España: guía de acceso al préstamo hipotecario",
+        "url": "https://www.bde.es/wbe/es/publicaciones/miscelanea/guia-de-acceso-al-prestamo-hipotecario.html"
+      },
+      {
+        "label": "Banco de España: contratación de la hipoteca",
+        "url": "https://clientebancario.bde.es/pcb/es/menu-horizontal/productosservici/financiacion/hipotecas/guia-textual/primerospasoscon/Contratacion_de_la_hipoteca.html"
+      }
+    ]
+  },
+  {
+    "fecha": "2026-10-11",
+    "slug": "cancelar-hipoteca-registro-propiedad",
+    "title": "Cómo cancelar una hipoteca y borrarla del Registro",
+    "short": "Cancelar la hipoteca",
+    "description": "Pasos para cancelar una hipoteca ya pagada: certificado de deuda cero, escritura de cancelación y cancelación registral.",
+    "sections": [
+      {
+        "title": "Pagar la hipoteca no la borra del Registro",
+        "paragraphs": [
+          "Cuando terminas de pagar el préstamo, el banco ya no te reclama nada, pero la hipoteca sigue inscrita en el Registro de la Propiedad hasta que se cancela formalmente. Si no lo haces, la carga seguirá apareciendo y puede complicar una venta futura.",
+          "Por eso conviene tramitar la cancelación registral una vez saldada la deuda."
+        ]
+      },
+      {
+        "title": "Paso 1: certificado de deuda cero",
+        "paragraphs": [
+          "Solicita a tu entidad un certificado de saldo cero, que acredita que el préstamo está totalmente pagado. Puede pedirse en la oficina o por los canales del banco. Es la base de todo el trámite.",
+          "Comprueba que los datos de la finca y del préstamo son correctos y que el certificado incluye la fecha de pago final."
+        ]
+      },
+      {
+        "title": "Paso 2: escritura de cancelación",
+        "paragraphs": [
+          "A continuación se formaliza ante notario la escritura de cancelación, en la que la entidad declara extinguida la hipoteca. Normalmente se firma con un apoderado del banco. Llévate una copia.",
+          "Los gastos de este trámite suelen correr a cargo de quien lo solicita, es decir, del propietario, salvo pacto distinto. Pregunta a tu banco antes."
+        ]
+      },
+      {
+        "title": "Paso 3: inscripción en el Registro",
+        "paragraphs": [
+          "La escritura se presenta en el Registro de la Propiedad para cancelar la inscripción. Puedes encargarlo a una gestoría o hacerlo tú mismo. Tras la presentación, el Registro emite la inscripción y la carga desaparece de la nota simple.",
+          "Pide una nota simple actualizada para comprobar que ya no figura la hipoteca."
+        ]
+      },
+      {
+        "title": "Cuándo hacerlo",
+        "paragraphs": [
+          "No hay prisa legal, pero es aconsejable hacerlo pronto, sobre todo si piensas vender, pedir otro préstamo o heredar. Una carga antigua dificulta cualquier operación.",
+          "Si cambias de hipoteca (subrogación o novación), el banco nuevo suele encargarse de la cancelación de la anterior dentro del proceso."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "Banco de España: guía de acceso al préstamo hipotecario",
+        "url": "https://www.bde.es/wbe/es/publicaciones/miscelanea/guia-de-acceso-al-prestamo-hipotecario.html"
+      },
+      {
+        "label": "Banco de España: contratación de la hipoteca",
+        "url": "https://clientebancario.bde.es/pcb/es/menu-horizontal/productosservici/financiacion/hipotecas/guia-textual/primerospasoscon/Contratacion_de_la_hipoteca.html"
+      },
+      {
+        "label": "BOE: Ley 5/2019, reguladora de los contratos de crédito inmobiliario",
+        "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2019-3814"
+      }
+    ]
+  },
+  {
+    "fecha": "2026-10-11",
+    "slug": "checklist-visita-vivienda-antes-comprar",
+    "title": "Checklist para visitar una vivienda antes de comprarla",
+    "short": "Checklist de visita",
+    "description": "Lista práctica de lo que debes mirar y preguntar al visitar una vivienda: estado, documentos, comunidad, entorno y costes ocultos.",
+    "sections": [
+      {
+        "title": "Antes de la visita",
+        "paragraphs": [
+          "Pide al vendedor o a la inmobiliaria la nota simple, el último recibo del IBI, el certificado energético y los datos de la comunidad. Con ellos puedes detectar diferencias respecto al anuncio sin gastar tiempo.",
+          "Programa la visita con buena luz y, si puedes, repítela a otra hora para ver el ruido, la luz y el tráfico."
+        ]
+      },
+      {
+        "title": "El estado de la vivienda",
+        "paragraphs": [
+          "Observa paredes y techos en busca de humedades, grietas o manchas; abre ventanas y grifos; prueba cisternas y persianas; revisa la instalación eléctrica y los enchufes. Comprueba la presión de agua y el estado de la caldera y los radiadores.",
+          "Si algo te preocupa, un técnico puede hacer una inspección. El coste es pequeño frente a una reforma inesperada."
+        ]
+      },
+      {
+        "title": "El edificio y la comunidad",
+        "paragraphs": [
+          "Pregunta por la inspección técnica del edificio, el estado de la fachada, el tejado y el ascensor, y si hay derramas aprobadas o previstas. Solicita un certificado de que el vendedor está al corriente de los pagos a la comunidad.",
+          "Las obras pendientes pueden suponer un gasto importante que se repartirá entre los propietarios, incluido tú si compras."
+        ]
+      },
+      {
+        "title": "El entorno",
+        "paragraphs": [
+          "Camina por el barrio: transporte, colegios, comercios, aparcamiento, zonas verdes y ruido nocturno. Conversa con vecinos si puedes. Un buen piso en un mal entorno puede no encajar con tu vida diaria.",
+          "Mira también proyectos urbanísticos próximos, que pueden revalorizar la zona o generar obras y molestias."
+        ]
+      },
+      {
+        "title": "Los números y las preguntas finales",
+        "paragraphs": [
+          "Pregunta por qué vende, cuánto tiempo lleva en el mercado, el importe del IBI y la comunidad, y si hay inquilinos u ocupantes. Calcula la cuota con el precio real y el coste total de la operación.",
+          "Si te gusta la vivienda, no tengas prisa por firmar. Primero confirma la viabilidad de tu hipoteca y el valor de tasación, y después da el paso."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "Banco de España: guía de acceso al préstamo hipotecario",
+        "url": "https://www.bde.es/wbe/es/publicaciones/miscelanea/guia-de-acceso-al-prestamo-hipotecario.html"
+      },
+      {
+        "label": "Banco de España: gastos asociados a la hipoteca",
+        "url": "https://clientebancario.bde.es/pcb/es/menu-horizontal/productosservici/financiacion/hipotecas/guia-textual/primerospasoscon/Gastos_asociados_a_la_hipoteca.html"
+      },
+      {
+        "label": "BOE: Código Civil",
+        "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1889-4763"
+      }
+    ]
+  },
+  {
+    "fecha": "2026-10-11",
+    "slug": "pasos-comprar-vivienda-con-hipoteca",
+    "title": "Pasos para comprar una vivienda con hipoteca",
+    "short": "Pasos de la compra",
+    "description": "La hoja de ruta completa para comprar una casa con hipoteca: presupuesto, estudio, búsqueda, arras, tasación, firma y trámites posteriores.",
+    "sections": [
+      {
+        "title": "1. Calcula tu presupuesto",
+        "paragraphs": [
+          "Antes de mirar anuncios, calcula cuánto puedes pagar de cuota y cuánto tienes ahorrado para la entrada y los gastos. Así sabrás qué rango de precios es realista y evitarás enamorarte de lo imposible.",
+          "Usa la calculadora para ver tu límite de cuota, tu límite de ahorro y qué dato pesa más."
+        ]
+      },
+      {
+        "title": "2. Comprueba tu viabilidad",
+        "paragraphs": [
+          "Revisa tu historial de crédito, reúne la documentación y pide un estudio previo. Una simulación con un profesional te dirá si tu perfil encaja y con qué condiciones, antes de que firmes nada.",
+          "Esto te da fuerza de negociación y te ahorra sorpresas con el banco."
+        ]
+      },
+      {
+        "title": "3. Busca y negocia",
+        "paragraphs": [
+          "Visita varias viviendas con un checklist, compara precios de la zona y negocia. Pide siempre la nota simple y los documentos del inmueble. No hay prisa: una compra apresurada suele salir cara.",
+          "Cuando encuentres la vivienda, acuerda el precio y las condiciones de la reserva."
+        ]
+      },
+      {
+        "title": "4. Arras, tasación y oferta",
+        "paragraphs": [
+          "Firma el contrato de arras incluyendo la condición de obtención de la hipoteca. El banco encarga la tasación y, si todo es correcto, te entrega la oferta vinculante. Compara con otras entidades antes de aceptar.",
+          "Si la tasación sale por debajo del precio, renegocia o ajusta tu aportación."
+        ]
+      },
+      {
+        "title": "5. Notaría, impuestos y registro",
+        "paragraphs": [
+          "Recibes la documentación con diez días de antelación, vas al notario, firmas la compraventa y la hipoteca, pagas el impuesto en plazo y se inscribe todo en el Registro. Después, contrata los suministros y organiza la mudanza.",
+          "Con las llaves en la mano, el compromiso es mensual. Mantén un fondo de emergencia y revisa tus gastos para pagar la cuota con tranquilidad."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "Banco de España: guía de acceso al préstamo hipotecario",
+        "url": "https://www.bde.es/wbe/es/publicaciones/miscelanea/guia-de-acceso-al-prestamo-hipotecario.html"
+      },
+      {
+        "label": "Banco de España: contratación de la hipoteca",
+        "url": "https://clientebancario.bde.es/pcb/es/menu-horizontal/productosservici/financiacion/hipotecas/guia-textual/primerospasoscon/Contratacion_de_la_hipoteca.html"
+      },
+      {
+        "label": "Banco de España: gastos asociados a la hipoteca",
+        "url": "https://clientebancario.bde.es/pcb/es/menu-horizontal/productosservici/financiacion/hipotecas/guia-textual/primerospasoscon/Gastos_asociados_a_la_hipoteca.html"
+      }
+    ]
+  },
+  {
+    "fecha": "2026-10-11",
+    "slug": "hipoteca-mayores-de-45-anos",
+    "title": "Hipoteca a partir de los 45 o 50 años: plazos y condiciones",
+    "short": "Hipoteca con más edad",
+    "description": "Cómo influye la edad en el plazo, el seguro y la aprobación de una hipoteca, y qué estrategias ayudan si empiezas a comprar más tarde.",
+    "sections": [
+      {
+        "title": "Por qué importa la edad",
+        "paragraphs": [
+          "Los bancos calculan el plazo de la hipoteca de modo que termine antes de una edad límite, que muchas entidades sitúan alrededor de los 70-75 años, aunque depende de cada política. Cuanto más mayor eres al contratar, menos años tienes para devolver el préstamo.",
+          "Con un plazo más corto, la cuota mensual sube para el mismo importe, y eso afecta a tu capacidad de endeudamiento."
+        ]
+      },
+      {
+        "title": "Un ejemplo con números",
+        "paragraphs": [
+          "Un préstamo de 150.000 euros al 3 % cuesta unos 711 euros al mes a 25 años, pero unos 832 euros a 20 años y unos 1.036 euros a 15 años. Si el plazo disponible es corto, la cuota crece de forma notable.",
+          "Estas cifras son un ejemplo simplificado, pero ilustran por qué la edad condiciona tanto el importe que te prestan."
+        ]
+      },
+      {
+        "title": "El seguro de vida",
+        "paragraphs": [
+          "A mayor edad, el seguro de vida es más caro. Si la hipoteca está bonificada con ese seguro, compara la prima con el ahorro que obtienes: puede que no compense.",
+          "Recuerda que puedes aportar un seguro de otra compañía equivalente, que a veces sale más barato."
+        ]
+      },
+      {
+        "title": "Estrategias que ayudan",
+        "paragraphs": [
+          "Aportar una entrada mayor reduce el importe a financiar y, con él, la cuota. Tener ingresos estables, un historial limpio y poca deuda mejora la aprobación. Un avalista o un cotitular más joven pueden ampliar el plazo posible, aunque implican compromisos importantes.",
+          "También puedes valorar una vivienda algo más económica o con menos gastos, que se ajuste mejor al plazo disponible."
+        ]
+      },
+      {
+        "title": "Comprueba tu caso",
+        "paragraphs": [
+          "Cada entidad aplica criterios distintos de edad y plazo, y una broker sabe cuáles son más flexibles. Una simulación te dirá qué plazo y qué importe son viables para tu perfil.",
+          "Antes de comprometerte, ajusta la calculadora al plazo realista y comprueba que la cuota resultante cabe con holgura en tu presupuesto."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "Banco de España: plazo de amortización",
+        "url": "https://clientebancario.bde.es/pcb/es/menu-horizontal/productosservici/financiacion/hipotecas/guia-textual/primerospasoscon/Plazo_de_amortizacion.html"
+      },
+      {
+        "label": "Banco de España: cuota hipotecaria",
+        "url": "https://clientebancario.bde.es/pcb/es/menu-horizontal/productosservici/financiacion/hipotecas/guia-textual/primerospasoscon/Cuota_hipotecaria.html"
+      },
+      {
+        "label": "Banco de España: guía de acceso al préstamo hipotecario",
+        "url": "https://www.bde.es/wbe/es/publicaciones/miscelanea/guia-de-acceso-al-prestamo-hipotecario.html"
+      }
+    ]
+  },
+  {
+    "fecha": "2026-10-11",
+    "slug": "cuota-hipoteca-ejemplos-importe-plazo",
+    "title": "Cuánto se paga al mes de hipoteca: ejemplos por importe y plazo",
+    "short": "Ejemplos de cuota",
+    "description": "Tabla de ejemplos de cuota mensual e intereses totales para hipotecas de 100.000 a 250.000 euros a 20, 25 y 30 años.",
+    "sections": [
+      {
+        "title": "Cómo se calcula la cuota",
+        "paragraphs": [
+          "La cuota mensual de una hipoteca de tipo fijo depende de tres datos: el capital prestado, el tipo de interés y el plazo. Se calcula con el sistema de amortización francés, en el que la cuota es constante y al principio paga más intereses que capital.",
+          "Los ejemplos de esta guía usan un tipo fijo del 3 % y no incluyen seguros, comisiones ni gastos. Son cifras de referencia para hacerte una idea, no una oferta."
+        ]
+      },
+      {
+        "title": "Ejemplos a 25 años",
+        "paragraphs": [
+          "Con un préstamo de 100.000 euros a 25 años y un 3 %, la cuota es de unos 474 euros y los intereses totales rondan los 42.300. Con 150.000 euros, la cuota sube a unos 711 euros y los intereses a unos 63.400.",
+          "Con 200.000 euros, la cuota es de unos 948 euros con unos 84.500 de intereses; y con 250.000 euros, unos 1.186 euros al mes y unos 105.700 en intereses."
+        ]
+      },
+      {
+        "title": "Qué pasa si cambias el plazo",
+        "paragraphs": [
+          "Alargar el plazo reduce la cuota pero encarece el total. En un préstamo de 200.000 euros al 3 %, la cuota a 20 años es de unos 1.109 euros y los intereses suman unos 66.200; a 25 años son 948 euros y 84.500; a 30 años, 843 euros y 103.600.",
+          "Pasar de 20 a 30 años ahorra unos 266 euros al mes, pero cuesta unos 37.000 euros más en intereses. La decisión depende de tu margen mensual y de tus planes."
+        ]
+      },
+      {
+        "title": "Qué pasa si cambia el tipo",
+        "paragraphs": [
+          "El tipo tiene un efecto parecido. En un préstamo de 150.000 euros a 25 años, la cuota es de unos 673 euros con un 2,5 %, de unos 711 con un 3 % y de unos 751 con un 3,5 %. Medio punto supone unos 40 euros más cada mes.",
+          "En una hipoteca variable, ese cambio puede ocurrir en una revisión. Conviene probar un escenario con más tipo para ver si tu presupuesto lo aguanta."
+        ]
+      },
+      {
+        "title": "Cómo usarlo con tus datos",
+        "paragraphs": [
+          "Estas tablas son solo una guía. Para saber tu cuota real necesitas tu importe, tu plazo y el tipo de una oferta concreta, y después añadir seguros y gastos.",
+          "Introduce tus datos en la calculadora para ver tu resultado personalizado, y si quieres saber qué banco puede darte la mejor oferta, solicita la simulación gratuita con una broker."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "Banco de España: cuota hipotecaria",
+        "url": "https://clientebancario.bde.es/pcb/es/menu-horizontal/productosservici/financiacion/hipotecas/guia-textual/primerospasoscon/Cuota_hipotecaria.html"
+      },
+      {
+        "label": "Banco de España: plazo de amortización",
+        "url": "https://clientebancario.bde.es/pcb/es/menu-horizontal/productosservici/financiacion/hipotecas/guia-textual/primerospasoscon/Plazo_de_amortizacion.html"
+      },
+      {
+        "label": "Banco de España: guía de acceso al préstamo hipotecario",
+        "url": "https://www.bde.es/wbe/es/publicaciones/miscelanea/guia-de-acceso-al-prestamo-hipotecario.html"
       }
     ]
   },
