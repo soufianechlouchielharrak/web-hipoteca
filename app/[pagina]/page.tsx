@@ -2,7 +2,7 @@ import { notFound } from "next/navigation";
 import Article from "@/components/editorial/Article";
 import { LEGAL_COMPLETO, RESPONSABLE, pageMetadata } from "@/lib/site";
 const PAGES = {
-  "sobre-nosotros": ["Sobre TuHipotecaFácil.es", "Una herramienta para entender tu presupuesto antes de comprar una vivienda."],
+  "sobre-nosotros": ["Sobre TuHipotecaFácil.es", "Qué es TuHipotecaFácil.es, cómo calculamos tu presupuesto de compra y qué hacemos, y qué no, para ayudarte a preparar la compra de tu vivienda."],
   contacto: ["Contacto y correcciones", "Comunica una duda sobre el proyecto o una posible corrección de sus contenidos."],
   "aviso-legal": ["Aviso legal", "Identidad del responsable y condiciones de uso de TuHipotecaFácil.es."],
   privacidad: ["Política de privacidad", "Qué información utiliza la calculadora y qué ocurre al usar el asistente o el dictado."],

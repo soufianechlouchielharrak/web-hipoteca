@@ -1,19 +1,25 @@
 import type { Metadata, Viewport } from "next";
-import { SITE_URL } from "@/lib/site";
+import { OG_IMAGE, SITE_NAME, SITE_URL } from "@/lib/site";
 import "./globals.css";
 import "./hipoteca.css";
 import "./brand.css";
 import "./calculadora-compacta.css";
 import "./editorial.css";
 
+// Los iconos salen de app/icon.png y app/apple-icon.png (convención de archivos de Next).
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: "TuHipotecaFácil.es | Calcula qué casa te puedes permitir con IA",
+  title: `${SITE_NAME} | Calcula qué casa te puedes permitir`,
   description: "Calcula tu presupuesto, cuota y gastos de compra. Compara escenarios y entiende tu hipoteca con ayuda de la inteligencia artificial, sin registro.",
-  icons: { icon: "/brand/logo.png" },
+  applicationName: SITE_NAME,
+  openGraph: { siteName: SITE_NAME, locale: "es_ES", type: "website", images: [OG_IMAGE] },
+  twitter: { card: "summary_large_image", images: [OG_IMAGE.url] },
+  formatDetection: { telephone: false },
+  // Código de verificación de Google Search Console (método «Etiqueta HTML»), si se configura.
+  ...(process.env.GOOGLE_SITE_VERIFICATION ? { verification: { google: process.env.GOOGLE_SITE_VERIFICATION } } : {}),
 };
 
-export const viewport: Viewport = { width: "device-width", initialScale: 1 };
+export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#f7f5ef" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (

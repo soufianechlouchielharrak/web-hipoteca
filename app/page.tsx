@@ -11,10 +11,30 @@ import StickySteps from "@/components/sections/StickySteps";
 import Cta from "@/components/sections/Cta";
 import VideoFloat from "@/components/sections/VideoFloat";
 import SearchPopup from "@/components/sections/SearchPopup";
-import { pageMetadata, SITE_URL } from "@/lib/site";
+import { ORG_ID, SITE_NAME, SITE_URL, WEBSITE_ID, jsonLd, pageMetadata } from "@/lib/site";
+import { CONTACTO } from "@/lib/contacto";
 import Interactions from "@/components/Interactions";
 
-export const metadata = pageMetadata("Calculadora de hipoteca con IA: qué casa te puedes permitir", "Calcula tu presupuesto de vivienda, cuota y gastos. Introduce seis datos, compara escenarios y entiende tu hipoteca con IA, sin registro.", "/");
+export const metadata = pageMetadata("Calculadora de hipoteca gratis: qué casa te puedes permitir", "Calcula gratis tu presupuesto, cuota y gastos con seis datos y sin registro. Y si quieres, una broker hipotecaria estudia tu caso sin coste.", "/");
+
+// Entidades reales y visibles en la web; sin valoraciones ni datos inventados.
+const SCHEMA = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization", "@id": ORG_ID, name: SITE_NAME, url: SITE_URL,
+      logo: { "@type": "ImageObject", url: `${SITE_URL}/brand/logo-web.png`, width: 1000, height: 176 },
+      ...(CONTACTO.telefono ? { contactPoint: { "@type": "ContactPoint", telephone: `+34 ${CONTACTO.telefono}`, contactType: "customer service", areaServed: "ES", availableLanguage: "es" } } : {}),
+    },
+    { "@type": "WebSite", "@id": WEBSITE_ID, url: SITE_URL, name: SITE_NAME, inLanguage: "es-ES", publisher: { "@id": ORG_ID } },
+    {
+      "@type": "WebApplication", "@id": `${SITE_URL}/#calculadora`, name: "Calculadora de hipoteca de TuHipotecaFácil.es", url: `${SITE_URL}/#calculadora`,
+      applicationCategory: "FinanceApplication", operatingSystem: "Web", inLanguage: "es-ES", isAccessibleForFree: true,
+      description: "Simulador orientativo de presupuesto de compra, cuota mensual y gastos de una hipoteca.",
+      offers: { "@type": "Offer", price: "0", priceCurrency: "EUR" }, publisher: { "@id": ORG_ID },
+    },
+  ],
+};
 
 export default function Home() {
   return (
@@ -35,7 +55,7 @@ export default function Home() {
       </main>
       <Footer />
       <SearchPopup />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ "@context": "https://schema.org", "@type": "WebApplication", name: "TuHipotecaFácil.es", url: SITE_URL, applicationCategory: "FinanceApplication", operatingSystem: "Web", inLanguage: "es", description: "Simulador orientativo de presupuesto, cuota y gastos de compra de vivienda.", isAccessibleForFree: true }).replace(/</g, "\\u003c") }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(SCHEMA)} />
       <Interactions />
     </>
   );

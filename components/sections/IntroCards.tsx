@@ -22,7 +22,7 @@ export default function IntroCards() {
                 </div>
               </div>
               <div className="tab-img-wrapper call-out-avatar">
-                <img sizes="(max-width: 692px) 100vw, 692px" srcSet="/assets/66a7527e649360728394a53c_ur6styfgj.webp 500w, /assets/66a7527e649360728394a53c_ur6styfgj.webp 692w" alt="Young man with blue shirt." src="/assets/66a7527e649360728394a53c_ur6styfgj.webp" loading="lazy" className="tabs-img call-out-avatar" />
+                <img sizes="(max-width: 692px) 100vw, 692px" srcSet="/assets/66a7527e649360728394a53c_ur6styfgj.webp 500w, /assets/66a7527e649360728394a53c_ur6styfgj.webp 692w" alt="" src="/assets/66a7527e649360728394a53c_ur6styfgj.webp" loading="lazy" className="tabs-img call-out-avatar" />
               </div>
             </div>
           </div>

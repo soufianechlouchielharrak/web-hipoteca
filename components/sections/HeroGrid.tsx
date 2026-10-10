@@ -3,7 +3,7 @@ export default function HeroGrid() {
   return (
     <section data-w-id="beb5314a-1032-8e65-3733-b0d4ec5a2e14" className="section grif-effect-fix">
       <div className="w-layout-blockcontainer container home-hero w-container">
-        <img sizes="(max-width: 767px) 100vw, (max-width: 991px) 728px, 940px" srcSet="/assets/66a7527e649360728394a529_Untitled-design-11.webp 500w, /assets/66a7527e649360728394a529_Untitled-design-11.webp 800w, /assets/66a7527e649360728394a529_Untitled-design-11.webp 1080w, /assets/66a7527e649360728394a529_Untitled-design-11.webp 1440w" alt="Blue gradient blob" src="/assets/66a7527e649360728394a529_Untitled-design-11.webp" loading="lazy" className="hero-blur-image" />
+        <img sizes="(max-width: 767px) 100vw, (max-width: 991px) 728px, 940px" srcSet="/assets/66a7527e649360728394a529_Untitled-design-11.webp 500w, /assets/66a7527e649360728394a529_Untitled-design-11.webp 800w, /assets/66a7527e649360728394a529_Untitled-design-11.webp 1080w, /assets/66a7527e649360728394a529_Untitled-design-11.webp 1440w" alt="" src="/assets/66a7527e649360728394a529_Untitled-design-11.webp" loading="lazy" className="hero-blur-image" />
         <div className="grid-lines-squares-container">
           <div className="grid-line-squares-wrapper">
             <div data-w-id="09fe1811-a701-f3e1-c4fb-62d650748bb8" className="grid-line no-border" />

@@ -1,21 +1,39 @@
 import type { ReactNode } from "react";
 import Nav from "@/components/sections/Nav";
 import Footer from "@/components/sections/Footer";
-import { SITE_URL } from "@/lib/site";
+import { SITE_URL, jsonLd } from "@/lib/site";
 
-export default function Article({ title, intro, path, children, category = "Aprende antes de comprar" }: { title: string; intro: string; path: string; children: ReactNode; category?: string }) {
-  const schema = { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [
-    { "@type": "ListItem", position: 1, name: "Inicio", item: SITE_URL },
-    { "@type": "ListItem", position: 2, name: title, item: SITE_URL + path },
-  ] };
+type Miga = { name: string; path: string };
+
+export default function Article({ title, intro, path, children, category = "Aprende antes de comprar", crumb, parents = [], schema = [] }: {
+  title: string;
+  intro: string;
+  path: string;
+  children: ReactNode;
+  category?: string;
+  /** Nombre corto para la ruta de navegación (por defecto, el título). */
+  crumb?: string;
+  /** Niveles intermedios entre Inicio y esta página, p. ej. Guías. */
+  parents?: Miga[];
+  /** Entidades JSON-LD adicionales de la página. */
+  schema?: Record<string, unknown>[];
+}) {
+  const migas: Miga[] = [{ name: "Inicio", path: "/" }, ...parents, { name: crumb ?? title, path }];
+  const breadcrumb = {
+    "@type": "BreadcrumbList",
+    itemListElement: migas.map((m, i) => ({ "@type": "ListItem", position: i + 1, name: m.name, item: SITE_URL + (m.path === "/" ? "" : m.path) })),
+  };
   return <>
     <Nav />
     <main id="contenido" className="editorial-main">
-      <nav className="breadcrumbs" aria-label="Ruta de navegación"><a href="/">Inicio</a><span aria-hidden> / </span><span>{title}</span></nav>
+      <nav className="breadcrumbs" aria-label="Ruta de navegación">
+        {migas.slice(0, -1).map((m) => <span key={m.path}><a href={m.path}>{m.name}</a><span aria-hidden> / </span></span>)}
+        <span aria-current="page">{migas[migas.length - 1].name}</span>
+      </nav>
       <header className="editorial-head"><p className="editorial-kicker">{category}</p><h1>{title}</h1><p>{intro}</p></header>
       <article className="editorial-body">{children}</article>
     </main>
     <Footer />
-    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, "\\u003c") }} />
+    <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd({ "@context": "https://schema.org", "@graph": [breadcrumb, ...schema] })} />
   </>;
 }
