@@ -247,7 +247,7 @@ export function Contacto({ datos, precio }: { datos?: Datos; precio?: number }) 
         {CONTACTO.telefono && (
           <p className="hc-lead-tel">
             ¿Prefieres llamar?{" "}
-            <a href={`tel:${CONTACTO.telefono.replace(/\s/g, "")}`}>{CONTACTO.telefono}</a>
+            <a href={`tel:+34${CONTACTO.telefono.replace(/\s/g, "")}`}>{CONTACTO.telefono}</a>
             {CONTACTO.nombre && <> · {CONTACTO.nombre}</>}
           </p>
         )}

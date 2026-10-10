@@ -3,15 +3,11 @@ import HeroGrid from "@/components/sections/HeroGrid";
 import Hero from "@/components/sections/Hero";
 import Portatil from "@/components/sections/Portatil";
 import Calculadora from "@/components/calculadora/Calculadora";
-import Features from "@/components/sections/Features";
 import Footer from "@/components/sections/Footer";
 import IntroCards from "@/components/sections/IntroCards";
 import Apps from "@/components/sections/Apps";
 import Search from "@/components/sections/Search";
-import FeaturesTwo from "@/components/sections/FeaturesTwo";
-import FeatureSlider from "@/components/sections/FeatureSlider";
 import StickySteps from "@/components/sections/StickySteps";
-import Testimonials from "@/components/sections/Testimonials";
 import Cta from "@/components/sections/Cta";
 import VideoFloat from "@/components/sections/VideoFloat";
 import SearchPopup from "@/components/sections/SearchPopup";
@@ -32,12 +28,8 @@ export default function Home() {
         </Portatil>
         <IntroCards />
         <Apps />
-        <Features />
         <Search />
-        <FeaturesTwo />
-        <FeatureSlider />
         <StickySteps />
-        <Testimonials />
         <Cta />
         <VideoFloat />
       </main>

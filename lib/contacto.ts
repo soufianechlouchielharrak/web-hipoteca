@@ -6,7 +6,7 @@ export const CONTACTO = {
   registro: "", // Número de inscripción como intermediaria, si aplica
   foto: "", // Ruta en /public, por ejemplo /brand/broker.jpg
   tiempoRespuesta: "", // Solo si es cierto, por ejemplo "en menos de 24 horas laborables"
-  telefono: "",
-  email: "",
+  telefono: "643 51 07 44",
+  email: "", // El correo que recibe las solicitudes está solo en el servidor (app/api/lead/route.ts)
   privacidad: "/privacidad",
 };
