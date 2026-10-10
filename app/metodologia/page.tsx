@@ -3,7 +3,7 @@ import { CRITERIOS, EURIBOR, TIPOS } from "@/lib/hipoteca/datos";
 import { BDE_CUOTA, BDE_GASTOS } from "@/lib/guias";
 import { pageMetadata } from "@/lib/site";
 export const metadata = pageMetadata("Metodología, fuentes y límites de la calculadora", "Consulta las hipótesis de financiación, el cálculo de cuotas y los límites de los datos fiscales, de mercado y de la inteligencia artificial.", "/metodologia");
-export default function Page() { return <Article title="Metodología y fuentes de la calculadora" intro="Qué hay detrás de tus números: una simulación es útil cuando puedes ver sus supuestos. Aquí explicamos qué calcula la herramienta y qué debes contrastar." path="/metodologia" crumb="Metodología">
+export default function Page() { return <Article title="Metodología y fuentes de la calculadora" intro="Qué hay detrás de tus números: una simulación es útil cuando puedes ver sus supuestos. Aquí explicamos qué calcula la herramienta y qué debes contrastar." path="/metodologia" crumb="Metodología" ads>
   <h2>Cálculo financiero, separado de la IA</h2><p>Las cuotas se calculan mediante un motor determinista con amortización francesa. Para un capital P, interés mensual i y n cuotas, la fórmula es P × i / (1 − (1 + i) elevado a −n). Con interés cero, la cuota es P / n. La IA interpreta el texto y explica las cifras; no decide la aprobación de un préstamo.</p>
   <h2>Hipótesis visibles y editables</h2><table><caption>Valores del simulador, no ofertas ni límites universales</caption><tbody>
     <tr><th>Financiación simulada</th><td>{CRITERIOS.ltv.habitual * 100} % para vivienda habitual; {CRITERIOS.ltv.segunda * 100} % para segunda vivienda</td></tr>

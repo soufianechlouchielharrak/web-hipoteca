@@ -2,10 +2,11 @@ import type { ReactNode } from "react";
 import Nav from "@/components/sections/Nav";
 import Footer from "@/components/sections/Footer";
 import { SITE_URL, jsonLd } from "@/lib/site";
+import AdsenseScripts from "@/components/AdsenseScripts";
 
 type Miga = { name: string; path: string };
 
-export default function Article({ title, intro, path, children, category = "Aprende antes de comprar", crumb, parents = [], schema = [] }: {
+export default function Article({ title, intro, path, children, category = "Aprende antes de comprar", crumb, parents = [], schema = [], ads = false }: {
   title: string;
   intro: string;
   path: string;
@@ -17,6 +18,8 @@ export default function Article({ title, intro, path, children, category = "Apre
   parents?: Miga[];
   /** Entidades JSON-LD adicionales de la página. */
   schema?: Record<string, unknown>[];
+  /** Permite anuncios de AdSense: solo en páginas de contenido, nunca en formularios ni páginas legales. */
+  ads?: boolean;
 }) {
   const migas: Miga[] = [{ name: "Inicio", path: "/" }, ...parents, { name: crumb ?? title, path }];
   const breadcrumb = {
@@ -34,6 +37,7 @@ export default function Article({ title, intro, path, children, category = "Apre
       <article className="editorial-body">{children}</article>
     </main>
     <Footer />
+    {ads && <AdsenseScripts />}
     <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd({ "@context": "https://schema.org", "@graph": [breadcrumb, ...schema] })} />
   </>;
 }

@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { OG_IMAGE, SITE_NAME, SITE_URL } from "@/lib/site";
+import { ADSENSE_ACTIVO, ADSENSE_CLIENT } from "@/lib/adsense";
 import "./globals.css";
 import "./hipoteca.css";
 import "./brand.css";
@@ -17,6 +18,8 @@ export const metadata: Metadata = {
   formatDetection: { telephone: false },
   // Código de verificación de Google Search Console (método «Etiqueta HTML»), si se configura.
   ...(process.env.GOOGLE_SITE_VERIFICATION ? { verification: { google: process.env.GOOGLE_SITE_VERIFICATION } } : {}),
+  // Verificación del sitio en AdSense (método «Metaetiqueta»); no carga anuncios.
+  ...(ADSENSE_ACTIVO ? { other: { "google-adsense-account": ADSENSE_CLIENT } } : {}),
 };
 
 export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#f7f5ef" };
