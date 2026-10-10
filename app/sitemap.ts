@@ -15,7 +15,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ["/como-funciona", ACTUALIZADO, 0.6],
     ["/metodologia", ACTUALIZADO, 0.5],
     ["/sobre-nosotros", ACTUALIZADO, 0.4],
-    ...(LEGAL_COMPLETO ? ["/contacto", "/aviso-legal", "/privacidad", "/cookies"].map((p): [string, string, number] => [p, ACTUALIZADO, 0.2]) : []),
+    ...(LEGAL_COMPLETO ? ["/contacto", "/privacidad", "/cookies"].map((p): [string, string, number] => [p, ACTUALIZADO, 0.2]) : []),
   ];
   return paginas.map(([path, lastModified, priority]) => ({ url: SITE_URL + path, lastModified, changeFrequency: "monthly", priority }));
 }

@@ -18,27 +18,30 @@ export function generateStaticParams() { return Object.keys(PAGES).map(pagina =>
 export async function generateMetadata({ params }: Props) {
   const { pagina } = await params;
   if (!valid(pagina)) notFound();
-  return { ...pageMetadata(PAGES[pagina][0], PAGES[pagina][1], `/${pagina}`), ...(!LEGAL_COMPLETO && pagina !== "sobre-nosotros" ? { robots: { index: false, follow: true } } : {}) };
+  // El aviso legal sigue accesible, pero sin indexar: así el NIF y el domicilio no aparecen en los buscadores.
+  const noIndexar = pagina === "aviso-legal" || (!LEGAL_COMPLETO && pagina !== "sobre-nosotros");
+  return { ...pageMetadata(PAGES[pagina][0], PAGES[pagina][1], `/${pagina}`), ...(noIndexar ? { robots: { index: false, follow: true } } : {}) };
 }
 
 const mail = <a href={`mailto:${RESPONSABLE.email}`}>{RESPONSABLE.email}</a>;
 const tel = CONTACTO.telefono ? <a href={`tel:+34${CONTACTO.telefono.replace(/\s/g, "")}`}>{CONTACTO.telefono}</a> : null;
 
-function Identity() {
+// Los datos fiscales completos (NIF y domicilio) solo figuran en el aviso legal, donde los exige la LSSI.
+function Identity({ completo = false }: { completo?: boolean }) {
   return <dl>
-    <dt>Titular</dt><dd>{RESPONSABLE.nombre} (profesional autónomo)</dd>
-    <dt>NIF</dt><dd>{RESPONSABLE.nif}</dd>
-    <dt>Domicilio</dt><dd>{RESPONSABLE.domicilio}</dd>
+    {completo && <><dt>Titular</dt><dd>{RESPONSABLE.nombre} (profesional autónomo)</dd></>}
+    {completo && <><dt>NIF</dt><dd>{RESPONSABLE.nif}</dd></>}
+    {completo && <><dt>Domicilio</dt><dd>{RESPONSABLE.domicilio}</dd></>}
     <dt>Correo electrónico</dt><dd>{mail}</dd>
     {tel && <><dt>Teléfono</dt><dd>{tel}</dd></>}
-    <dt>Sitio web</dt><dd>{SITE_URL.replace("https://", "")}</dd>
+    {completo && <><dt>Sitio web</dt><dd>{SITE_URL.replace("https://", "")}</dd></>}
   </dl>;
 }
 
 function SobreNosotros() {
   return <>
     <h2>Una primera orientación, en lenguaje claro</h2>
-    <p>{SITE_NAME} es un proyecto de {RESPONSABLE.nombre}, profesional autónomo del sector inmobiliario. Reúne una calculadora de capacidad de compra, escenarios de hipoteca y guías prácticas para quien quiere preparar su presupuesto antes de visitar viviendas o hablar con un banco.</p>
+    <p>{SITE_NAME} es un proyecto de un profesional autónomo del sector inmobiliario. Reúne una calculadora de capacidad de compra, escenarios de hipoteca y guías prácticas para quien quiere preparar su presupuesto antes de visitar viviendas o hablar con un banco.</p>
     <p>La idea nace del trabajo diario con compradores: muchas personas empiezan a buscar casa sin saber cuánto pueden gastar de verdad, qué gastos tendrán además de la entrada o qué documentación les pedirá el banco. Esta web intenta responder a esas preguntas antes de que se conviertan en un problema.</p>
     <h2>Qué hacemos y qué no hacemos</h2>
     <p>La calculadora estima tu presupuesto con un motor de cálculo determinista y unas hipótesis que puedes consultar y modificar. El asistente con inteligencia artificial ayuda a interpretar los resultados, pero no hace las cuentas ni decide nada.</p>
@@ -55,6 +58,7 @@ function Contacto() {
   return <>
     <h2>Datos de contacto</h2>
     <Identity />
+    <p>Los datos identificativos del titular figuran en el <a href="/aviso-legal">aviso legal</a>.</p>
     <h2>Si quieres que estudien tu hipoteca</h2>
     <p>La forma más rápida es rellenar la <a href="/simulacion-gratuita">solicitud de simulación gratuita</a>: así la broker hipotecaria recibe los datos que necesita para llamarte preparada.</p>
     <h2>Para comunicar un error</h2>
@@ -68,7 +72,7 @@ function AvisoLegal() {
   return <>
     <h2>Datos identificativos</h2>
     <p>En cumplimiento del artículo 10 de la Ley 34/2002, de servicios de la sociedad de la información y de comercio electrónico, se informa de los datos del titular de este sitio web:</p>
-    <Identity />
+    <Identity completo />
     <h2>Objeto del sitio web</h2>
     <p>{SITE_NAME} ofrece información educativa sobre la compra de vivienda y la financiación hipotecaria, una calculadora orientativa de presupuesto, cuota y gastos, y la posibilidad de solicitar que una profesional de la intermediación hipotecaria colaboradora estudie la viabilidad de tu operación.</p>
     <h2>Condiciones de uso</h2>
@@ -88,7 +92,9 @@ function AvisoLegal() {
 function Privacidad() {
   return <>
     <h2>Responsable del tratamiento</h2>
+    <p>El responsable del tratamiento de tus datos es el titular de {SITE_NAME}. Puedes contactar con él en:</p>
     <Identity />
+    <p>Sus datos identificativos completos figuran en el <a href="/aviso-legal">aviso legal</a>.</p>
     <h2>Datos que tratamos y para qué</h2>
     <h3>Calculadora</h3>
     <p>Los cálculos que haces al rellenar los campos se ejecutan en tu navegador. No necesitas registrarte ni identificarte y esos valores no se guardan en ningún servidor ni en tu dispositivo.</p>
