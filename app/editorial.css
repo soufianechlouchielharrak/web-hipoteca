@@ -10,7 +10,7 @@
 .site-mobile-menu { display: none; }
 .skip-link { position: absolute; top: -100px; padding: 14px; background: #fff; color: #102333; }
 .skip-link:focus { top: 0; z-index: 10; }
-.site-footer { padding: 40px max(24px, calc((100vw - 1180px)/2)); border-top: 1px solid #ded9cd; background: #f2efe7; }
+.site-footer { position: relative; z-index: 10; padding: 40px max(24px, calc((100vw - 1180px)/2)); border-top: 1px solid #ded9cd; background: #f2efe7; }
 .site-footer-links { display: grid; grid-template-columns: repeat(3,1fr); gap: 32px; margin: 20px 0 32px; }
 .site-footer-links h2 { font-size: 15px; font-weight: 600; margin: 0 0 12px; }
 .site-footer-links a { display: block; color: #4e5a63; padding: 8px 0; font-size: 14px; text-decoration: none; }
