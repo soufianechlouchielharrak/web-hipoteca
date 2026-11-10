@@ -10,6 +10,6 @@ export default function Page() { return <><Article title="Cómo funciona la calc
   <p>Las estimaciones de superficie por provincia sirven solo como referencia inicial: no son valoraciones de inmuebles ni un catálogo de viviendas disponibles.</p>
   <a className="editorial-cta" href="/#calculadora">Calcular mi presupuesto</a>
   <p><a href="/metodologia">Consulta las hipótesis y fuentes de la simulación</a>.</p>
-  <h2>Sigue aprendiendo o pide ayuda</h2><p>Si quieres profundizar, lee cómo <a href="/guias/que-casa-me-puedo-permitir">calcular qué casa te puedes permitir</a>, qué <a href="/guias/gastos-comprar-vivienda">gastos tiene comprar una vivienda</a> y las diferencias entre una <a href="/guias/hipoteca-fija-variable-mixta">hipoteca fija, variable o mixta</a>. Y si prefieres que una profesional revise tu caso real, <a href="/simulacion-gratuita">pide tu simulación gratuita con una broker hipotecaria</a>.</p>
+  <h2>Sigue aprendiendo o pide ayuda</h2><p>Si quieres profundizar, lee cómo <a href="/guias/que-casa-me-puedo-permitir">calcular qué casa te puedes permitir</a>, qué <a href="/guias/gastos-comprar-vivienda">gastos tiene comprar una vivienda</a> y las diferencias entre una <a href="/guias/hipoteca-fija-variable-mixta">hipoteca fija, variable o mixta</a>. Y si prefieres que una profesional revise tu caso real, <a href="/simulacion-gratuita">pide tu simulación gratuita con un broker hipotecario</a>.</p>
   <div className="editorial-feature"><FeaturesTwo /></div>
   </Article></>; }

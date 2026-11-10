@@ -143,7 +143,7 @@ export const GUIAS = [
         "title": "Haz la prueba con tus números",
         "paragraphs": [
           "En la calculadora, introduce como ingresos tu rendimiento neto mensual medio, no tu facturación, y elige el tipo de contrato «Autónomo». La herramienta aplica un criterio de esfuerzo más prudente para este perfil, como suelen hacer los bancos.",
-          "El resultado es orientativo. Si quieres saber si tu caso concreto es viable, puedes pedir una simulación gratuita con una broker hipotecaria que revisará tu documentación real."
+          "El resultado es orientativo. Si quieres saber si tu caso concreto es viable, puedes pedir una simulación gratuita con un broker hipotecario que revisará tu documentación real."
         ]
       }
     ],
@@ -432,7 +432,7 @@ export const GUIAS = [
         "title": "Calcula vuestro presupuesto conjunto",
         "paragraphs": [
           "En la calculadora, introduce la suma de los ingresos netos de los dos y las cuotas de los préstamos que tengáis cada uno. Usad la edad del titular más joven, porque es la que suele limitar el plazo máximo.",
-          "Si queréis contrastar vuestro caso real, podéis pedir una simulación gratuita con una broker hipotecaria, que revisará la documentación de ambos."
+          "Si queréis contrastar vuestro caso real, podéis pedir una simulación gratuita con un broker hipotecario, que revisará la documentación de ambos."
         ]
       }
     ],
@@ -493,7 +493,7 @@ export const GUIAS = [
         "title": "Mide tu punto de partida",
         "paragraphs": [
           "La calculadora te muestra qué limita tu presupuesto, si tus ahorros o tus ingresos, y cómo cambia el resultado si reduces deudas o aportas más. Es una forma rápida de saber en qué te conviene trabajar.",
-          "Cuando tengas tu perfil preparado, una broker hipotecaria puede estudiar tu caso real y decirte si la operación es viable."
+          "Cuando tengas tu perfil preparado, un broker hipotecario puede estudiar tu caso real y decirte si la operación es viable."
         ]
       }
     ],
@@ -609,7 +609,7 @@ export const GUIAS = [
         "title": "Cómo comparar ofertas con distinta vinculación",
         "paragraphs": [
           "Pon las ofertas en una tabla con el mismo importe y plazo: tipo sin bonificar, tipo bonificado, coste anual de los productos y TAE. Así verás cuál es mejor sin que el nombre comercial te distraiga.",
-          "Una hipoteca algo más cara pero sin vinculaciones puede ser preferible si no quieres depender de una sola entidad. Si dudas, una broker puede ayudarte a ordenar las ofertas y entender sus condiciones."
+          "Una hipoteca algo más cara pero sin vinculaciones puede ser preferible si no quieres depender de una sola entidad. Si dudas, un broker puede ayudarte a ordenar las ofertas y entender sus condiciones."
         ]
       }
     ],
@@ -653,7 +653,7 @@ export const GUIAS = [
         "title": "Cuánto tiempo es válida",
         "paragraphs": [
           "El certificado de tasación tiene una validez limitada, de seis meses desde su fecha. Si el trámite se retrasa más allá de ese plazo, habrá que renovarla. Conviene coordinar los tiempos de arras, notaría y firma para evitar costes repetidos.",
-          "Tampoco conviene encargar la tasación antes de tener claro el resto del estudio. Primero confirma con el banco o con una broker que tu perfil es viable; después se tasa."
+          "Tampoco conviene encargar la tasación antes de tener claro el resto del estudio. Primero confirma con el banco o con un broker que tu perfil es viable; después se tasa."
         ]
       },
       {
@@ -725,7 +725,7 @@ export const GUIAS = [
         "title": "Cuándo actualizarla",
         "paragraphs": [
           "La información del Registro cambia, así que una nota simple vieja puede quedar desfasada. Pide una actualizada poco antes de firmar la escritura para confirmar que no han aparecido cargas nuevas.",
-          "Con la nota simple en la mano y tu presupuesto claro, el siguiente paso es comprobar con una calculadora o con una broker que la operación es viable para tu perfil."
+          "Con la nota simple en la mano y tu presupuesto claro, el siguiente paso es comprobar con una calculadora o con un broker que la operación es viable para tu perfil."
         ]
       }
     ],
@@ -957,7 +957,7 @@ export const GUIAS = [
         "title": "Antes de decidirte",
         "paragraphs": [
           "Valora la liquidez que te queda después de la compra, la posibilidad de vender sin pérdidas y el riesgo de concentrar demasiado patrimonio en un solo inmueble.",
-          "Si quieres saber qué financiación podrías conseguir para una segunda vivienda en tu caso, una broker puede estudiarlo sin compromiso con todas las entidades."
+          "Si quieres saber qué financiación podrías conseguir para una segunda vivienda en tu caso, un broker puede estudiarlo sin compromiso con todas las entidades."
         ]
       }
     ],
@@ -1073,7 +1073,7 @@ export const GUIAS = [
         "title": "Cuidado con el sobreendeudamiento",
         "paragraphs": [
           "Financiar más del 80 % supone cuotas mayores y menos margen ante imprevistos. No basta con conseguir la hipoteca: debes poder asumirla con comodidad, incluso con una subida de tipos.",
-          "Usa la calculadora para ver tu cuota y el porcentaje de ingresos que representa, y pide a una broker que estudie tu caso para confirmar qué ayudas te corresponden."
+          "Usa la calculadora para ver tu cuota y el porcentaje de ingresos que representa, y pide a un broker que estudie tu caso para confirmar qué ayudas te corresponden."
         ]
       }
     ],
@@ -1247,7 +1247,7 @@ export const GUIAS = [
         "title": "Revísalos cada año",
         "paragraphs": [
           "Las primas se revisan y las coberturas cambian. Compara cada año o cada dos, porque la competencia entre aseguradoras puede ahorrarte dinero. Si tu hipoteca está bonificada, comprueba antes que la nueva póliza sigue cumpliendo las condiciones.",
-          "Una broker puede ayudarte a valorar si te conviene mantener los seguros del banco o llevar los tuyos sin perder bonificación."
+          "Un broker puede ayudarte a valorar si te conviene mantener los seguros del banco o llevar los tuyos sin perder bonificación."
         ]
       }
     ],
@@ -1363,7 +1363,7 @@ export const GUIAS = [
         "title": "Comprueba tu caso",
         "paragraphs": [
           "Introduce tus ahorros en la calculadora para saber qué precio podrías alcanzar y si tu límite está en la cuota o en el dinero disponible. Si falta ahorro, a veces es más eficaz ajustar el precio objetivo que alargar la búsqueda.",
-          "Una simulación con una broker te dirá si necesitas ahorrar más antes de empezar o si ya estás en condiciones de buscar vivienda."
+          "Una simulación con un broker te dirá si necesitas ahorrar más antes de empezar o si ya estás en condiciones de buscar vivienda."
         ]
       }
     ],
@@ -1420,7 +1420,7 @@ export const GUIAS = [
       {
         "title": "Cómo empezar con una simulación gratuita",
         "paragraphs": [
-          "Esta web te permite solicitar una simulación gratuita de viabilidad: una broker certificada estudia tu caso y te llama para decirte si tu hipoteca es viable y en qué condiciones, sin compromiso.",
+          "Esta web te permite solicitar una simulación gratuita de viabilidad: un broker certificado estudia tu caso y te llama para decirte si tu hipoteca es viable y en qué condiciones, sin compromiso.",
           "Antes, usa la calculadora para tener una referencia. Cuanto más claros sean tus datos, más útil será la conversación."
         ]
       }
@@ -1478,7 +1478,7 @@ export const GUIAS = [
       {
         "title": "Qué hacer si ya has tenido problemas",
         "paragraphs": [
-          "No siempre es un final. Algunas entidades valoran la situación actual y el tiempo transcurrido, y el estudio de una broker puede orientar el caso hacia quien lo valore mejor.",
+          "No siempre es un final. Algunas entidades valoran la situación actual y el tiempo transcurrido, y el estudio de un broker puede orientar el caso hacia quien lo valore mejor.",
           "Sé transparente en la solicitud: ocultar una deuda se detecta y daña tu credibilidad. Con un plan claro de regularización, tu caso puede ser viable."
         ]
       }
@@ -1826,7 +1826,7 @@ export const GUIAS = [
       {
         "title": "Comprueba tu caso",
         "paragraphs": [
-          "Cada entidad aplica criterios distintos de edad y plazo, y una broker sabe cuáles son más flexibles. Una simulación te dirá qué plazo y qué importe son viables para tu perfil.",
+          "Cada entidad aplica criterios distintos de edad y plazo, y un broker sabe cuáles son más flexibles. Una simulación te dirá qué plazo y qué importe son viables para tu perfil.",
           "Antes de comprometerte, ajusta la calculadora al plazo realista y comprueba que la cuota resultante cabe con holgura en tu presupuesto."
         ]
       }
@@ -1885,7 +1885,7 @@ export const GUIAS = [
         "title": "Cómo usarlo con tus datos",
         "paragraphs": [
           "Estas tablas son solo una guía. Para saber tu cuota real necesitas tu importe, tu plazo y el tipo de una oferta concreta, y después añadir seguros y gastos.",
-          "Introduce tus datos en la calculadora para ver tu resultado personalizado, y si quieres saber qué banco puede darte la mejor oferta, solicita la simulación gratuita con una broker."
+          "Introduce tus datos en la calculadora para ver tu resultado personalizado, y si quieres saber qué banco puede darte la mejor oferta, solicita la simulación gratuita con un broker."
         ]
       }
     ],

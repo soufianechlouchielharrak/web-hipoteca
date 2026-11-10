@@ -7,7 +7,7 @@ import { CONTACTO } from "@/lib/contacto";
 
 const PASOS = [
   "Rellenas tu solicitud en menos de dos minutos.",
-  "Una broker hipotecaria titulada estudia tu caso con tu situación real.",
+  "Un broker hipotecario titulado estudia tu caso con tu situación real.",
   "Te dice si la hipoteca es viable o no, sin coste.",
 ];
 
@@ -91,7 +91,7 @@ export function Contacto({ datos, precio }: { datos?: Datos; precio?: number }) 
       <section className="hc-card hc-lead" id="hc-contacto" aria-labelledby="hc-lead-t">
         <div className="hc-lead-oferta">
           <span className="hc-lead-badge">100 % gratuito</span>
-          <h3 className="hc-h3" id="hc-lead-t">¿Es viable tu hipoteca? Una broker te llama y lo confirma</h3>
+          <h3 className="hc-h3" id="hc-lead-t">¿Es viable tu hipoteca? Un broker te llama y lo confirma</h3>
         </div>
 
         {enviado ? (
@@ -224,7 +224,7 @@ export function Contacto({ datos, precio }: { datos?: Datos; precio?: number }) 
             </details>
 
             <p className="hc-help hc-lead-envio">
-              Solo enviamos lo que rellenes en este formulario, para que la broker prepare tu caso antes de llamarte. Puedes dejar en blanco los campos que no sepas.
+              Solo enviamos lo que rellenes en este formulario, para que el broker prepare tu caso antes de llamarte. Puedes dejar en blanco los campos que no sepas.
               {tieneDatos && <> Los ingresos, ahorros y precio se han tomado de tu simulación y puedes cambiarlos.</>}
             </p>
 
@@ -253,7 +253,7 @@ export function Contacto({ datos, precio }: { datos?: Datos; precio?: number }) 
         )}
 
         <div className="hc-lead-info">
-          <p className="hc-lead-intro">Una broker hipotecaria titulada te llama para decirte si la hipoteca es viable o no, con tus datos reales.</p>
+          <p className="hc-lead-intro">Un broker hipotecario titulado te llama para decirte si la hipoteca es viable o no, con tus datos reales.</p>
           <h4 className="hc-lead-subt">Cómo funciona</h4>
           <ol className="hc-steps" aria-label="Cómo funciona">
             {PASOS.map((paso, i) => (
@@ -265,7 +265,7 @@ export function Contacto({ datos, precio }: { datos?: Datos; precio?: number }) 
             <div className="hc-broker">
               {CONTACTO.foto && (
                 // eslint-disable-next-line @next/next/no-img-element
-                <img src={CONTACTO.foto} alt={CONTACTO.nombre ? `Foto de ${CONTACTO.nombre}` : "Foto de la broker"} width={64} height={64} loading="lazy" />
+                <img src={CONTACTO.foto} alt={CONTACTO.nombre ? `Foto de ${CONTACTO.nombre}` : "Foto del broker"} width={64} height={64} loading="lazy" />
               )}
               <div>
                 {CONTACTO.nombre && <b>{CONTACTO.nombre}</b>}

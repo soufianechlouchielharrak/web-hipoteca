@@ -19,7 +19,7 @@ export default function NotFound() {
       <article className="editorial-body">
         <ul>
           <li><a href="/#calculadora">Calculadora de hipoteca: qué casa te puedes permitir</a></li>
-          <li><a href="/simulacion-gratuita">Simulación gratuita con una broker hipotecaria</a></li>
+          <li><a href="/simulacion-gratuita">Simulación gratuita con un broker hipotecario</a></li>
           <li><a href="/guias">Guías para comprar vivienda con hipoteca</a></li>
           <li><a href="/como-funciona">Cómo funciona la calculadora</a></li>
         </ul>

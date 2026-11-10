@@ -29,10 +29,10 @@ export default async function Page({ params }: Props) {
     <h2>Fuentes y límites</h2><ul>{g.sources.map(s=><li key={s.url}><a href={s.url}>{s.label}</a></li>)}</ul>
     <p>Los ejemplos son hipotéticos. Consulta también nuestra <a href="/metodologia">metodología y criterios de actualización</a>.</p>
     <a className="editorial-cta" href="/#calculadora">Probar con mis datos</a>
-    <aside className="editorial-broker" aria-label="Estudio gratuito con una broker">
+    <aside className="editorial-broker" aria-label="Estudio gratuito con un broker">
       <p className="editorial-broker-kicker">100 % gratuito</p>
-      <h2>¿Quieres que una broker estudie tu caso?</h2>
-      <p>Una broker hipotecaria titulada revisa tu situación real y te dice si la hipoteca es viable o no, sin coste.</p>
+      <h2>¿Quieres que un broker estudie tu caso?</h2>
+      <p>Un broker hipotecario titulado revisa tu situación real y te dice si la hipoteca es viable o no, sin coste.</p>
       <a className="editorial-cta" href="/simulacion-gratuita">Pedir mi simulación gratis</a>
     </aside>
     <h2>Sigue preparando tu compra</h2><ul>{GUIAS.filter(other=>other.slug!==g.slug).map(other=><li key={other.slug}><a href={`/guias/${other.slug}`}>{other.short}</a></li>)}</ul>

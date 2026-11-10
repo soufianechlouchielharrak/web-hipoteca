@@ -69,7 +69,7 @@ export default function Hero() {
                   Calcular mi hipoteca
                 </div>
               </a>
-              <a href="/simulacion-gratuita" className="hc-alt-cta">Que una broker me haga una simulación gratis →</a>
+              <a href="/simulacion-gratuita" className="hc-alt-cta">Que un broker me haga una simulación gratis →</a>
               <div style={{ WebkitTransform: "translate3d(50%, 130%, 0) scale3d(0, 0, 1) rotateX(0) rotateY(0) rotateZ(45deg) skew(0, 0)", MozTransform: "translate3d(50%, 130%, 0) scale3d(0, 0, 1) rotateX(0) rotateY(0) rotateZ(45deg) skew(0, 0)", msTransform: "translate3d(50%, 130%, 0) scale3d(0, 0, 1) rotateX(0) rotateY(0) rotateZ(45deg) skew(0, 0)", transform: "translate3d(50%, 130%, 0) scale3d(0, 0, 1) rotateX(0) rotateY(0) rotateZ(45deg) skew(0, 0)" }} className="qr-div-overflow is-hero-button">
                 <div className="qr-wp">
                   <span className="brand-cta-note">Sin registro. Directamente en tu navegador.</span>

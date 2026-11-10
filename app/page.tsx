@@ -15,7 +15,7 @@ import { ORG_ID, SITE_NAME, SITE_URL, WEBSITE_ID, jsonLd, pageMetadata } from "@
 import { CONTACTO } from "@/lib/contacto";
 import Interactions from "@/components/Interactions";
 
-export const metadata = pageMetadata("Calculadora de hipoteca gratis: qué casa te puedes permitir", "Calcula gratis tu presupuesto, cuota y gastos con seis datos y sin registro. Y si quieres, una broker hipotecaria estudia tu caso sin coste.", "/");
+export const metadata = pageMetadata("Calculadora de hipoteca gratis: qué casa te puedes permitir", "Calcula gratis tu presupuesto, cuota y gastos con seis datos y sin registro. Y si quieres, un broker hipotecario estudia tu caso sin coste.", "/");
 
 // Entidades reales y visibles en la web; sin valoraciones ni datos inventados.
 const SCHEMA = {

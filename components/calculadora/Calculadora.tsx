@@ -203,7 +203,7 @@ export default function Calculadora() {
               </span>
               <span className="hc-sticky-cta">Ver resultado <Flecha /></span>
             </a>
-            <a className="hc-broker-link" href="#hc-contacto">Que una broker me haga la simulación gratis →</a>
+            <a className="hc-broker-link" href="#hc-contacto">Que un broker me haga la simulación gratis →</a>
           </section>
 
           <details className="hc-advisor-disclosure hc-card" open={verAsesor} onToggle={(e) => setVerAsesor(e.currentTarget.open)}>
@@ -214,9 +214,9 @@ export default function Calculadora() {
 
         <div className="hc-col">
           <Resultado datos={datos} r={r} precioObjetivo={precioObjetivo} alCambiarPrecio={setPrecioObjetivo} />
-          <aside className="hc-nudge" aria-label="Estudio gratuito con una broker">
-            <p><b>¿Es viable con tu caso real?</b> Una broker lo comprueba gratis con tus datos.</p>
-            <a className="hc-nudge-btn" href="#hc-contacto">Que me llame una broker</a>
+          <aside className="hc-nudge" aria-label="Estudio gratuito con un broker">
+            <p><b>¿Es viable con tu caso real?</b> Un broker lo comprueba gratis con tus datos.</p>
+            <a className="hc-nudge-btn" href="#hc-contacto">Que me llame un broker</a>
           </aside>
           <Contacto datos={datos} precio={r.des.precio} />
         </div>
