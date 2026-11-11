@@ -5,7 +5,7 @@ import { CCAA, type Ccaa } from "@/lib/hipoteca/datos";
 import { gastosCompra } from "@/lib/hipoteca/calculo";
 
 /** Fecha de la última revisión de los datos de referencia de las herramientas. */
-export const REVISION_DATOS = "2026-11-10";
+export const REVISION_DATOS = "2026-11-11";
 
 // ---------------------------------------------------------------------------------------------
 // Cuota y cuadro de amortización (sistema francés, tipo constante)
@@ -257,6 +257,156 @@ export function compararTipos(e: EntradaComparador): Escenario[] {
 }
 
 // ---------------------------------------------------------------------------------------------
+// TAE y comparación de ofertas
+
+export interface EntradaOferta {
+  /** Tipo de interés nominal anual, en %. */
+  tin: number;
+  /** Comisión de apertura, en % del capital. */
+  apertura: number;
+  /** Otros gastos iniciales que entran en la TAE (tasación, estudio...), en euros. */
+  gastosIniciales: number;
+  /** Coste anual de los productos que exige la oferta (seguros, plan, cuenta...), en euros. */
+  costeAnual: number;
+}
+
+export interface ResultadoOferta {
+  cuota: number;
+  /** Cuota del préstamo más la parte mensual de los productos vinculados. */
+  cuotaConProductos: number;
+  tae: number;
+  intereses: number;
+  /** Comisión, gastos iniciales y productos vinculados durante todo el plazo. */
+  otrosCostes: number;
+  /** Intereses más otros costes. */
+  costeTotal: number;
+}
+
+/** TAE por equivalencia financiera: lo recibido menos los gastos iniciales iguala el valor actual de los pagos mensuales. */
+export function calcularOferta(capital: number, anos: number, o: EntradaOferta): ResultadoOferta {
+  const meses = Math.max(1, Math.round(anos * 12));
+  const cuota = cuotaMensual(capital, o.tin, meses);
+  const mensualProductos = o.costeAnual / 12;
+  const inicial = (capital * o.apertura) / 100 + o.gastosIniciales;
+  const pago = cuota + mensualProductos;
+  const recibido = capital - inicial;
+  const intereses = sumaIntereses(cuadro(capital, o.tin, meses));
+  const otrosCostes = inicial + mensualProductos * meses;
+  let tae = 0;
+  if (capital > 0 && recibido > 0 && pago > 0) {
+    const valorActual = (r: number) => (r === 0 ? pago * meses : (pago * (1 - Math.pow(1 + r, -meses))) / r);
+    let lo = 0, hi = 0.05;
+    for (let i = 0; i < 80; i++) {
+      const mid = (lo + hi) / 2;
+      if (valorActual(mid) > recibido) lo = mid; else hi = mid;
+    }
+    tae = (Math.pow(1 + (lo + hi) / 2, 12) - 1) * 100;
+  }
+  return { cuota, cuotaConProductos: pago, tae, intereses, otrosCostes, costeTotal: intereses + otrosCostes };
+}
+
+// ---------------------------------------------------------------------------------------------
+// ¿Compensa cambiar de hipoteca?
+
+export interface EntradaCambio {
+  capitalPendiente: number;
+  tinActual: number;
+  anosRestantes: number;
+  tinNuevo: number;
+  /** Comisión o compensación que cobra el banco actual, en % del capital pendiente. */
+  comision: number;
+  /** Otros costes del cambio (tasación, notaría, registro, gestoría), en euros. */
+  otrosCostes: number;
+}
+
+export interface ResultadoCambio {
+  valido: boolean;
+  cuotaActual: number;
+  cuotaNueva: number;
+  ahorroMensual: number;
+  interesesActuales: number;
+  interesesNuevos: number;
+  ahorroIntereses: number;
+  costes: number;
+  ahorroNeto: number;
+  /** Meses de cuota ahorrada necesarios para cubrir los costes; null si no hay ahorro mensual. */
+  mesesRecuperar: number | null;
+  meses: number;
+}
+
+export function cambioHipoteca(e: EntradaCambio): ResultadoCambio {
+  const meses = Math.max(1, Math.round(e.anosRestantes * 12));
+  const cuotaActual = cuotaMensual(e.capitalPendiente, e.tinActual, meses);
+  const cuotaNueva = cuotaMensual(e.capitalPendiente, e.tinNuevo, meses);
+  const interesesActuales = sumaIntereses(cuadro(e.capitalPendiente, e.tinActual, meses));
+  const interesesNuevos = sumaIntereses(cuadro(e.capitalPendiente, e.tinNuevo, meses));
+  const costes = (e.capitalPendiente * e.comision) / 100 + Math.max(0, e.otrosCostes);
+  const ahorroMensual = cuotaActual - cuotaNueva;
+  const ahorroIntereses = interesesActuales - interesesNuevos;
+  return {
+    valido: e.capitalPendiente > 0,
+    cuotaActual, cuotaNueva, ahorroMensual, interesesActuales, interesesNuevos, ahorroIntereses, costes,
+    ahorroNeto: ahorroIntereses - costes,
+    mesesRecuperar: ahorroMensual > 0.005 ? Math.ceil(costes / ahorroMensual) : null,
+    meses,
+  };
+}
+
+// ---------------------------------------------------------------------------------------------
+// Comprar o alquilar (comparación con hipótesis explícitas)
+
+export interface EntradaCompraAlquiler {
+  precio: number;
+  /** % del precio que aportas de entrada. */
+  entradaPct: number;
+  tin: number;
+  anosHipoteca: number;
+  ccaa: Ccaa;
+  alquilerMensual: number;
+  /** Subida anual del alquiler, en %. */
+  subidaAlquiler: number;
+  /** IBI, comunidad, seguro y mantenimiento, en % anual del precio. */
+  gastosPropietario: number;
+  /** Variación anual del precio de la vivienda, en %. */
+  variacionPrecio: number;
+  /** Rentabilidad anual neta del dinero que no inviertes en la vivienda, en %. */
+  rentabilidadAhorro: number;
+  /** Gastos de venta (agencia, plusvalía...), en % del precio de venta. */
+  gastosVenta: number;
+  horizonteAnos: number;
+}
+
+export interface ResultadoCompraAlquiler {
+  /** Dinero que sale menos lo que se recupera al vender, a lo largo del horizonte. */
+  costeComprar: number;
+  /** Alquileres pagados menos lo que rinde el dinero de la entrada y los gastos de compra. */
+  costeAlquilar: number;
+  valorFinal: number;
+  deudaPendiente: number;
+}
+
+export function compraVsAlquiler(e: EntradaCompraAlquiler): ResultadoCompraAlquiler {
+  const meses = Math.round(e.horizonteAnos * 12);
+  const plazo = Math.round(e.anosHipoteca * 12);
+  const entrada = (e.precio * e.entradaPct) / 100;
+  const prestamo = e.precio - entrada;
+  const gastos = impuestosCompra({ precio: e.precio, ccaa: e.ccaa, vivienda: "usada", joven: false }).total;
+  const cuota = cuotaMensual(prestamo, e.tin, plazo);
+  const pagadas = Math.min(meses, plazo);
+  const deudaPendiente = pendienteTras(prestamo, e.tin, plazo, pagadas);
+  const valorFinal = e.precio * Math.pow(1 + e.variacionPrecio / 100, e.horizonteAnos);
+  const mantener = (e.precio * e.gastosPropietario) / 100 * e.horizonteAnos;
+  const recuperado = valorFinal * (1 - e.gastosVenta / 100) - deudaPendiente;
+  const costeComprar = entrada + gastos + cuota * pagadas + mantener - recuperado;
+
+  let alquileres = 0;
+  for (let m = 0; m < meses; m++) alquileres += e.alquilerMensual * Math.pow(1 + e.subidaAlquiler / 100, Math.floor(m / 12));
+  const ahorrado = entrada + gastos;
+  const rendimiento = ahorrado * (Math.pow(1 + e.rentabilidadAhorro / 100, e.horizonteAnos) - 1);
+  return { costeComprar, costeAlquilar: alquileres - rendimiento, valorFinal, deudaPendiente };
+}
+
+// ---------------------------------------------------------------------------------------------
 // Catálogo de herramientas (para el índice, la navegación y los enlaces entre páginas)
 
 export interface Herramienta {
@@ -271,6 +421,8 @@ export const HERRAMIENTAS: Herramienta[] = [
   { slug: "amortizacion-anticipada", titulo: "Calculadora de amortización anticipada", corto: "Amortizar la hipoteca", descripcion: "Compara reducir la cuota o el plazo, cuánto interés te ahorras y si compensa la comisión." },
   { slug: "comparador-tipos-hipoteca", titulo: "Comparador de hipoteca fija, variable y mixta", corto: "Fija, variable o mixta", descripcion: "Cuota, intereses totales y qué pasaría con tu cuota si el euríbor sube uno o dos puntos." },
   { slug: "cuadro-amortizacion-hipoteca", titulo: "Cuadro de amortización de la hipoteca", corto: "Cuadro de amortización", descripcion: "Cuota mensual, reparto entre capital e intereses año a año y descarga del cuadro completo en CSV." },
+  { slug: "calculadora-tae-hipoteca", titulo: "Calculadora de TAE y comparador de dos ofertas", corto: "TAE y comparar ofertas", descripcion: "Calcula la TAE de una oferta con sus comisiones y productos vinculados y compara cuál sale más barata en total." },
+  { slug: "cambiar-hipoteca-compensa", titulo: "¿Compensa cambiar de hipoteca? Simulador de subrogación", corto: "¿Compensa cambiar de hipoteca?", descripcion: "Ahorro mensual y total al pasar a un tipo más bajo, costes del cambio y en cuántos meses los recuperas." },
 ];
 
 /** Guía → herramienta que más ayuda a ponerla en práctica. */
@@ -284,8 +436,12 @@ export const HERRAMIENTA_DE_GUIA: Record<string, string> = {
   "comision-amortizacion-anticipada-hipoteca": "amortizacion-anticipada",
   "hipoteca-fija-variable-mixta": "comparador-tipos-hipoteca",
   "que-es-el-euribor": "comparador-tipos-hipoteca",
-  "tin-tae-diferencias": "comparador-tipos-hipoteca",
+  "tin-tae-diferencias": "calculadora-tae-hipoteca",
+  "productos-vinculados-bonificaciones-hipoteca": "calculadora-tae-hipoteca",
+  "fein-fiae-oferta-vinculante": "calculadora-tae-hipoteca",
   "cuota-hipoteca-ejemplos-importe-plazo": "cuadro-amortizacion-hipoteca",
   "hipoteca-mayores-de-45-anos": "cuadro-amortizacion-hipoteca",
-  "subrogacion-novacion-hipoteca": "comparador-tipos-hipoteca",
+  "subrogacion-novacion-hipoteca": "cambiar-hipoteca-compensa",
+  "hipoteca-80-90-100-financiacion": "impuestos-compra-vivienda",
+  "comprar-o-alquilar-con-numeros": "cuadro-amortizacion-hipoteca",
 };

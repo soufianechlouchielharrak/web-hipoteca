@@ -7,12 +7,12 @@ import {
 } from "@/lib/herramientas";
 
 /** Convierte el texto de un campo en número (acepta coma decimal). */
-const aNumero = (t: string) => {
+export const aNumero = (t: string) => {
   const n = parseFloat(t.replace(",", "."));
   return Number.isFinite(n) ? n : 0;
 };
 
-function Campo({ etiqueta, valor, onChange, sufijo, paso = "any", ayuda }: { etiqueta: string; valor: string; onChange: (v: string) => void; sufijo?: string; paso?: string; ayuda?: string }) {
+export function Campo({ etiqueta, valor, onChange, sufijo, paso = "any", ayuda }: { etiqueta: string; valor: string; onChange: (v: string) => void; sufijo?: string; paso?: string; ayuda?: string }) {
   const id = useId();
   return <div className="tool-field">
     <label htmlFor={id}>{etiqueta}</label>
@@ -21,15 +21,15 @@ function Campo({ etiqueta, valor, onChange, sufijo, paso = "any", ayuda }: { eti
   </div>;
 }
 
-function Selector({ etiqueta, valor, onChange, children, ancho }: { etiqueta: string; valor: string; onChange: (v: string) => void; children: ReactNode; ancho?: boolean }) {
+export function Selector({ etiqueta, valor, onChange, children, ancho }: { etiqueta: string; valor: string; onChange: (v: string) => void; children: ReactNode; ancho?: boolean }) {
   const id = useId();
   return <div className={`tool-field${ancho ? " tool-wide" : ""}`}><label htmlFor={id}>{etiqueta}</label><div className="tool-input"><select id={id} value={valor} onChange={(e) => onChange(e.target.value)}>{children}</select></div></div>;
 }
 
-const Kpi = ({ titulo, valor, nota, destacado }: { titulo: string; valor: string; nota?: string; destacado?: boolean }) =>
+export const Kpi = ({ titulo, valor, nota, destacado }: { titulo: string; valor: string; nota?: string; destacado?: boolean }) =>
   <div className={`tool-kpi${destacado ? " is-main" : ""}`}><span>{titulo}</span><b>{valor}</b>{nota && <small>{nota}</small>}</div>;
 
-const plazo = (meses: number) => {
+export const plazo = (meses: number) => {
   const a = Math.floor(meses / 12), m = meses % 12;
   return `${a} ${a === 1 ? "año" : "años"}${m ? ` y ${m} ${m === 1 ? "mes" : "meses"}` : ""}`;
 };

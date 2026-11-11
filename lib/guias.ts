@@ -1904,4 +1904,126 @@ export const GUIAS = [
       }
     ]
   },
+  {
+    "fecha": "2026-11-11",
+    "slug": "hipoteca-80-90-100-financiacion",
+    "title": "Hipoteca al 80, 90 o 100 %: cuánto financia el banco y qué cambia",
+    "short": "Porcentaje de financiación",
+    "description": "Qué significa que un banco financie el 80, el 90 o el 100 % de la vivienda, cómo cambian la entrada, la cuota y los intereses, y por qué los gastos de compra hay que pagarlos igualmente.",
+    "sections": [
+      {
+        "title": "Qué es el porcentaje de financiación",
+        "paragraphs": [
+          "El porcentaje de financiación es la parte del valor de la vivienda que te presta el banco. Si compras un piso de 200.000 euros y te conceden 160.000, la financiación es del 80 % y la diferencia, 40.000 euros, es la entrada que aportas con tus ahorros.",
+          "Para calcularlo, la entidad suele tomar el menor de dos valores: el precio de compraventa o el valor de tasación. Si la tasación sale por debajo del precio, el préstamo máximo baja con ella y la parte que falta tienes que cubrirla tú."
+        ]
+      },
+      {
+        "title": "Por qué el 80 % es la referencia habitual",
+        "paragraphs": [
+          "No existe una cifra única que obligue a todos los bancos, pero lo más habitual es que financien como máximo alrededor del 80 % para una vivienda habitual, y menos para una segunda vivienda o para una inversión. Es una política de riesgo: cuanto más pequeña es la entrada, menos margen tiene la entidad si el valor de la vivienda baja y la hipoteca llega a impagarse.",
+          "Por eso, aunque tengas ingresos suficientes para pagar la cuota, una entrada baja puede dejarte fuera de algunas ofertas o encarecer las condiciones. Una financiación más alta puede venir con un tipo más caro, con más productos vinculados o con exigencias de garantías adicionales."
+        ]
+      },
+      {
+        "title": "Cómo cambian la cuota y los intereses",
+        "paragraphs": [
+          "Cada punto de financiación que añades aumenta el capital prestado y, con él, la cuota y los intereses totales. La tabla del final de esta guía lo cuantifica para una vivienda de 200.000 euros con las mismas condiciones en todos los casos, para que veas solo el efecto del porcentaje.",
+          "Fíjate también en el ingreso mensual neto que haría falta para que esa cuota no supere el 35 % de los ingresos, un umbral de esfuerzo que se usa como referencia habitual. Financiar más no solo cuesta más: exige ingresos más altos para que el banco lo vea viable."
+        ]
+      },
+      {
+        "title": "Aunque financies el 100 %, los gastos hay que pagarlos",
+        "paragraphs": [
+          "Un error frecuente es pensar que con una financiación del 100 % no necesitas ahorros. La hipoteca cubre, como máximo, el valor de la vivienda; los impuestos de la compra, la notaría, el registro y la gestoría son aparte y se pagan al comprar. En la tabla verás cuánto ahorro mínimo necesitas en cada caso con los gastos de ejemplo de una vivienda de segunda mano.",
+          "Esos gastos varían según la comunidad autónoma y el tipo de vivienda. Puedes calcularlos con tu precio en la calculadora de impuestos y gastos de la compra."
+        ]
+      },
+      {
+        "title": "Cómo se consiguen porcentajes más altos",
+        "paragraphs": [
+          "Algunas entidades financian más del 80 % si aportas garantías adicionales, como un avalista o una segunda propiedad en garantía, o en viviendas de su propia cartera de inmuebles. También existen líneas públicas de aval para jóvenes que permiten acceder a financiaciones altas con menos entrada; sus requisitos y plazos cambian, así que conviene consultarlos en las fuentes oficiales antes de contar con ellos.",
+          "Si tu entrada es limitada, un broker hipotecario puede comparar qué entidades financian el porcentaje que necesitas y con qué condiciones, sin coste para ti."
+        ]
+      },
+      {
+        "title": "Cómo decidir tu porcentaje",
+        "paragraphs": [
+          "Aportar más entrada reduce la cuota y los intereses, pero no conviene vaciar tus ahorros: después de comprar necesitas un colchón para imprevistos, reformas y los gastos de mantenimiento. Entrar con poca entrada te deja con una cuota más alta y menos margen si suben los tipos o bajan tus ingresos.",
+          "Una forma práctica de decidir es probar varias combinaciones: calcula la cuota con cada porcentaje, comprueba que te deja un margen cómodo sobre tus ingresos y decide cuánto ahorro quieres conservar. Tu situación concreta y la valoración del banco son las que mandan."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "Banco de España: guía de acceso al préstamo hipotecario",
+        "url": "https://www.bde.es/wbe/es/publicaciones/miscelanea/guia-de-acceso-al-prestamo-hipotecario.html"
+      },
+      {
+        "label": "Banco de España: gastos asociados a la hipoteca",
+        "url": "https://clientebancario.bde.es/pcb/es/menu-horizontal/productosservici/financiacion/hipotecas/guia-textual/primerospasoscon/Gastos_asociados_a_la_hipoteca.html"
+      }
+    ]
+  },
+  {
+    "fecha": "2026-11-11",
+    "slug": "comprar-o-alquilar-con-numeros",
+    "title": "Comprar o alquilar: cómo compararlo con números",
+    "short": "Comprar o alquilar",
+    "description": "Cómo comparar comprar una vivienda con hipoteca frente a alquilar teniendo en cuenta gastos de compra, intereses, mantenimiento, evolución del precio y el coste de oportunidad de la entrada.",
+    "sections": [
+      {
+        "title": "Comparar la cuota con el alquiler no basta",
+        "paragraphs": [
+          "Es habitual comparar lo que cuesta la cuota de una hipoteca con lo que cuesta un alquiler parecido. Es un buen primer vistazo, pero deja fuera casi todo lo importante: la cuota incluye capital que no pierdes, pero comprar también implica impuestos y gastos iniciales, mantenimiento, y dinero inmovilizado en la entrada que de otro modo podrías tener ahorrado o invertido.",
+          "Para comparar de verdad hay que mirar un periodo concreto, por ejemplo los años que piensas vivir allí, y contar todo lo que sale y todo lo que recuperas."
+        ]
+      },
+      {
+        "title": "Qué cuesta comprar",
+        "paragraphs": [
+          "Al comprar sale dinero por cuatro vías: la entrada y los gastos de la compra (impuestos, notaría, registro, gestoría), las cuotas de la hipoteca, los gastos de propietario (IBI, comunidad, seguro y mantenimiento) y los gastos de una futura venta. A cambio, al final tienes una vivienda cuyo valor puede haber subido o bajado, y de ese valor se descuenta la deuda que quede por pagar.",
+          "Por eso el coste neto de comprar es todo el dinero que has puesto menos lo que recuperas al vender. Si la vivienda se revaloriza, el coste neto baja; si pierde valor, sube."
+        ]
+      },
+      {
+        "title": "Qué cuesta alquilar",
+        "paragraphs": [
+          "Alquilar cuesta los alquileres que pagas, que suelen subir cada año, pero te deja libre el dinero de la entrada y de los gastos de compra. Ese dinero, si lo mantienes ahorrado o invertido, genera una rentabilidad que reduce el coste real del alquiler.",
+          "A cambio, no acumulas patrimonio en una vivienda, y a la vez no asumes los gastos de propietario ni el riesgo de que el precio baje."
+        ]
+      },
+      {
+        "title": "Las hipótesis del ejemplo",
+        "paragraphs": [
+          "La tabla del final de esta guía compara los dos caminos con un ejemplo concreto: una vivienda de segunda mano de 200.000 euros en Madrid, con una entrada del 20 %, una hipoteca al 3 % a 25 años, un alquiler equivalente de 850 euros al mes con una subida anual del 2 %, unos gastos de propietario del 1 % anual del precio, una rentabilidad neta del 2 % sobre el dinero que no inviertes en la vivienda y unos gastos de venta del 3 %.",
+          "Son hipótesis para ilustrar el método, no una previsión. Cambia cualquiera de ellas y el resultado se mueve: eso es precisamente lo que enseña el ejemplo."
+        ]
+      },
+      {
+        "title": "Lo que enseña la tabla",
+        "paragraphs": [
+          "El resultado depende sobre todo de dos cosas: cuántos años te vas a quedar y qué hace el precio de la vivienda. En plazos cortos, los gastos de comprar y de vender pesan mucho y alquilar suele salir más barato. Con el paso de los años, esos costes se diluyen y, si el precio se mantiene o sube, comprar tiende a salir mejor. Si los precios bajan, el punto de equilibrio se aleja mucho.",
+          "Esto no significa que una opción sea mejor en general: significa que la decisión depende de tu horizonte y de la seguridad con la que puedas mantenerlo."
+        ]
+      },
+      {
+        "title": "Lo que la tabla no mide",
+        "paragraphs": [
+          "No incluye ayudas ni deducciones fiscales que puedan existir en tu caso, ni el efecto de invertir cada mes la diferencia entre la cuota y el alquiler, ni una hipoteca variable que suba. Tampoco mide lo que no se puede poner en euros: la estabilidad de no depender de un contrato de alquiler, la libertad de mudarte con facilidad o la posibilidad de reformar a tu gusto.",
+          "Usa la tabla como punto de partida y reemplaza las hipótesis por las tuyas. Si compras, la calculadora de presupuesto te dice qué precio puedes permitirte y las herramientas te ayudan a calcular impuestos, cuota y cuadro de amortización."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "label": "Banco de España: guía de acceso al préstamo hipotecario",
+        "url": "https://www.bde.es/wbe/es/publicaciones/miscelanea/guia-de-acceso-al-prestamo-hipotecario.html"
+      },
+      {
+        "label": "Banco de España: gastos asociados a la hipoteca",
+        "url": "https://clientebancario.bde.es/pcb/es/menu-horizontal/productosservici/financiacion/hipotecas/guia-textual/primerospasoscon/Gastos_asociados_a_la_hipoteca.html"
+      }
+    ]
+  },
 ] as const;

@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { amortizacionAnticipada, compararTipos, cuotaMensual, impuestosCompra } from "@/lib/herramientas";
+import { amortizacionAnticipada, compararTipos, compraVsAlquiler, cuadro, cuotaMensual, impuestosCompra, sumaIntereses } from "@/lib/herramientas";
 import { eur, pct } from "@/lib/hipoteca/calculo";
 import { CCAA, EURIBOR, TIPOS, type Ccaa } from "@/lib/hipoteca/datos";
 
@@ -66,6 +66,32 @@ export default function GuiaExtra({ slug }: { slug: string }) {
         <Tabla titulo="Cuota mensual de 150.000 € al 3 % según el plazo" cabeceras={["Plazo", "Cuota mensual", "Intereses totales"]}
           filas={plazos.map((a) => { const c = cuotaMensual(150000, 3, a * 12); return [`${a} años`, eur(c, 2), eur(c * a * 12 - 150000)]; })}
           nota="Tipo constante, sin seguros ni comisiones. Cada entidad fija su propia edad máxima al terminar de pagar." /></>;
+    }
+    case "hipoteca-80-90-100-financiacion": {
+      const precio = 200000;
+      const gastos = impuestosCompra({ precio, ccaa: "madrid", vivienda: "usada", joven: false }).total;
+      const niveles = [70, 80, 90, 95, 100];
+      return <><h2>Qué cambia con cada porcentaje de financiación</h2>
+        <p>Vivienda de segunda mano de {eur(precio)} en {CCAA.madrid.nombre}, con un tipo del 3 % y 25 años de plazo en todos los casos:</p>
+        <Tabla titulo="Entrada, cuota e ingresos necesarios según el porcentaje financiado" cabeceras={["Financiación", "Entrada", "Préstamo", "Cuota mensual", "Intereses totales", "Ingresos netos mínimos (cuota al 35 %)", "Ahorro necesario con gastos"]}
+          filas={niveles.map((n) => { const p = (precio * n) / 100; const c = cuotaMensual(p, 3, 300); return [`${n} %`, eur(precio - p), eur(p), eur(c, 2), eur(sumaIntereses(cuadro(p, 3, 300))), eur(c / 0.35), eur(precio - p + gastos)]; })}
+          nota={`El ahorro necesario suma la entrada y unos gastos de compra estimados de ${eur(gastos)} (ITP del ${pct(CCAA.madrid.itp)} más notaría, registro, gestoría y tasación). Son valores de referencia: calcula los tuyos en la calculadora de impuestos y gastos. Que un banco financie un porcentaje concreto depende de su valoración de tu caso y de la tasación.`} /></>;
+    }
+    case "comprar-o-alquilar-con-numeros": {
+      const base = { precio: 200000, entradaPct: 20, tin: 3, anosHipoteca: 25, ccaa: "madrid" as Ccaa, alquilerMensual: 850, subidaAlquiler: 2, gastosPropietario: 1, rentabilidadAhorro: 2, gastosVenta: 3 };
+      const variaciones = [-1, 0, 2];
+      const horizontes = [5, 10, 15];
+      const filas = horizontes.map((h) => {
+        const r = variaciones.map((v) => compraVsAlquiler({ ...base, variacionPrecio: v, horizonteAnos: h }));
+        const alquilar = r[0].costeAlquilar;
+        const min = Math.min(alquilar, ...r.map((x) => x.costeComprar));
+        const celda = (v: number) => (Math.abs(v - min) < 0.5 ? <b>{eur(v)}</b> : eur(v));
+        return [`${h} años`, celda(alquilar), ...r.map((x) => celda(x.costeComprar))];
+      });
+      return <><h2>Coste neto de comprar frente a alquilar</h2>
+        <p>Dinero que cuesta cada opción a lo largo del periodo, descontando lo que recuperas al vender (en negrita, la opción más barata en cada fila). Comprar se muestra con tres evoluciones posibles del precio de la vivienda:</p>
+        <Tabla titulo="Coste neto acumulado según los años que te quedas y la evolución del precio" cabeceras={["Años", "Alquilar", "Comprar si el precio baja un 1 % al año", "Comprar si el precio se mantiene", "Comprar si el precio sube un 2 % al año"]} filas={filas}
+          nota="Hipótesis: vivienda de 200.000 € de segunda mano en Madrid, entrada del 20 %, hipoteca al 3 % a 25 años, alquiler de 850 € al mes con subida anual del 2 %, gastos de propietario del 1 % anual, rentabilidad neta del 2 % sobre el dinero no invertido en la vivienda y gastos de venta del 3 %. Sin ayudas ni deducciones fiscales. Es un ejemplo para entender el método, no una previsión." /></>;
     }
     default:
       return null;
