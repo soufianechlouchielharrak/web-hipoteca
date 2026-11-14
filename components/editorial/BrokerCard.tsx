@@ -44,16 +44,18 @@ export function BrokerAside() {
  * Tarjeta de presentación de la broker (foto grande, cargo y qué hace). Se usa en la portada, en la simulación
  * gratuita, en «Sobre nosotros» y en «Contacto». No afirma experiencia, cifras ni plazos que no estén confirmados.
  */
-export function BrokerPerfil({ cta = { href: "/simulacion-gratuita", texto: "Pedir mi simulación gratis" }, compacta = false, id }: {
+export function BrokerPerfil({ cta = { href: "/simulacion-gratuita", texto: "Pedir mi simulación gratis" }, compacta = false, centrada = false, id }: {
   cta?: { href: string; texto: string } | null;
   /** Sin la lista de puntos, para páginas donde ya se explica el servicio. */
   compacta?: boolean;
+  /** Foto arriba y texto centrado, para páginas con la composición centrada. */
+  centrada?: boolean;
   id?: string;
 }) {
   const { nombre, titulo, retrato, registro, telefono } = CONTACTO;
   if (!nombre) return null;
   return (
-    <section className={`broker-card${compacta ? " is-compact" : ""}`} id={id} aria-labelledby={`${id ?? "broker"}-nombre`}>
+    <section className={`broker-card${compacta ? " is-compact" : ""}${centrada ? " is-centered" : ""}`} id={id} aria-labelledby={`${id ?? "broker"}-nombre`}>
       {retrato && (
         <div className="broker-card-photo">
           {/* eslint-disable-next-line @next/next/no-img-element */}

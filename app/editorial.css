@@ -217,3 +217,31 @@
   .hc-hero-broker b { font-size: 13px; }
   .hc-lead-oferta .hc-lead-quien img { width: 52px; height: 52px; }
 }
+
+/* ---- /simulacion-gratuita: composición centrada ---- */
+.editorial-main:has(.sim-page) .breadcrumbs, .editorial-main:has(.sim-page) .editorial-head { text-align: center; }
+.editorial-main:has(.sim-page) .editorial-head { margin-left: auto; margin-right: auto; }
+.editorial-main:has(.sim-page) .editorial-head > p:last-child { margin-left: auto; margin-right: auto; }
+.editorial-main:has(.sim-page) .editorial-body { margin-left: auto; margin-right: auto; }
+.sim-page { text-align: center; }
+.sim-page > h2 { margin-top: 44px; }
+.sim-page > p { max-width: 62ch; margin-left: auto; margin-right: auto; }
+/* El formulario es una tarjeta centrada; dentro, etiquetas y campos siguen alineados a la izquierda para leerse bien */
+.sim-page .hc-lead { text-align: left; }
+.sim-page .hc-lead-oferta { justify-items: center; text-align: center; }
+.sim-page .hc-lead-oferta .hc-lead-quien { flex-direction: column; gap: 10px; }
+.sim-page .hc-lead-oferta .hc-lead-quien img { width: 76px; height: 76px; }
+.sim-page .hc-lead-tel { text-align: center; }
+.sim-page .hc-lead-info { text-align: center; }
+.sim-page .hc-lead-info .hc-steps, .sim-page .hc-lead-info .hc-lead-list { max-width: 520px; width: 100%; margin-left: auto; margin-right: auto; text-align: left; }
+.sim-page .hc-lead-info .hc-steps { padding-left: 0; }
+.sim-page .hc-lead-info .hc-lead-list { padding-left: 0; list-style: none; justify-items: stretch; }
+.sim-page .hc-lead-info .hc-lead-list li { position: relative; padding-left: 22px; }
+.sim-page .hc-lead-info .hc-lead-list li::before { content: ""; position: absolute; left: 2px; top: .5em; width: 10px; height: 6px; border-left: 2px solid #b8904f; border-bottom: 2px solid #b8904f; transform: rotate(-45deg); }
+/* Tarjeta de la broker centrada: foto arriba y texto al centro */
+.broker-card.is-centered { grid-template-columns: 1fr; max-width: 560px; margin-left: auto; margin-right: auto; text-align: center; }
+.broker-card.is-centered .broker-card-photo, .broker-card.is-centered.is-compact .broker-card-photo { min-height: 0; aspect-ratio: 4 / 3.2; }
+.broker-card.is-centered .broker-card-body, .broker-card.is-centered.is-compact .broker-card-body { padding: 26px 28px 30px; }
+.broker-card.is-centered .broker-card-actions { justify-content: center; }
+.broker-card.is-centered .broker-card-lead { max-width: 46ch; margin-left: auto; margin-right: auto; }
+.sim-page .hc-lead-oferta .hc-lead-badge { justify-self: center; }
