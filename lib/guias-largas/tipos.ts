@@ -11,7 +11,10 @@ export type FiguraId =
   | "checklist-vendedor"
   | "errores-resumen"
   | "presupuesto-mensual"
-  | "perfiles-laborales";
+  | "perfiles-laborales"
+  | "pasos-cancelacion"
+  | "impago-proceso"
+  | "checklist-visita";
 
 export type TablaId =
   | "cuota-hitos"
@@ -23,7 +26,11 @@ export type TablaId =
   | "ofertas"
   | "vender-comprar-caja"
   | "perfiles-docs"
-  | "mejoras-energeticas";
+  | "mejoras-energeticas"
+  | "plazo-por-edad"
+  | "gastos-propietario"
+  | "vida-util-elementos"
+  | "reestructurar-opciones";
 
 export type Bloque =
   | { p: string }

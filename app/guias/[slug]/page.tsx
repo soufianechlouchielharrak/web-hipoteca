@@ -44,7 +44,7 @@ export default async function Page({ params }: Props) {
     {g.resumen.length > 0 && <aside className="guia-resumen" aria-label="Ideas clave de la guía"><h2>Lo esencial en un minuto</h2><ul>{g.resumen.map((r, i) => <li key={i}><Texto>{r}</Texto></li>)}</ul></aside>}
     <nav aria-label="En esta guía" className="editorial-toc">{g.secciones.map((s,i)=><a key={s.title} href={`#apartado-${i}`}>{s.title}</a>)}{g.faq.length > 0 && <a href="#preguntas">Preguntas frecuentes</a>}</nav>
     {g.secciones.map((s,i)=><section id={`apartado-${i}`} key={s.title}><h2>{s.title}</h2><Bloques bloques={s.bloques} /></section>)}
-    <GuiaExtra slug={g.slug} />
+    {!g.larga && <GuiaExtra slug={g.slug} />}
     {g.slug === "broker-hipotecario-como-funciona" && <BrokerPerfil id="broker-guia" compacta />}
     {g.faq.length > 0 && <section id="preguntas" className="guia-faq" aria-label="Preguntas frecuentes"><h2>Preguntas frecuentes</h2>{g.faq.map((f) => <details key={f.p}><summary>{f.p}</summary><p><Texto>{f.r}</Texto></p></details>)}</section>}
     {herramienta && <aside className="editorial-tool-link" aria-label="Herramienta relacionada"><h2>Pruébalo con tus datos</h2><p>{herramienta.descripcion}</p><a className="editorial-cta" href={`/herramientas/${herramienta.slug}`}>{herramienta.titulo}</a></aside>}

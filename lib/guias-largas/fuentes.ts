@@ -22,3 +22,7 @@ export const F_FINANZAS: Fuente = { label: "Finanzas para todos: educación fina
 export const F_LPBC: Fuente = { label: "BOE: Ley 10/2010 de prevención del blanqueo de capitales", url: "https://www.boe.es/buscar/act.php?id=BOE-A-2010-6737" };
 export const F_EPBD: Fuente = { label: "EUR-Lex: Directiva (UE) 2024/1275 sobre eficiencia energética de los edificios", url: "https://eur-lex.europa.eu/legal-content/ES/TXT/?uri=CELEX:32024L1275" };
 export const F_BDE_CONTRATACION: Fuente = { label: "Banco de España: contratación de la hipoteca", url: "https://clientebancario.bde.es/pcb/es/menu-horizontal/productosservici/financiacion/hipotecas/guia-textual/primerospasoscon/Contratacion_de_la_hipoteca.html" };
+export const F_LH: Fuente = { label: "BOE: Ley Hipotecaria (artículo 82, cancelación de inscripciones)", url: "https://www.boe.es/buscar/act.php?id=BOE-A-1946-2453" };
+export const F_ITPAJD: Fuente = { label: "BOE: texto refundido del ITP y AJD (artículo 45, exenciones)", url: "https://www.boe.es/buscar/act.php?id=BOE-A-1993-25359" };
+export const F_BDE_DEUDORES: Fuente = { label: "Banco de España: deudores hipotecarios sin recursos", url: "https://clientebancario.bde.es/pcb/es/menu-horizontal/productosservici/financiacion/deudores-hipotecarios-sin-recursos/" };
+export const F_RDL_6_2012: Fuente = { label: "BOE: Real Decreto-ley 6/2012 de protección de deudores hipotecarios sin recursos", url: "https://www.boe.es/buscar/act.php?id=BOE-A-2012-3394" };

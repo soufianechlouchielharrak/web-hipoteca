@@ -291,6 +291,44 @@ function PerfilesLaborales() {
   );
 }
 
+const CANCELACION = [
+  { t: "Pide el certificado de saldo cero", plazo: "Pocos días", d: "Documento del banco que acredita que la deuda está totalmente pagada. Comprueba los datos de la finca y del préstamo." },
+  { t: "Firma la escritura de cancelación", plazo: "En la notaría", d: "El banco, a través de un apoderado, declara extinguida la hipoteca ante notario. Es lo que exige la Ley Hipotecaria: el consentimiento de quien era acreedor." },
+  { t: "Presenta la escritura en el Registro", plazo: "La gestoría suele encargarse", d: "La primera copia de la escritura de cancelación está exenta de AJD. Se presenta en el Registro de la Propiedad de la finca." },
+  { t: "Espera la inscripción", plazo: "Días o pocas semanas", d: "El registrador revisa el documento y cancela el asiento de la hipoteca." },
+  { t: "Comprueba con una nota simple", plazo: "Para cerrar el trámite", d: "Pide una nota simple actualizada: la hipoteca ya no debe aparecer entre las cargas." },
+];
+const IMPAGO = [
+  { t: "Primera cuota impagada", plazo: "Desde el primer día", d: "Empiezan a devengarse intereses de demora: el interés del préstamo más tres puntos porcentuales, solo sobre lo vencido y no pagado." },
+  { t: "Se acumulan los impagos", plazo: "Primeros meses", d: "El banco te contactará. Es el momento de hablar con él y de buscar una solución, antes de que la deuda crezca." },
+  { t: "Requerimiento de pago", plazo: "Al menos un mes", d: "Antes de reclamar toda la deuda, el banco debe requerirte el pago, darte un plazo de al menos un mes y advertirte de las consecuencias." },
+  { t: "Posible vencimiento anticipado", plazo: "Solo con un impago mínimo", d: "La ley exige un impago equivalente al 3 % del capital concedido (doce cuotas se consideran suficientes) en la primera mitad del plazo, y al 7 % en la segunda." },
+  { t: "Procedimiento judicial", plazo: "Con garantías", d: "Si se llega a reclamar, es un procedimiento ante un juez, con posibilidad de defenderte y de negociar antes de que termine." },
+];
+const VISITA = [
+  { t: "Antes de ir", items: ["Pide nota simple, IBI, certificado energético y datos de la comunidad", "Calcula tu presupuesto y el precio máximo", "Reserva la visita con buena luz", "Prepara esta lista y un metro, una linterna y el móvil"] },
+  { t: "Dentro de la vivienda", items: ["Humedades, grietas y manchas en techos y esquinas", "Ventanas y persianas: abrir, cerrar y aislamiento", "Grifos, presión del agua, cisternas y desagües", "Cuadro eléctrico, enchufes y estado de la caldera"] },
+  { t: "Edificio y comunidad", items: ["Fachada, tejado, portal y ascensor", "ITE y obras recientes o previstas", "Derramas aprobadas o pendientes", "Cuota mensual y deudas de la vivienda"] },
+  { t: "Entorno", items: ["Visita a otra hora: ruido, tráfico y luz", "Transporte, colegios, comercios y aparcamiento", "Proyectos urbanísticos cercanos", "Habla con algún vecino"] },
+  { t: "Preguntas al vendedor", items: ["Por qué vende y cuánto lleva en el mercado", "Qué incluye la venta (muebles, electrodomésticos)", "Si hay inquilinos u ocupantes", "Importe real de IBI, comunidad y suministros"] },
+];
+function ChecklistVisita() {
+  return (
+    <Figura id="f-visita" titulo="Lista de comprobación para visitar una vivienda"
+      descripcion={VISITA.map((g) => `${g.t}: ${g.items.join("; ")}`).join(". ")}
+      pie="Imprímela o guárdala en el móvil. Hazla en cada visita y compara después las viviendas con los mismos criterios.">
+      <div className="fig-check">
+        {VISITA.map((g) => (
+          <section key={g.t}>
+            <h3>{g.t}</h3>
+            <ul>{g.items.map((i) => <li key={i}>{i}</li>)}</ul>
+          </section>
+        ))}
+      </div>
+    </Figura>
+  );
+}
+
 export default function FiguraGuia({ id }: { id: FiguraId }) {
   switch (id) {
     case "cuota-anual": return <CuotaAnual />;
@@ -301,6 +339,9 @@ export default function FiguraGuia({ id }: { id: FiguraId }) {
     case "checklist-vendedor": return <ChecklistVendedor />;
     case "errores-resumen": return <ErroresResumen />;
     case "perfiles-laborales": return <PerfilesLaborales />;
+    case "checklist-visita": return <ChecklistVisita />;
+    case "pasos-cancelacion": return <Pasos id="f-cancelacion" titulo="Cómo cancelar una hipoteca ya pagada, en cinco pasos" descripcion={CANCELACION.map((p, i) => `${i + 1}. ${p.t}`).join(". ")} pie="Los plazos son orientativos y dependen de tu entidad y del Registro. Si vendes la vivienda, el banco cancela en la propia firma." pasos={CANCELACION} />;
+    case "impago-proceso": return <Pasos id="f-impago" titulo="De la primera cuota impagada a una posible reclamación judicial" descripcion={IMPAGO.map((p, i) => `${i + 1}. ${p.t} (${p.plazo})`).join(". ")} pie="Resumen de las garantías que fija la Ley 5/2019 para hipotecas sobre vivienda de personas físicas. No es asesoramiento jurídico sobre tu caso." pasos={IMPAGO} />;
     case "calendario-compra": return <Pasos id="f-calendario" titulo="De la primera simulación a las llaves: las once etapas de una compra con hipoteca" descripcion={CALENDARIO.map((p, i) => `${i + 1}. ${p.t} (${p.plazo})`).join(". ")} pie="Plazos orientativos. Entre la reserva y la firma suele pasar de uno a tres meses, pero depende del banco, de la vivienda y de la documentación." pasos={CALENDARIO} />;
     case "plan-90-dias": return <Pasos id="f-plan" titulo="Plan de 90 días después de que te denieguen una hipoteca" descripcion={PLAN_90.map((p, i) => `${i + 1}. ${p.t} (${p.plazo})`).join(". ")} pie="Un orden de trabajo razonable, no una garantía de aprobación." pasos={PLAN_90} />;
   }

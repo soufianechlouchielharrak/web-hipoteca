@@ -14,6 +14,11 @@ const alt: Record<string, string> = {
   "certificado-energetico-hipoteca-verde-reforma": "Ilustración de una casa con paneles solares, una hoja y una escala de colores de eficiencia energética.",
   "errores-al-pedir-hipoteca": "Ilustración de un camino sinuoso hacia una casa con tres señales de advertencia y una lupa.",
   "pasos-comprar-vivienda-con-hipoteca": "Ilustración de un sendero cuesta arriba con once hitos, desde un punto en el mapa hasta una casa con su llave.",
+  "cancelar-hipoteca-registro-propiedad": "Ilustración de una casa de la que se rompen una cadena y un candado, junto a un documento con un gran sello dorado y una llave antigua.",
+  "checklist-visita-vivienda-antes-comprar": "Ilustración de una lista de comprobación con marcas doradas, una lupa que revisa la pared de una casa, un metro y una linterna.",
+  "hipoteca-mayores-de-45-anos": "Ilustración de una casa junto a un calendario, un reloj de arena, monedas y una escalera de peldaños crecientes hasta la puerta.",
+  "gastos-mantenimiento-propietario": "Ilustración de una casa rodeada de iconos de una llave inglesa, una bombilla, una gota de agua, una hoja y monedas, que representan los gastos de tener vivienda.",
+  "que-hacer-si-no-puedes-pagar-hipoteca": "Ilustración de una casa protegida bajo un paraguas mientras llueven monedas, con un apretón de manos delante.",
   glosario: "Ilustración de un libro abierto del que salen una casa, una llave, un símbolo de porcentaje, un documento y una lupa.",
 };
 

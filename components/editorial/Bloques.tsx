@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { eur, pct } from "@/lib/hipoteca/calculo";
-import { EJ_AYUDA, EJ_CUOTA, EJ_DENEGADA, EJ_ESTRES, EJ_OFERTAS, EJ_OFERTAS_BASE, EJ_PLAZOS, EJ_VENDER } from "@/lib/guias-largas/ejemplos";
+import { EJ_AYUDA, EJ_CUOTA, EJ_DENEGADA, EJ_EDAD, EJ_ESTRES, EJ_MANT, EJ_OFERTAS, EJ_OFERTAS_BASE, EJ_PLAZOS, EJ_REESTR, EJ_VENDER } from "@/lib/guias-largas/ejemplos";
 import type { Bloque, TablaId } from "@/lib/guias-largas/tipos";
 import FiguraGuia from "@/components/editorial/Figuras";
 
@@ -114,6 +114,41 @@ function TablaGuia({ id }: { id: TablaId }) {
           ["Pensionista", <div style={izq} key="a">Certificado de la pensión, declaración de la renta y justificantes de otros ingresos o patrimonio.</div>, <div style={izq} key="b">Plazos más cortos por edad: más entrada o un cotitular más joven ayudan. Mira la <a href="/guias/hipoteca-mayores-de-45-anos">guía para mayores de 45</a>.</div>],
         ]}
         nota="Listas orientativas: cada entidad concreta su documentación y sus criterios. Pregunta siempre por la lista completa antes de reunirla." />;
+    case "plazo-por-edad":
+      return <Tabla titulo="Plazo posible y cuota según tu edad al firmar, para un préstamo de 150.000 € al 3 %"
+        cabeceras={["Edad al firmar", "Plazo (edad límite 75)", "Cuota", "Ingresos netos mínimos (cuota al 35 %)", "Plazo (edad límite 70)", "Cuota"]}
+        filas={EJ_EDAD.map((e) => [`${e.edad} años`, `${e.l75.anos} años`, eur(e.l75.cuota, 2), eur(e.l75.ingresos), `${e.l70.anos} años`, eur(e.l70.cuota, 2)])}
+        nota="Hipótesis: la entidad exige terminar de pagar antes de una edad límite (aquí 75 o 70 años; cada banco fija la suya) y concede como máximo 30 años. Los ingresos mínimos son los necesarios para que la cuota no supere el 35 % de los ingresos netos, solo con esa deuda." />;
+    case "gastos-propietario":
+      return <Tabla titulo={`Ejemplo de gastos anuales de mantener una vivienda de ${eur(EJ_MANT.valor)}`}
+        cabeceras={["Concepto", "Al año", "Al mes", "Nota"]}
+        filas={[...EJ_MANT.partidas.map((p) => [p.nombre, eur(p.importe), eur(p.importe / 12), <div style={izq} key="n">{p.nota}</div>]), [<b key="t">Total</b>, <b key="t1">{eur(EJ_MANT.total)}</b>, <b key="t2">{eur(EJ_MANT.mensual)}</b>, <div style={izq} key="t3">Sin contar la cuota de la hipoteca</div>]]}
+        nota="Todos los importes son supuestos para ilustrar. Pregunta por las cifras reales de la vivienda que te interesa: el IBI, la comunidad y los suministros se pueden pedir al vendedor." />;
+    case "vida-util-elementos":
+      return <Tabla titulo="Vida útil orientativa de elementos de una vivienda"
+        cabeceras={["Elemento", "Vida útil habitual", "A tener en cuenta"]}
+        filas={[
+          ["Pintura de paredes", "5 a 8 años", <div style={izq} key="a">Es el mantenimiento más frecuente y barato.</div>],
+          ["Caldera o calentador", "10 a 15 años", <div style={izq} key="a">Pide la fecha de la última revisión obligatoria.</div>],
+          ["Electrodomésticos", "10 a 15 años", <div style={izq} key="a">Pregunta cuáles se quedan y cuántos años tienen.</div>],
+          ["Cocina y baños (reformas)", "15 a 25 años", <div style={izq} key="a">El coste crece con la calidad de los materiales.</div>],
+          ["Ventanas", "20 a 30 años", <div style={izq} key="a">Mira el estado de los cierres y de los vidrios.</div>],
+          ["Instalación eléctrica", "30 a 40 años", <div style={izq} key="a">En viviendas antiguas puede no cumplir la normativa actual.</div>],
+          ["Fontanería", "30 a 50 años", <div style={izq} key="a">Las tuberías antiguas pueden dar problemas de presión o filtraciones.</div>],
+          ["Tejado y fachada", "30 años o más", <div style={izq} key="a">Es una obra de la comunidad: pregunta si está prevista.</div>],
+        ]}
+        nota="Rangos orientativos habituales: dependen de la calidad, del uso y del mantenimiento. Un técnico puede valorar el estado real de una vivienda concreta." />;
+    case "reestructurar-opciones": {
+      const R = EJ_REESTR;
+      return <Tabla titulo={`Tres opciones ante dificultades de pago, con ${eur(R.pendiente)} pendientes al ${pct(R.tin)} y ${R.restantes} años por delante`}
+        cabeceras={["Opción", "Cuota", "Intereses que quedan por pagar", "Diferencia en intereses"]}
+        filas={[
+          ["Seguir como estás", eur(R.actual.cuota, 2), eur(R.actual.intereses), "—"],
+          ["Ampliar el plazo a 30 años", eur(R.mas.cuota, 2), eur(R.mas.intereses), `+${eur(R.mas.intereses - R.actual.intereses)}`],
+          [`Carencia de ${R.carenciaMeses} meses (solo intereses)`, <div style={izq} key="c">{eur(R.carencia.cuotaCarencia, 2)} durante la carencia y {eur(R.carencia.cuota, 2)} después</div>, eur(R.carencia.intereses), `+${eur(R.carencia.intereses - R.actual.intereses)}`],
+        ]}
+        nota="Tipo constante, sin comisiones. Son ejemplos de cómo cambia el coste, no ofertas: cada entidad decide qué medidas ofrece. Cualquier alivio a corto plazo se paga con más intereses a largo plazo." />;
+    }
     case "mejoras-energeticas":
       return <Tabla titulo="Mejoras habituales de eficiencia energética en una vivienda"
         cabeceras={["Mejora", "Qué suele mejorar", "A tener en cuenta"]}

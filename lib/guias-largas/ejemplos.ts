@@ -103,3 +103,35 @@ export const EJ_PRESUPUESTO_SOBRA = EJ_PRESUPUESTO.ingresos - EJ_PRESUPUESTO.par
 
 /** Diferencia entre dos importes tal como se muestran (redondeados), para que el texto coincida con las tablas. */
 export const dif = (a: number, b: number) => Math.round(a) - Math.round(b);
+
+// --- Edad y plazo posible (hipoteca para mayores de 45) --------------------------------------------------------
+const edadPlazo = (edad: number, limite: number) => Math.max(5, Math.min(30, limite - edad));
+export const EJ_EDAD = [40, 45, 50, 55, 60].map((edad) => {
+  const f = (limite: number) => { const anos = edadPlazo(edad, limite); const cuota = cuotaMensual(150000, 3, anos * 12); return { anos, cuota, ingresos: cuota / 0.35 }; };
+  return { edad, l75: f(75), l70: f(70) };
+});
+
+// --- Gastos recurrentes de ser propietario (supuestos ilustrativos) ----------------------------------------------
+export const EJ_MANT = (() => {
+  const valor = 200000;
+  const partidas = [
+    { nombre: "IBI y tasas municipales", importe: 480, nota: "Varía mucho entre municipios" },
+    { nombre: "Comunidad de propietarios", importe: 720, nota: "60 € al mes, sin derramas" },
+    { nombre: "Seguro de hogar", importe: 280, nota: "Contenido y continente" },
+    { nombre: "Luz, agua, gas e internet", importe: 1800, nota: "Hogar de dos personas, 150 € al mes" },
+    { nombre: "Mantenimiento y reparaciones", importe: valor * 0.01, nota: "Un 1 % del valor de la vivienda al año, como referencia" },
+  ];
+  const total = partidas.reduce((s, p) => s + p.importe, 0);
+  return { valor, partidas, total, mensual: total / 12 };
+})();
+
+// --- Reestructurar una deuda: opciones ante dificultades de pago ---------------------------------------------------
+export const EJ_REESTR = (() => {
+  const pendiente = 120000, tin = 3, restantes = 20;
+  const r = tin / 1200;
+  const actual = { cuota: cuotaMensual(pendiente, tin, restantes * 12), intereses: sumaIntereses(cuadro(pendiente, tin, restantes * 12)) };
+  const mas = { cuota: cuotaMensual(pendiente, tin, 30 * 12), intereses: sumaIntereses(cuadro(pendiente, tin, 30 * 12)) };
+  const carenciaMeses = 12;
+  const carencia = { cuotaCarencia: pendiente * r, cuota: cuotaMensual(pendiente, tin, (restantes * 12) - carenciaMeses), intereses: pendiente * r * carenciaMeses + sumaIntereses(cuadro(pendiente, tin, (restantes * 12) - carenciaMeses)) };
+  return { pendiente, tin, restantes, actual, mas, carencia, carenciaMeses };
+})();
