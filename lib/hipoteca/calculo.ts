@@ -338,9 +338,6 @@ export function escenarios(d: Datos, base = precioMaximo(d)): Escenario[] {
   if (d.uso === "habitual" && (d.contrato === "indefinido" || d.contrato === "funcionario"))
     add("ltv90", "Con un banco que financie el 90 %", "Algunas entidades lo hacen con buen perfil y estabilidad laboral.",
       precioMaximo(d, { ltv: 0.9 }));
-  if (d.uso === "habitual" && d.edad <= 35 && d.vivienda === "usada" && c.itpJoven < c.itp)
-    add("itpjoven", `Con el ITP joven de ${c.nombre} (${pct(c.itpJoven)})`, "Tipo reducido para menores de 35 con requisitos de ingresos y precio.",
-      precioMaximo(d, { impuesto: c.itpJoven / 100 }));
   // Orden estable: ante el mismo precio se queda el primero (el aval ICO antes que el 90 %).
   return out.sort((a, b) => b.delta - a.delta).filter((e, i, arr) => arr.findIndex((x) => x.precio === e.precio) === i);
 }

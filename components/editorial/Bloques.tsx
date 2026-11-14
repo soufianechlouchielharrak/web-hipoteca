@@ -215,6 +215,7 @@ export function Bloques({ bloques }: { bloques: Bloque[] }) {
     if ("nota" in b) return <aside key={i} className="guia-nota"><b>{b.titulo ?? "En la práctica"}</b><p><Texto>{b.nota}</Texto></p></aside>;
     if ("fig" in b) return <FiguraGuia key={i} id={b.fig} />;
     if ("checklist" in b) return <DocumentacionChecklist key={i} />;
+    if ("datos" in b) return <Tabla key={i} titulo={b.datos.titulo} cabeceras={b.datos.columnas} filas={b.datos.filas} nota={b.datos.nota} />;
     return <TablaGuia key={i} id={b.tabla} />;
   })}</>;
 }

@@ -18,9 +18,9 @@ export default function GuiaExtra({ slug }: { slug: string }) {
       const ids = Object.keys(CCAA) as Ccaa[];
       return <><h2>Tipos de referencia por comunidad autónoma</h2>
         <p>Esta tabla resume los tipos generales que usa la calculadora, y lo que supondría el ITP en una vivienda de segunda mano de {eur(200000)}. Son referencias, no tarifas oficiales: revisa el tipo vigente en tu comunidad.</p>
-        <Tabla titulo="ITP de segunda mano, tipo reducido para jóvenes, AJD e IVA de obra nueva" cabeceras={["Comunidad", "ITP", "ITP joven", "AJD", "IVA o equivalente", "ITP sobre 200.000 €"]}
-          filas={ids.map((c) => [CCAA[c].nombre, pct(CCAA[c].itp), pct(CCAA[c].itpJoven), pct(CCAA[c].ajd), pct(CCAA[c].ivaNueva), eur(impuestosCompra({ precio: 200000, ccaa: c, vivienda: "usada", joven: false }).impuesto)])}
-          nota="El tipo para jóvenes exige requisitos de edad, vivienda habitual, ingresos y precio máximo que fija cada comunidad. No se recogen los tramos por importe ni las bonificaciones municipales." /></>;
+        <Tabla titulo="ITP general de segunda mano, AJD e IVA de obra nueva" cabeceras={["Comunidad", "ITP general", "AJD", "IVA o equivalente", "ITP sobre 200.000 €"]}
+          filas={ids.map((c) => [CCAA[c].nombre, pct(CCAA[c].itp), pct(CCAA[c].ajd), pct(CCAA[c].ivaNueva), eur(impuestosCompra({ precio: 200000, ccaa: c, vivienda: "usada" }).impuesto)])}
+          nota="Tipos generales. No se recogen los tramos por importe, los tipos reducidos (jóvenes, familia numerosa, discapacidad u otros) ni las bonificaciones: cada comunidad fija sus requisitos y puede cambiarlos. Confirma tu caso en la administración tributaria de tu comunidad." /></>;
     }
     case "que-es-el-euribor": {
       const tipos = [2, 2.5, 3, 3.5, 4, 5];
@@ -44,7 +44,7 @@ export default function GuiaExtra({ slug }: { slug: string }) {
     }
     case "cuanto-ahorrar-entrada-hipoteca": {
       const precios = [120000, 160000, 200000, 250000, 300000];
-      const f = (p: number, c: Ccaa) => impuestosCompra({ precio: p, ccaa: c, vivienda: "usada", joven: false }).total;
+      const f = (p: number, c: Ccaa) => impuestosCompra({ precio: p, ccaa: c, vivienda: "usada" }).total;
       return <><h2>Cuánto ahorro necesitas según el precio</h2>
         <p>Con una entrada del 20 %, estos son el dinero de entrada y el ahorro total necesario (entrada más impuestos y gastos de compraventa) en vivienda de segunda mano, en {CCAA.madrid.nombre} (ITP del {pct(CCAA.madrid.itp)}) y en {CCAA.cataluna.nombre} (ITP del {pct(CCAA.cataluna.itp)}):</p>
         <Tabla titulo="Ahorro necesario con entrada del 20 % en vivienda de segunda mano" cabeceras={["Precio", "Entrada (20 %)", `Total en ${CCAA.madrid.nombre}`, `Total en ${CCAA.cataluna.nombre}`]}
@@ -69,7 +69,7 @@ export default function GuiaExtra({ slug }: { slug: string }) {
     }
     case "hipoteca-80-90-100-financiacion": {
       const precio = 200000;
-      const gastos = impuestosCompra({ precio, ccaa: "madrid", vivienda: "usada", joven: false }).total;
+      const gastos = impuestosCompra({ precio, ccaa: "madrid", vivienda: "usada" }).total;
       const niveles = [70, 80, 90, 95, 100];
       return <><h2>Qué cambia con cada porcentaje de financiación</h2>
         <p>Vivienda de segunda mano de {eur(precio)} en {CCAA.madrid.nombre}, con un tipo del 3 % y 25 años de plazo en todos los casos:</p>

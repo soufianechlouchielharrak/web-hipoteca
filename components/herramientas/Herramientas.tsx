@@ -40,12 +40,13 @@ export function CalculadoraImpuestos() {
   const [precio, setPrecio] = useState("200000");
   const [ccaa, setCcaa] = useState<Ccaa>("madrid");
   const [vivienda, setVivienda] = useState<TipoVivienda>("usada");
-  const [joven, setJoven] = useState(false);
+  const [confirmado, setConfirmado] = useState("");
   const p = aNumero(precio);
-  const r = impuestosCompra({ precio: p, ccaa, vivienda, joven: joven && vivienda === "usada" });
+  const tipoConfirmado = vivienda === "usada" && confirmado.trim() !== "" ? aNumero(confirmado) : undefined;
+  const r = impuestosCompra({ precio: p, ccaa, vivienda, tipoConfirmado });
   const filas = useMemo(
-    () => (Object.keys(CCAA) as Ccaa[]).map((c) => ({ c, ...impuestosCompra({ precio: p, ccaa: c, vivienda, joven: joven && vivienda === "usada" }) })).sort((a, b) => a.total - b.total),
-    [p, vivienda, joven],
+    () => (Object.keys(CCAA) as Ccaa[]).map((c) => ({ c, ...impuestosCompra({ precio: p, ccaa: c, vivienda }) })).sort((a, b) => a.total - b.total),
+    [p, vivienda],
   );
   const entrada = p * 0.2;
   return <section className="tool" aria-label="Calculadora de impuestos y gastos de la compra">
@@ -53,7 +54,7 @@ export function CalculadoraImpuestos() {
       <Campo etiqueta="Precio de la vivienda" valor={precio} onChange={setPrecio} sufijo="€" paso="1000" />
       <Selector etiqueta="Comunidad autónoma" valor={ccaa} onChange={(v) => setCcaa(v as Ccaa)}>{(Object.keys(CCAA) as Ccaa[]).map((c) => <option key={c} value={c}>{CCAA[c].nombre}</option>)}</Selector>
       <Selector etiqueta="Tipo de vivienda" valor={vivienda} onChange={(v) => setVivienda(v as TipoVivienda)}><option value="usada">Segunda mano (ITP)</option><option value="nueva">Obra nueva (IVA + AJD)</option></Selector>
-      <div className="tool-field tool-check"><label><input type="checkbox" checked={joven} disabled={vivienda === "nueva"} onChange={(e) => setJoven(e.target.checked)} /> Simular el tipo reducido de referencia para jóvenes</label><small>La edad y los requisitos varían por comunidad. Actívalo únicamente tras confirmar que cumples todas las condiciones aplicables; la herramienta no verifica tu derecho.</small></div>
+      {vivienda === "usada" && <Campo etiqueta="Tipo de ITP confirmado para tu caso (opcional)" valor={confirmado} onChange={setConfirmado} sufijo="%" paso="0.25" ayuda="Si tu comunidad aplica un tipo reducido (jóvenes, familia numerosa u otro), pregúntalo en su administración tributaria e introdúcelo aquí. La web no verifica requisitos ni usa tipos reducidos por su cuenta." />}
     </div>
     <div className="tool-kpis" aria-live="polite">
       <Kpi destacado titulo={`${r.etiqueta} (${pct(r.tipo)})`} valor={eur(r.impuesto + r.ajd)} nota={vivienda === "nueva" ? `IVA ${eur(r.impuesto)} + AJD ${eur(r.ajd)}` : undefined} />
@@ -65,7 +66,7 @@ export function CalculadoraImpuestos() {
     <div className="tool-table-wrap"><table className="tool-table"><caption>Gastos de compra estimados por comunidad, de menor a mayor</caption>
       <thead><tr><th scope="col">Comunidad</th><th scope="col">Tipo aplicado</th><th scope="col">Impuesto</th><th scope="col">Total con gastos</th></tr></thead>
       <tbody>{filas.map((f) => <tr key={f.c} className={f.c === ccaa ? "is-sel" : undefined}><th scope="row">{CCAA[f.c].nombre}</th><td>{pct(f.tipo)}</td><td>{eur(f.impuesto + f.ajd)}</td><td>{eur(f.total)}</td></tr>)}</tbody></table></div>
-    <p className="tool-note">Tipos generales de referencia. No incluyen tramos por importe, bonificaciones por municipio, familia numerosa, discapacidad ni otras circunstancias. La hipoteca no suma impuestos al comprador: desde la Ley 5/2019 el AJD del préstamo lo paga el banco.</p>
+    <p className="tool-note">Tipos generales de referencia; la tabla comparativa no aplica tu tipo confirmado. No incluyen tramos por importe, bonificaciones por municipio, familia numerosa, discapacidad ni otras circunstancias. La hipoteca no suma impuestos al comprador: desde la Ley 5/2019 el AJD del préstamo lo paga el banco.</p>
   </section>;
 }
 

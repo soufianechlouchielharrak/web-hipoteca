@@ -47,7 +47,8 @@ export type Bloque =
   | { nota: string; titulo?: string }
   | { fig: FiguraId }
   | { checklist: "documentacion" }
-  | { tabla: TablaId };
+  | { tabla: TablaId }
+  | { datos: { titulo: string; columnas: string[]; filas: string[][]; nota: string } };
 
 export type IconoId = "casa" | "documento" | "calculadora" | "escudo" | "calendario" | "personas" | "hoja" | "balanza" | "llave" | "lupa" | "grafico" | "cartera";
 

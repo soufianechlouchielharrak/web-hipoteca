@@ -44,8 +44,6 @@ interface DatosCcaa {
   nombre: string;
   /** ITP general de vivienda usada (%). En varias comunidades sube por tramos en importes altos. */
   itp: number;
-  /** ITP reducido para jóvenes (%), con requisitos de edad, ingresos y precio según la comunidad. */
-  itpJoven: number;
   /** AJD de la escritura de compra en obra nueva (%). */
   ajd: number;
   /** Impuesto indirecto de la obra nueva (%): IVA 10 %, IGIC en Canarias, IPSI en Ceuta y Melilla. */
@@ -54,25 +52,25 @@ interface DatosCcaa {
 
 /** Referencias fiscales orientativas: verificar con cada administración antes de publicar actualizaciones. */
 export const CCAA: Record<Ccaa, DatosCcaa> = {
-  andalucia: { nombre: "Andalucía", itp: 7, itpJoven: 3.5, ajd: 1.2, ivaNueva: 10 },
-  aragon: { nombre: "Aragón", itp: 8, itpJoven: 7, ajd: 1.5, ivaNueva: 10 },
-  asturias: { nombre: "Asturias", itp: 8, itpJoven: 4, ajd: 1.2, ivaNueva: 10 },
-  baleares: { nombre: "Illes Balears", itp: 8, itpJoven: 2, ajd: 1.2, ivaNueva: 10 },
-  canarias: { nombre: "Canarias", itp: 6.5, itpJoven: 4, ajd: 0.75, ivaNueva: 6.5 },
-  cantabria: { nombre: "Cantabria", itp: 7, itpJoven: 5, ajd: 1.5, ivaNueva: 10 },
-  "castilla-la-mancha": { nombre: "Castilla-La Mancha", itp: 9, itpJoven: 3, ajd: 1.25, ivaNueva: 10 },
-  "castilla-y-leon": { nombre: "Castilla y León", itp: 8, itpJoven: 4, ajd: 1.5, ivaNueva: 10 },
-  cataluna: { nombre: "Cataluña", itp: 10, itpJoven: 5, ajd: 1.5, ivaNueva: 10 },
-  valenciana: { nombre: "Comunitat Valenciana", itp: 9, itpJoven: 6, ajd: 1.4, ivaNueva: 10 },
-  extremadura: { nombre: "Extremadura", itp: 8, itpJoven: 4, ajd: 1.5, ivaNueva: 10 },
-  galicia: { nombre: "Galicia", itp: 8, itpJoven: 3, ajd: 1.5, ivaNueva: 10 },
-  madrid: { nombre: "Comunidad de Madrid", itp: 6, itpJoven: 4, ajd: 0.75, ivaNueva: 10 },
-  murcia: { nombre: "Región de Murcia", itp: 7.75, itpJoven: 3, ajd: 1.5, ivaNueva: 10 },
-  navarra: { nombre: "Navarra", itp: 6, itpJoven: 5, ajd: 0.5, ivaNueva: 10 },
-  "pais-vasco": { nombre: "País Vasco", itp: 4, itpJoven: 2.5, ajd: 0.5, ivaNueva: 10 },
-  rioja: { nombre: "La Rioja", itp: 7, itpJoven: 4, ajd: 1, ivaNueva: 10 },
-  ceuta: { nombre: "Ceuta", itp: 3, itpJoven: 3, ajd: 0.5, ivaNueva: 4 },
-  melilla: { nombre: "Melilla", itp: 3, itpJoven: 3, ajd: 0.5, ivaNueva: 4 },
+  andalucia: { nombre: "Andalucía", itp: 7, ajd: 1.2, ivaNueva: 10 },
+  aragon: { nombre: "Aragón", itp: 8, ajd: 1.5, ivaNueva: 10 },
+  asturias: { nombre: "Asturias", itp: 8, ajd: 1.2, ivaNueva: 10 },
+  baleares: { nombre: "Illes Balears", itp: 8, ajd: 1.2, ivaNueva: 10 },
+  canarias: { nombre: "Canarias", itp: 6.5, ajd: 0.75, ivaNueva: 6.5 },
+  cantabria: { nombre: "Cantabria", itp: 7, ajd: 1.5, ivaNueva: 10 },
+  "castilla-la-mancha": { nombre: "Castilla-La Mancha", itp: 9, ajd: 1.25, ivaNueva: 10 },
+  "castilla-y-leon": { nombre: "Castilla y León", itp: 8, ajd: 1.5, ivaNueva: 10 },
+  cataluna: { nombre: "Cataluña", itp: 10, ajd: 1.5, ivaNueva: 10 },
+  valenciana: { nombre: "Comunitat Valenciana", itp: 9, ajd: 1.4, ivaNueva: 10 },
+  extremadura: { nombre: "Extremadura", itp: 8, ajd: 1.5, ivaNueva: 10 },
+  galicia: { nombre: "Galicia", itp: 8, ajd: 1.5, ivaNueva: 10 },
+  madrid: { nombre: "Comunidad de Madrid", itp: 6, ajd: 0.75, ivaNueva: 10 },
+  murcia: { nombre: "Región de Murcia", itp: 7.75, ajd: 1.5, ivaNueva: 10 },
+  navarra: { nombre: "Navarra", itp: 6, ajd: 0.5, ivaNueva: 10 },
+  "pais-vasco": { nombre: "País Vasco", itp: 4, ajd: 0.5, ivaNueva: 10 },
+  rioja: { nombre: "La Rioja", itp: 7, ajd: 1, ivaNueva: 10 },
+  ceuta: { nombre: "Ceuta", itp: 3, ajd: 0.5, ivaNueva: 4 },
+  melilla: { nombre: "Melilla", itp: 3, ajd: 0.5, ivaNueva: 4 },
 };
 
 export interface Provincia {

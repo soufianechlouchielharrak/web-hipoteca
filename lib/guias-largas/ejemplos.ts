@@ -54,7 +54,7 @@ export const EJ_OFERTAS = [
 // --- Vender para comprar ---------------------------------------------------------------------------------
 const V = { precioVenta: 220000, capitalInicial: 150000, tin: 3, anos: 25, anosPagados: 8, precioCompra: 280000 };
 const pendiente = pendienteTras(V.capitalInicial, V.tin, V.anos * 12, V.anosPagados * 12);
-const gastosCompra = impuestosCompra({ precio: V.precioCompra, ccaa: "madrid", vivienda: "usada", joven: false });
+const gastosCompra = impuestosCompra({ precio: V.precioCompra, ccaa: "madrid", vivienda: "usada" });
 export const EJ_VENDER = {
   ...V,
   pendiente,
@@ -71,7 +71,7 @@ export const EJ_VENDER = {
 
 // --- Ayuda familiar para la entrada -------------------------------------------------------------------------
 const AF = { precio: 200000, ahorros: 25000, ayuda: 20000 };
-const gastosAF = impuestosCompra({ precio: AF.precio, ccaa: "madrid", vivienda: "usada", joven: false });
+const gastosAF = impuestosCompra({ precio: AF.precio, ccaa: "madrid", vivienda: "usada" });
 export const EJ_AYUDA = {
   ...AF,
   entrada20: AF.precio * 0.2,

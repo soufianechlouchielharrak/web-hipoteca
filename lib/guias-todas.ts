@@ -77,7 +77,7 @@ export function relacionadas(slug: string, max = 6): GuiaVista[] {
 }
 
 const palabras = (t: string) => t.split(/\s+/).filter(Boolean).length;
-const textoBloque = (b: Bloque): string => ("p" in b ? b.p : "h3" in b ? b.h3 : "ul" in b ? b.ul.join(" ") : "ol" in b ? b.ol.join(" ") : "nota" in b ? b.nota : "");
+const textoBloque = (b: Bloque): string => ("p" in b ? b.p : "h3" in b ? b.h3 : "ul" in b ? b.ul.join(" ") : "ol" in b ? b.ol.join(" ") : "nota" in b ? b.nota : "datos" in b ? [b.datos.titulo, ...b.datos.columnas, ...b.datos.filas.flat(), b.datos.nota].join(" ") : "");
 /** Palabras del texto de la guía (sin tablas ni figuras). */
 export function contarPalabras(g: GuiaVista) {
   return palabras([g.resumen.join(" "), ...g.secciones.flatMap((s) => [s.title, ...s.bloques.map(textoBloque)]), ...g.faq.map((f) => `${f.p} ${f.r}`)].join(" "));

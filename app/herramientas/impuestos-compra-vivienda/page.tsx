@@ -18,9 +18,9 @@ const preguntas = [
 ];
 
 export default function Page() {
-  const m = impuestosCompra({ precio: 200000, ccaa: "madrid", vivienda: "usada", joven: false });
-  const c = impuestosCompra({ precio: 200000, ccaa: "cataluna", vivienda: "usada", joven: false });
-  const n = impuestosCompra({ precio: 200000, ccaa: "madrid", vivienda: "nueva", joven: false });
+  const m = impuestosCompra({ precio: 200000, ccaa: "madrid", vivienda: "usada" });
+  const c = impuestosCompra({ precio: 200000, ccaa: "cataluna", vivienda: "usada" });
+  const n = impuestosCompra({ precio: 200000, ccaa: "madrid", vivienda: "nueva" });
   return <PaginaHerramienta slug="impuestos-compra-vivienda" titulo={TITULO} intro="Introduce el precio y tu comunidad: la herramienta suma el impuesto, los gastos de notaría, registro, gestoría y tasación, y te dice cuánto dinero necesitas además de la hipoteca."
     herramienta={<CalculadoraImpuestos />}
     explicacion={<>

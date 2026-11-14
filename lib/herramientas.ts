@@ -80,8 +80,8 @@ export interface EntradaImpuestos {
   precio: number;
   ccaa: Ccaa;
   vivienda: TipoVivienda;
-  /** Tipo reducido para menores de 35 (solo vivienda usada y habitual, con requisitos). */
-  joven: boolean;
+  /** Tipo de ITP (%) confirmado por el usuario en su administración tributaria para su caso (solo vivienda usada). */
+  tipoConfirmado?: number;
 }
 
 export interface ResultadoImpuestos {
@@ -107,10 +107,11 @@ export function impuestosCompra(e: EntradaImpuestos): ResultadoImpuestos {
     const total = impuesto + ajd + otrosGastos;
     return { impuesto, ajd, etiqueta: `${nombre} + AJD`, tipo: c.ivaNueva + c.ajd, otrosGastos, total, porcentaje: e.precio > 0 ? (total / e.precio) * 100 : 0 };
   }
-  const tipo = e.joven ? c.itpJoven : c.itp;
+  const confirmado = e.tipoConfirmado !== undefined && Number.isFinite(e.tipoConfirmado) && e.tipoConfirmado >= 0 && e.tipoConfirmado <= 25;
+  const tipo = confirmado ? (e.tipoConfirmado as number) : c.itp;
   const impuesto = (e.precio * tipo) / 100;
   const total = impuesto + otrosGastos;
-  return { impuesto, ajd: 0, etiqueta: e.joven ? "ITP reducido (joven)" : "ITP", tipo, otrosGastos, total, porcentaje: e.precio > 0 ? (total / e.precio) * 100 : 0 };
+  return { impuesto, ajd: 0, etiqueta: confirmado ? "ITP con tipo confirmado" : "ITP", tipo, otrosGastos, total, porcentaje: e.precio > 0 ? (total / e.precio) * 100 : 0 };
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -392,7 +393,7 @@ export function compraVsAlquiler(e: EntradaCompraAlquiler): ResultadoCompraAlqui
   const plazo = Math.round(e.anosHipoteca * 12);
   const entrada = (e.precio * e.entradaPct) / 100;
   const prestamo = e.precio - entrada;
-  const gastos = impuestosCompra({ precio: e.precio, ccaa: e.ccaa, vivienda: "usada", joven: false }).total;
+  const gastos = impuestosCompra({ precio: e.precio, ccaa: e.ccaa, vivienda: "usada" }).total;
   const cuota = cuotaMensual(prestamo, e.tin, plazo);
   const pagadas = Math.min(meses, plazo);
   const deudaPendiente = pendienteTras(prestamo, e.tin, plazo, pagadas);
