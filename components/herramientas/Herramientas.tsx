@@ -53,7 +53,7 @@ export function CalculadoraImpuestos() {
       <Campo etiqueta="Precio de la vivienda" valor={precio} onChange={setPrecio} sufijo="€" paso="1000" />
       <Selector etiqueta="Comunidad autónoma" valor={ccaa} onChange={(v) => setCcaa(v as Ccaa)}>{(Object.keys(CCAA) as Ccaa[]).map((c) => <option key={c} value={c}>{CCAA[c].nombre}</option>)}</Selector>
       <Selector etiqueta="Tipo de vivienda" valor={vivienda} onChange={(v) => setVivienda(v as TipoVivienda)}><option value="usada">Segunda mano (ITP)</option><option value="nueva">Obra nueva (IVA + AJD)</option></Selector>
-      <div className="tool-field tool-check"><label><input type="checkbox" checked={joven} disabled={vivienda === "nueva"} onChange={(e) => setJoven(e.target.checked)} /> Tengo menos de 35 años y es mi vivienda habitual</label><small>Aplica tipo reducido solo si cumples los requisitos de tu comunidad.</small></div>
+      <div className="tool-field tool-check"><label><input type="checkbox" checked={joven} disabled={vivienda === "nueva"} onChange={(e) => setJoven(e.target.checked)} /> Simular el tipo reducido de referencia para jóvenes</label><small>La edad y los requisitos varían por comunidad. Actívalo únicamente tras confirmar que cumples todas las condiciones aplicables; la herramienta no verifica tu derecho.</small></div>
     </div>
     <div className="tool-kpis" aria-live="polite">
       <Kpi destacado titulo={`${r.etiqueta} (${pct(r.tipo)})`} valor={eur(r.impuesto + r.ajd)} nota={vivienda === "nueva" ? `IVA ${eur(r.impuesto)} + AJD ${eur(r.ajd)}` : undefined} />
@@ -177,7 +177,7 @@ export function CuadroAmortizacion() {
       <Kpi destacado titulo="Cuota mensual" valor={eur(cuota, 2)} />
       <Kpi titulo="Intereses totales" valor={eur(intereses)} nota={aNumero(capital) > 0 ? `${pct((intereses / aNumero(capital)) * 100, 0)} del capital` : undefined} />
       <Kpi titulo="Total a devolver" valor={eur(aNumero(capital) + intereses)} />
-      <Kpi titulo="Capital amortizado a mitad de plazo" valor={anual.length ? pct(((aNumero(capital) - (anual[Math.floor(anual.length / 2) - 1]?.pendiente ?? aNumero(capital))) / Math.max(1, aNumero(capital))) * 100, 0) : "—"} nota="Al principio pagas más intereses que capital" />
+      <Kpi titulo="Capital amortizado a mitad de plazo" valor={filas.length ? pct(((aNumero(capital) - (filas[Math.max(0, Math.floor(meses / 2) - 1)]?.pendiente ?? aNumero(capital))) / Math.max(1, aNumero(capital))) * 100, 0) : "—"} nota="Calculado tras la mitad de las cuotas mensuales" />
     </div>
     <div className="tool-actions"><button type="button" className="tool-btn" onClick={descargar} disabled={!filas.length}>Descargar cuadro completo (CSV)</button></div>
     <div className="tool-table-wrap"><table className="tool-table"><caption>Cuadro de amortización por años</caption>

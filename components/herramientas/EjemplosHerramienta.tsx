@@ -1,0 +1,59 @@
+import type { ReactNode } from "react";
+import { amortizacionAnticipada, calcularOferta, cambioHipoteca, cuotaMensual, cuadro, pendienteTras, sumaIntereses } from "@/lib/herramientas";
+import { eur, pct } from "@/lib/hipoteca/calculo";
+
+function Tabla({ caption, columnas, filas }: { caption: string; columnas: string[]; filas: ReactNode[][] }) {
+  return <div className="tool-table-wrap" role="region" aria-label={caption} tabIndex={0}><table className="tool-table"><caption>{caption}</caption><thead><tr>{columnas.map(c => <th scope="col" key={c}>{c}</th>)}</tr></thead><tbody>{filas.map((f, i) => <tr key={i}>{f.map((c, j) => j === 0 ? <th scope="row" key={j}>{c}</th> : <td key={j}>{c}</td>)}</tr>)}</tbody></table></div>;
+}
+
+/** Ejemplos educativos calculados en el servidor; no son ofertas ni previsiones. */
+export default function EjemplosHerramienta({ slug }: { slug: string }) {
+  if (slug === "cuadro-amortizacion-hipoteca") return <section aria-label="Comparar plazos de hipoteca">
+    <h2>La misma hipoteca a 20, 25 y 30 años</h2>
+    <p>Esta comparación mantiene un préstamo de 200.000 € y un TIN hipotético del 3 %. Cambia únicamente el plazo. Una cuota más pequeña deja margen mensual, pero devuelve el capital más despacio y acumula más intereses.</p>
+    <Tabla caption="Ejemplo: 200.000 €, TIN constante del 3 %, sin gastos" columnas={["Plazo", "Cuota mensual", "Intereses totales", "Deuda tras 5 años"]} filas={[20, 25, 30].map(a => [`${a} años`, eur(cuotaMensual(200000, 3, a * 12), 2), eur(sumaIntereses(cuadro(200000, 3, a * 12))), eur(pendienteTras(200000, 3, a * 12, 60))])} />
+    <h3>Cómo llevar el resultado a tu presupuesto</h3>
+    <ol><li>Escribe el capital que vas a pedir, no el precio completo de la vivienda. Si compras por 250.000 € y aportas 50.000 € al precio, el préstamo sería de 200.000 €.</li><li>Usa el TIN de la oferta. La TAE incluye otros costes y no debe introducirse como si fuera el interés nominal del cuadro.</li><li>Prueba primero un plazo que deje margen para comunidad, IBI, seguros y mantenimiento. Después comprueba el coste de acortarlo cinco años.</li><li>Descarga el CSV y guarda los supuestos junto al archivo. Las filas son mensuales; la tabla de pantalla agrupa por años.</li></ol>
+    <p>Si ya sabes tu cuota máxima, comprueba también si puedes reunir la entrada y los gastos con la <a href="/#calculadora">calculadora de presupuesto de compra</a>. La cuota por sí sola no determina si puedes comprar.</p>
+  </section>;
+  if (slug === "amortizacion-anticipada") {
+    const resultados = [5000, 10000, 20000].map(importe => ({ importe, r: amortizacionAnticipada({ capitalPendiente: 150000, tin: 3, anosRestantes: 25, importe, comision: 0 }) }));
+    return <section aria-label="Comparar cantidades a amortizar"><h2>¿Qué cambia si amortizas 5.000, 10.000 o 20.000 €?</h2>
+      <p>En este ejemplo quedan 150.000 € a 25 años, con TIN constante del 3 % y sin comisión. El dinero entregado reduce deuda: no es un interés ahorrado. El ahorro de la tabla son los intereses futuros que dejarías de pagar.</p>
+      <Tabla caption="Dos destinos para la misma aportación extraordinaria" columnas={["Aportación", "Nueva cuota si bajas cuota", "Ahorro bajando cuota", "Ahorro acortando plazo"]} filas={resultados.map(({ importe, r }) => [eur(importe), eur(r.reducirCuota.cuota, 2), eur(r.reducirCuota.ahorroNeto), eur(r.reducirPlazo.ahorroNeto)])} />
+      <h3>Una decisión en tres comprobaciones</h3><ol><li>Separa primero el dinero que necesitas conservar para imprevistos y pagos próximos. Prueba únicamente el excedente disponible.</li><li>Introduce el capital pendiente de hoy y el plazo restante, no los que figuraban al contratar. Una misma aportación no ahorra lo mismo al principio que al final.</li><li>Pide al banco el importe exacto de la compensación y el nuevo cuadro para ambas opciones. El selector muestra porcentajes de simulación; no comprueba qué límite legal corresponde a tu contrato.</li></ol>
+      <p>Una comisión del 0,15 % sobre 10.000 € supone 15 €; una del 2 %, 200 €. Son ejemplos aritméticos, no cargos que la entidad pueda aplicar automáticamente. Si quieres estudiar una mejora de tipo sin gastar tus ahorros, utiliza el <a href="/herramientas/cambiar-hipoteca-compensa">simulador de cambio de hipoteca</a>.</p>
+    </section>;
+  }
+  if (slug === "comparador-tipos-hipoteca") {
+    const pendiente = pendienteTras(180000, 3, 300, 60);
+    return <section aria-label="Interpretar el riesgo de tipos"><h2>Cuánto margen reservar ante una subida</h2>
+      <p>Ejemplo independiente de las ofertas precargadas: 180.000 € a 25 años, pagando un TIN del 3 % durante los primeros cinco. Después quedan {eur(pendiente)} y 20 años. La tabla recalcula la cuota sobre esa deuda, sin volver a empezar el préstamo.</p>
+      <Tabla caption="Cambio de TIN en el año 6, manteniendo el vencimiento" columnas={["TIN desde el año 6", "Cuota revisada", "Diferencia mensual"]} filas={[3, 4, 5].map(t => [`${t} %`, eur(cuotaMensual(pendiente, t, 240), 2), eur(cuotaMensual(pendiente, t, 240) - cuotaMensual(pendiente, 3, 240), 2)])} />
+      <h3>Cómo comparar tres FEIN sin mezclar condiciones</h3><ol><li>Iguala capital y plazo. Si cambian, no podrás atribuir la diferencia de cuota únicamente al tipo.</li><li>En una variable suma índice y diferencial. En una mixta copia también los años iniciales y el diferencial que se aplicará después.</li><li>Lee la columna «Desde»: la prueba de la variable se sitúa en el año 6 y la de la mixta al finalizar su tramo fijo. No representan el mismo momento si los tramos son distintos.</li><li>Suma los productos exigidos y las comisiones con la <a href="/herramientas/calculadora-tae-hipoteca">comparadora de TAE y ofertas</a>. Este comparador de modalidades muestra intereses, no todos los costes.</li></ol>
+      <p>Una subida de un punto significa pasar, por ejemplo, del 3 % al 4 %; no aumentar un 1 % la cuota. Tampoco es una predicción. Si el escenario desfavorable obliga a consumir tu reserva cada mes, revisa el capital solicitado o la modalidad antes de comprometerte.</p>
+    </section>;
+  }
+  if (slug === "calculadora-tae-hipoteca") return <section aria-label="Sensibilidad al coste de productos"><h2>Cuánto pesan los productos en una oferta bonificada</h2>
+    <p>Para 180.000 € a 25 años y TIN del 2,4 %, mantenemos cero gastos iniciales y cambiamos solo el coste anual de los productos. La cuota del préstamo es igual en todas las filas; cambia lo que sale de tu bolsillo y la TAE estimada.</p>
+    <Tabla caption="Ejemplo con productos de coste constante durante 25 años" columnas={["Productos al año", "Préstamo + productos al mes", "TAE estimada", "Coste total del crédito"]} filas={[0, 450, 900].map(costeAnual => { const r = calcularOferta(180000, 25, { tin: 2.4, apertura: 0, gastosIniciales: 0, costeAnual }); return [eur(costeAnual), eur(r.cuotaConProductos, 2), pct(r.tae, 2), eur(r.costeTotal)]; })} />
+    <h3>Qué copiar de la oferta y qué dejar fuera</h3><ol><li>Introduce la apertura como porcentaje del capital. Una apertura de 900 € sobre 180.000 € equivale al 0,5 %.</li><li>En gastos iniciales incluye solo costes del préstamo que correspondan al cálculo. La entrada y el impuesto de comprar la casa no son costes de financiación.</li><li>En productos anuales escribe las primas y comisiones efectivas. Una aportación a un plan de pensiones no es íntegramente un gasto: sigue siendo patrimonio del titular. No la trates como una prima de seguro.</li><li>Repite la comparación sin bonificaciones, usando el TIN que indique el banco. Comprueba por escrito qué condiciones admite para pólizas alternativas equivalentes.</li></ol>
+    <p>El modelo reparte el coste anual en doce pagos iguales y lo mantiene constante. Un seguro con prima única, primas que suben con la edad, periodos de carencia o pagos en fechas distintas puede producir diferencias relevantes respecto a la FEIN. Si prevés vender o amortizar pronto, el coste a todo el plazo tampoco representa tu horizonte real.</p>
+  </section>;
+  if (slug === "cambiar-hipoteca-compensa") {
+    const r = cambioHipoteca({ capitalPendiente: 150000, tinActual: 3.5, anosRestantes: 25, tinNuevo: 2.6, comision: 0, otrosCostes: 800 });
+    return <section aria-label="Recuperar los costes del cambio"><h2>El horizonte importa: vender pronto puede cambiar la decisión</h2>
+      <p>Para 150.000 € pendientes a 25 años, bajar del 3,5 % al 2,6 % ahorra {eur(r.ahorroMensual, 2)} al mes. Manteniendo esos tipos, veamos cuánto ahorro de cuotas se acumula con 800 € de costes iniciales.</p>
+      <Tabla caption="Flujo de caja acumulado: ahorro de cuotas menos 800 € iniciales" columnas={["Tiempo desde el cambio", "Cuotas ahorradas", "Saldo tras costes"]} filas={[6, 12, 24, 60].map(m => [`${m} meses`, eur(r.ahorroMensual * m), eur(r.ahorroMensual * m - 800)])} />
+      <p>Esta tabla mide caja, no el beneficio económico completo de vender en ese momento: también cambiaría el capital pendiente de cada préstamo y habría que comparar sus costes de cancelación. Los meses de recuperación del simulador son costes divididos entre ahorro mensual, sin descontar el valor temporal del dinero.</p>
+      <h3>Qué pedir antes de aceptar el cambio</h3><ul><li>Una propuesta con el mismo vencimiento que tu hipoteca actual. Alargarlo puede bajar la cuota y aumentar el coste total.</li><li>Desglose de lo que pagarías tú: comisión aplicable, tasación y otros gastos efectivamente a tu cargo. No sumes facturas asumidas por la entidad.</li><li>Coste anual y condiciones de los nuevos productos. Si cuestan 240 € más al año, tu margen mensual se reduce en 20 €.</li><li>Una oferta comparable de tu banco actual para valorar una novación sin trasladar el préstamo.</li></ul>
+      <p>Si una de las propuestas es variable y la otra fija, una comparación con TIN constante es solo un escenario. Repite el análisis con el <a href="/herramientas/comparador-tipos-hipoteca">comparador de tipos y su prueba de esfuerzo</a>.</p>
+    </section>;
+  }
+  return <section aria-label="Preparar el presupuesto fiscal"><h2>El precio, la base fiscal y la tasación son cifras diferentes</h2>
+    <p>La herramienta aplica un tipo de referencia al precio que escribes. Para liquidar el impuesto debes comprobar la base imponible que corresponde a tu operación. En inmuebles sujetos a ITP puede intervenir el valor de referencia del Catastro, y un precio o valor declarado superior puede determinar la base. La tasación hipotecaria sirve a otra finalidad y no sustituye esa comprobación.</p>
+    <Tabla caption="Ejemplo aritmético con un tipo hipotético del 7 %; no es una liquidación" columnas={["Base utilizada", "Impuesto al 7 %", "Diferencia"]} filas={[200000, 220000].map(base => [eur(base), eur(base * 0.07), eur((base - 200000) * 0.07)])} />
+    <h3>Cuatro verificaciones antes de reservar una vivienda</h3><ol><li>Identifica si la transmisión tributa por ITP o por IVA y AJD. «Piso a estrenar» en un anuncio no basta para conocer su tratamiento fiscal.</li><li>Consulta el valor de referencia y el tipo aplicable en la administración competente. La comparación entre comunidades mantiene el precio; no permite elegir dónde tributa una vivienda situada en otra comunidad.</li><li>No apliques una reducción solo por edad. Comprueba todos los límites de renta, valor, uso y demás requisitos de esa reducción. El control de la herramienta sirve para simular, no acredita tu derecho.</li><li>Pide el plazo y procedimiento de liquidación de tu territorio. Añade una provisión separada para la compra y solicita el desglose de gastos del préstamo.</li></ol>
+    <p>Para comprobar si ese desembolso encaja en tu ahorro, consulta la <a href="/guias/cuanto-ahorrar-entrada-hipoteca">guía de entrada y gastos</a>. Si los tipos reducidos son decisivos para llegar a la firma, confirma su aplicación antes de entregar arras.</p>
+  </section>;
+}

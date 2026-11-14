@@ -4,7 +4,7 @@ import { cuadro, cuotaMensual, sumaIntereses } from "@/lib/herramientas";
 import { eur } from "@/lib/hipoteca/calculo";
 import { pageMetadata } from "@/lib/site";
 
-const TITULO = "Cuadro de amortización de hipoteca: calcula y descarga";
+const TITULO = "Calculadora de cuota hipotecaria y cuadro de amortización";
 const DESC = "Calcula tu cuota mensual y obtén el cuadro de amortización de la hipoteca año a año, con el reparto entre capital e intereses, y descárgalo en CSV.";
 export const metadata = pageMetadata(TITULO, DESC, "/herramientas/cuadro-amortizacion-hipoteca");
 

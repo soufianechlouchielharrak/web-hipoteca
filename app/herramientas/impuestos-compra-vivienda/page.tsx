@@ -11,10 +11,10 @@ export const metadata = pageMetadata(TITULO, DESC, "/herramientas/impuestos-comp
 
 const preguntas = [
   { p: "¿Se paga ITP o IVA al comprar una vivienda?", r: "Depende de quién vende. Si compras una vivienda de segunda mano a un particular, pagas el Impuesto de Transmisiones Patrimoniales (ITP), que fija cada comunidad autónoma. Si compras una vivienda nueva a un promotor, pagas IVA (o el impuesto equivalente en Canarias, Ceuta y Melilla) más el Impuesto de Actos Jurídicos Documentados (AJD). No se pagan los dos a la vez sobre la misma compra." },
-  { p: "¿Cuándo hay que pagar el impuesto de la compra?", r: "Lo habitual es liquidarlo en los treinta días hábiles siguientes a la firma de la escritura. Muchas gestorías y notarías lo tramitan por ti, pero el dinero tiene que estar disponible, porque la hipoteca no lo cubre." },
-  { p: "¿Los jóvenes pagan menos impuestos al comprar?", r: "En varias comunidades existe un tipo reducido de ITP para menores de 35 años, normalmente con requisitos de vivienda habitual, límite de precio y de ingresos. Cada comunidad fija sus condiciones, así que la calculadora solo muestra el tipo de referencia: confirma los requisitos en la administración tributaria de tu comunidad." },
+  { p: "¿Cuándo hay que pagar el impuesto de la compra?", r: "El plazo y el procedimiento dependen del territorio y del impuesto. Confirma la fecha de liquidación con la administración competente y quién realizará el trámite. Prepara esos fondos por separado: no presupongas que el préstamo cubre los impuestos de la compra." },
+  { p: "¿Los jóvenes pagan menos impuestos al comprar?", r: "Algunas comunidades prevén reducciones para jóvenes, con edades máximas y requisitos distintos de uso, valor, renta u otras circunstancias. La calculadora muestra un tipo de referencia: confirma todas las condiciones en la administración tributaria competente antes de aplicarlo." },
   { p: "¿Quién paga la plusvalía municipal?", r: "Por defecto, el vendedor. Es un impuesto municipal sobre el incremento de valor del suelo y no forma parte de los gastos del comprador, salvo que se pacte otra cosa en el contrato." },
-  { p: "¿Qué gastos de la hipoteca paga el banco?", r: "Desde la Ley 5/2019, la entidad asume el AJD del préstamo, la notaría, el registro y la gestoría de la hipoteca. La tasación sí la paga el cliente. Los gastos de la compraventa, en cambio, son del comprador y son los que calcula esta herramienta." },
+  { p: "¿Qué gastos de la hipoteca paga el banco?", r: "En operaciones sujetas a la Ley 5/2019, la entidad asume la formalización del préstamo en los términos legales; la tasación corresponde al cliente y las copias a quien las solicite. La compraventa tiene un reparto distinto, que debes comprobar en el contrato y la normativa aplicable. La herramienta estima una provisión de compra; no determina quién debe pagar cada factura." },
 ];
 
 export default function Page() {
@@ -25,7 +25,7 @@ export default function Page() {
     herramienta={<CalculadoraImpuestos />}
     explicacion={<>
       <h2>Cómo se calculan los impuestos de la compra</h2>
-      <p>El impuesto principal es un porcentaje del precio de compra, y ese porcentaje cambia según dos cosas: la comunidad autónoma donde está la vivienda y si es nueva o de segunda mano. En segunda mano se aplica el ITP: el importe es sencillamente precio × tipo. En obra nueva se suma el IVA, que es el 10 % en la mayor parte del territorio, y el AJD, que fija cada comunidad.</p>
+      <p>La herramienta estima el impuesto aplicando al precio un tipo de referencia. La base fiscal real puede ser distinta, como se explica más abajo. El tipo depende, entre otras cosas, de la comunidad donde está la vivienda y de la transmisión. En segunda mano se estima el ITP; en obra nueva se suman IVA y AJD, o los impuestos equivalentes de los territorios con régimen distinto. Esta estimación no sustituye la liquidación.</p>
       <p>La diferencia entre comunidades es grande. Para una vivienda de segunda mano de {eur(200000)}, con los tipos de referencia de esta herramienta, el ITP sería de {eur(m.impuesto)} en {CCAA.madrid.nombre} ({pct(CCAA.madrid.itp)}) y de {eur(c.impuesto)} en {CCAA.cataluna.nombre} ({pct(CCAA.cataluna.itp)}): {eur(c.impuesto - m.impuesto)} de diferencia por la misma casa. Si fuera obra nueva en {CCAA.madrid.nombre}, el IVA y el AJD sumarían {eur(n.impuesto + n.ajd)}.</p>
       <h2>Los gastos que se suman al impuesto</h2>
       <p>Además del impuesto hay que pagar la notaría y el registro de la compraventa, la gestoría y la tasación que exige el banco. Son estimaciones que dependen del precio y del profesional; la herramienta usa un porcentaje del precio con un mínimo, y en una vivienda de {eur(200000)} suman unos {eur(m.otrosGastos)}. Pide presupuestos reales antes de firmar.</p>
@@ -36,9 +36,10 @@ export default function Page() {
     </>}
     preguntas={preguntas}
     fuentes={[
+      { label: "BOE: ITP y AJD, artículo 10 (base imponible)", url: "https://www.boe.es/buscar/act.php?id=BOE-A-1993-25359#a10" },
       { label: "BOE: Ley 5/2019, reguladora de los contratos de crédito inmobiliario", url: "https://www.boe.es/buscar/act.php?id=BOE-A-2019-3814" },
       { label: "Banco de España: gastos asociados a la hipoteca", url: "https://clientebancario.bde.es/pcb/es/menu-horizontal/productosservici/financiacion/hipotecas/guia-textual/primerospasoscon/Gastos_asociados_a_la_hipoteca.html" },
-      { label: "Agencia Tributaria (Hacienda): información sobre impuestos", url: "https://www.agenciatributaria.es" },
+      { label: "Agencia Tributaria (Hacienda): información sobre impuestos", url: "https://sede.agenciatributaria.gob.es/" },
       { label: "Agència Tributària de Catalunya", url: "https://atc.gencat.cat" },
       { label: "Agència Tributària Valenciana", url: "https://atv.gva.es" },
       { label: "Axencia Tributaria de Galicia", url: "https://www.atriga.gal" },

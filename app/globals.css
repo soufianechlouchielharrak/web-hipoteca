@@ -1,6 +1,8 @@
 /* ===== Hoja compartida de Webflow (mojekmoney.webflow.shared.css), podada a las reglas que usa la portada ===== */
 
 html { text-size-adjust: 100%; font-family: sans-serif; }
+.hc-cuota-cta { display: block; max-width: 34ch; padding: 8px 12px; color: #102333; font-size: 15px; line-height: 1.5; text-align: center; text-decoration: underline; text-underline-offset: 4px; }
+.hc-cuota-cta:focus-visible { outline: 2px solid #b8904f; outline-offset: 4px; border-radius: 8px; }
 body { margin: 0px; }
 article, aside, details, figcaption, figure, footer, header, hgroup, main, menu, nav, section, summary { display: block; }
 audio, canvas, progress, video { vertical-align: baseline; display: inline-block; }

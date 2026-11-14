@@ -3,7 +3,8 @@ import Article from "@/components/editorial/Article";
 import Revision from "@/components/editorial/Revision";
 import { BrokerAside } from "@/components/editorial/BrokerCard";
 import { GUIAS_TODAS } from "@/lib/guias-todas";
-import { HERRAMIENTAS, REVISION_DATOS } from "@/lib/herramientas";
+import { HERRAMIENTAS, REVISION_HERRAMIENTAS } from "@/lib/herramientas";
+import EjemplosHerramienta from "./EjemplosHerramienta";
 import { ORG_ID, SITE_NAME, SITE_URL } from "@/lib/site";
 
 export interface Pregunta { p: string; r: string }
@@ -25,7 +26,7 @@ export default function PaginaHerramienta({ slug, titulo, intro, herramienta, ex
   const info = HERRAMIENTAS.find((h) => h.slug === slug)!;
   const app = {
     "@type": "WebApplication", "@id": `${url}#app`, name: info.titulo, url, description: info.descripcion, inLanguage: "es-ES",
-    applicationCategory: "FinanceApplication", operatingSystem: "Web", isAccessibleForFree: true, dateModified: REVISION_DATOS,
+    applicationCategory: "FinanceApplication", operatingSystem: "Web", isAccessibleForFree: true, dateModified: REVISION_HERRAMIENTAS,
     offers: { "@type": "Offer", price: "0", priceCurrency: "EUR" }, publisher: { "@id": ORG_ID, "@type": "Organization", name: SITE_NAME, url: SITE_URL },
   };
   const faq = { "@type": "FAQPage", "@id": `${url}#faq`, mainEntity: preguntas.map((q) => ({ "@type": "Question", name: q.p, acceptedAnswer: { "@type": "Answer", text: q.r } })) };
@@ -36,6 +37,8 @@ export default function PaginaHerramienta({ slug, titulo, intro, herramienta, ex
       {herramienta}
       <div className="tools-text">
         {explicacion}
+        <EjemplosHerramienta slug={slug} />
+        <p className="tool-note">Contenido y ejemplos revisados el 14 de noviembre de 2026. Los supuestos de las tablas son educativos y no cambian al editar la calculadora.</p>
         <h2>Preguntas frecuentes</h2>
         <section className="home-faq tools-faq" aria-label="Preguntas frecuentes">{preguntas.map((q) => <details key={q.p}><summary>{q.p}</summary><p>{q.r}</p></details>)}</section>
         <h2>Fuentes oficiales</h2>

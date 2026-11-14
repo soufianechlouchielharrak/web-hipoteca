@@ -71,6 +71,7 @@ export default function Hero() {
                   Calcular mi hipoteca
                 </div>
               </a>
+              <a href="/herramientas/cuadro-amortizacion-hipoteca" className="hc-cuota-cta">Calcular solo la cuota: importe, interés y plazo →</a>
               {CONTACTO.nombre && CONTACTO.foto ? (
                 <a href="/simulacion-gratuita" className="hc-hero-broker">
                   {/* eslint-disable-next-line @next/next/no-img-element */}

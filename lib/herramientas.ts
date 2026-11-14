@@ -6,6 +6,8 @@ import { gastosCompra } from "@/lib/hipoteca/calculo";
 
 /** Fecha de la última revisión de los datos de referencia de las herramientas. */
 export const REVISION_DATOS = "2026-11-11";
+/** Revisión de contenido y funcionamiento, independiente de los tipos fiscales de referencia. */
+export const REVISION_HERRAMIENTAS = "2026-11-14";
 
 // ---------------------------------------------------------------------------------------------
 // Cuota y cuadro de amortización (sistema francés, tipo constante)
@@ -246,7 +248,7 @@ export function compararTipos(e: EntradaComparador): Escenario[] {
     },
     {
       id: "variable", nombre: "Tipo variable", descripcion: `Euríbor (${e.euribor.toString().replace(".", ",")} %) más un diferencial del ${e.diferencial.toString().replace(".", ",")} %, con el euríbor constante en el cálculo base.`,
-      cuotaInicial: cuotaMensual(e.capital, tinVar, meses), intereses: sumaIntereses(filasVar), total: e.capital + sumaIntereses(filasVar), stress: stressVar, anioStress,
+      cuotaInicial: cuotaMensual(e.capital, tinVar, meses), intereses: sumaIntereses(filasVar), total: e.capital + sumaIntereses(filasVar), stress: meses > mesesAntes ? stressVar : null, anioStress,
     },
     {
       id: "mixta", nombre: "Tipo mixto", descripcion: `${e.tinMixtaInicial.toString().replace(".", ",")} % los primeros ${e.anosFijosMixta} años y después euríbor más ${e.diferencialMixta.toString().replace(".", ",")} %.`,
@@ -420,7 +422,7 @@ export const HERRAMIENTAS: Herramienta[] = [
   { slug: "impuestos-compra-vivienda", titulo: "Calculadora de impuestos y gastos de la compra", corto: "Impuestos de la compra", descripcion: "ITP, IVA y AJD según tu comunidad, más notaría, registro y tasación, y en qué comunidad pagarías menos con tu precio." },
   { slug: "amortizacion-anticipada", titulo: "Calculadora de amortización anticipada", corto: "Amortizar la hipoteca", descripcion: "Compara reducir la cuota o el plazo, cuánto interés te ahorras y si compensa la comisión." },
   { slug: "comparador-tipos-hipoteca", titulo: "Comparador de hipoteca fija, variable y mixta", corto: "Fija, variable o mixta", descripcion: "Cuota, intereses totales y qué pasaría con tu cuota si el euríbor sube uno o dos puntos." },
-  { slug: "cuadro-amortizacion-hipoteca", titulo: "Cuadro de amortización de la hipoteca", corto: "Cuadro de amortización", descripcion: "Cuota mensual, reparto entre capital e intereses año a año y descarga del cuadro completo en CSV." },
+  { slug: "cuadro-amortizacion-hipoteca", titulo: "Calculadora de cuota y cuadro de amortización", corto: "Calcular cuota hipotecaria", descripcion: "Calcula la cuota con importe, TIN y plazo. Compara plazos, consulta capital e intereses y descarga el cuadro completo en CSV." },
   { slug: "calculadora-tae-hipoteca", titulo: "Calculadora de TAE y comparador de dos ofertas", corto: "TAE y comparar ofertas", descripcion: "Calcula la TAE de una oferta con sus comisiones y productos vinculados y compara cuál sale más barata en total." },
   { slug: "cambiar-hipoteca-compensa", titulo: "¿Compensa cambiar de hipoteca? Simulador de subrogación", corto: "¿Compensa cambiar de hipoteca?", descripcion: "Ahorro mensual y total al pasar a un tipo más bajo, costes del cambio y en cuántos meses los recuperas." },
 ];
@@ -444,4 +446,8 @@ export const HERRAMIENTA_DE_GUIA: Record<string, string> = {
   "subrogacion-novacion-hipoteca": "cambiar-hipoteca-compensa",
   "hipoteca-80-90-100-financiacion": "impuestos-compra-vivienda",
   "comprar-o-alquilar-con-numeros": "cuadro-amortizacion-hipoteca",
+  "que-casa-me-puedo-permitir": "cuadro-amortizacion-hipoteca",
+  "proceso-firma-hipoteca-notaria": "cuadro-amortizacion-hipoteca",
+  "arras-contrato-reserva-compra": "impuestos-compra-vivienda",
+  "documentacion-pedir-hipoteca": "calculadora-tae-hipoteca",
 };

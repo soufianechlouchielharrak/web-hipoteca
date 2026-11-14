@@ -13,7 +13,7 @@ function CardOferta({ nombre, valores, set }: { nombre: string; valores: DatosOf
       <Campo etiqueta="TIN" valor={valores.tin} onChange={(v) => set("tin", v)} sufijo="%" paso="0.05" />
       <Campo etiqueta="Comisión de apertura" valor={valores.apertura} onChange={(v) => set("apertura", v)} sufijo="%" paso="0.05" />
       <Campo etiqueta="Otros gastos iniciales" valor={valores.gastos} onChange={(v) => set("gastos", v)} sufijo="€" paso="50" ayuda="Tasación, estudio… los que entran en la TAE." />
-      <Campo etiqueta="Productos vinculados al año" valor={valores.anual} onChange={(v) => set("anual", v)} sufijo="€/año" paso="10" ayuda="Seguros, plan de pensiones o cuotas de cuenta que exige la oferta." />
+      <Campo etiqueta="Productos vinculados al año" valor={valores.anual} onChange={(v) => set("anual", v)} sufijo="€/año" paso="10" ayuda="Primas de seguros y comisiones exigidas. No incluyas como gasto el ahorro aportado a un plan." />
     </div>
   </article>;
 }

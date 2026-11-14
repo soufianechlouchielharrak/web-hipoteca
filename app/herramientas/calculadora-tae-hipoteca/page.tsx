@@ -12,8 +12,8 @@ const preguntas = [
   { p: "¿Qué incluye la TAE de una hipoteca?", r: "Además de los intereses, incluye los costes que el banco conoce y que debes pagar para obtener el préstamo en esas condiciones: comisiones, tasación y los seguros u otros productos que la oferta exija. No incluye los gastos de notaría. Por eso la TAE es un mejor dato de comparación que el TIN, aunque no lo recoge todo." },
   { p: "¿Por qué la TAE es más alta que el TIN?", r: "Aunque no haya comisiones, la TAE ya es algo superior porque expresa el interés como si se pagara una vez al año, mientras que las cuotas se pagan cada mes. Y cuando hay comisión de apertura, gastos iniciales o productos vinculados obligatorios, la diferencia entre TAE y TIN aumenta." },
   { p: "¿Qué TAE es una buena TAE?", r: "No existe una cifra buena en abstracto: depende del momento del mercado, del tipo de hipoteca, del plazo y de tu perfil. Compara siempre ofertas del mismo tipo (fija con fija, variable con variable) y del mismo plazo, y fíjate también en lo que la TAE no refleja, como la comisión por amortizar antes." },
-  { p: "¿Cómo comparo una oferta con productos vinculados y otra sin ellos?", r: "Introduce en cada oferta su TIN y, en la que los exige, el coste anual de los productos. La herramienta suma intereses, comisiones y productos de todo el plazo y te dice cuál sale más barata. Si puedes contratar esos productos por menos fuera del banco, el cálculo cambia, pero entonces pierdes la bonificación." },
-  { p: "¿Coincide esta TAE con la de mi FEIN?", r: "Puede haber pequeñas diferencias, porque la ficha oficial sigue reglas de cálculo y redondeo concretas y, en hipotecas variables o mixtas, supone que el índice no cambia. Usa esta calculadora para comparar y para entender qué pesa en el coste; la TAE legal es la que figura en tu FEIN y en tu oferta vinculante." },
+  { p: "¿Cómo comparo una oferta con productos vinculados y otra sin ellos?", r: "Introduce en cada oferta su TIN y el coste anual de los productos exigidos. La herramienta suma intereses, comisiones y productos a todo el plazo. Comprueba por escrito las condiciones de bonificación y el régimen de los seguros exigidos: no presupongas que presentar una póliza alternativa equivalente permite al banco empeorar las condiciones del préstamo." },
+  { p: "¿Coincide esta TAE con la de mi FEIN?", r: "Puede haber diferencias relevantes: el modelo reparte los productos en doce pagos y mantiene su coste constante. La FEIN aplica los supuestos y reglas legales a las condiciones de la oferta. Usa esta estimación para entender el efecto de los costes, sin sustituir la TAE oficial de la FEIN." },
 ];
 
 export default function Page() {
@@ -37,6 +37,7 @@ export default function Page() {
     fuentes={[
       { label: "Banco de España: cálculo de la TAE de un préstamo hipotecario", url: "https://clientebancario.bde.es/pcb/es/menu-horizontal/podemosayudarte/simuladores/calculo-de-la-tae-de-un-prestamo-hipotecario.html" },
       { label: "BOE: Ley 5/2019, reguladora de los contratos de crédito inmobiliario", url: "https://www.boe.es/buscar/act.php?id=BOE-A-2019-3814" },
+      { label: "Banco de España: seguros hipotecarios y pólizas alternativas", url: "https://clientebancario.bde.es/pcb/es/menu-horizontal/productosservici/financiacion/hipotecas/guia-textual/primerospasoscon/Seguros_hipotecarios.html" },
       { label: "Banco de España: guía de acceso al préstamo hipotecario", url: "https://www.bde.es/wbe/es/publicaciones/miscelanea/guia-de-acceso-al-prestamo-hipotecario.html" },
     ]}
     guias={["tin-tae-diferencias", "productos-vinculados-bonificaciones-hipoteca", "fein-fiae-oferta-vinculante", "hipoteca-fija-variable-mixta"]}
