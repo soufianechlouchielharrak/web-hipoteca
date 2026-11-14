@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import Article from "@/components/editorial/Article";
 import Revision from "@/components/editorial/Revision";
 import { BrokerAside } from "@/components/editorial/BrokerCard";
-import { GUIAS } from "@/lib/guias";
+import { GUIAS_TODAS } from "@/lib/guias-todas";
 import { HERRAMIENTAS, REVISION_DATOS } from "@/lib/herramientas";
 import { ORG_ID, SITE_NAME, SITE_URL } from "@/lib/site";
 
@@ -29,7 +29,7 @@ export default function PaginaHerramienta({ slug, titulo, intro, herramienta, ex
     offers: { "@type": "Offer", price: "0", priceCurrency: "EUR" }, publisher: { "@id": ORG_ID, "@type": "Organization", name: SITE_NAME, url: SITE_URL },
   };
   const faq = { "@type": "FAQPage", "@id": `${url}#faq`, mainEntity: preguntas.map((q) => ({ "@type": "Question", name: q.p, acceptedAnswer: { "@type": "Answer", text: q.r } })) };
-  const relacionadas = guias.map((s) => GUIAS.find((g) => g.slug === s)).filter((g): g is (typeof GUIAS)[number] => Boolean(g));
+  const relacionadas = guias.map((s) => GUIAS_TODAS.find((g) => g.slug === s)).filter((g): g is (typeof GUIAS_TODAS)[number] => Boolean(g));
   const otras = HERRAMIENTAS.filter((h) => h.slug !== slug);
   return <Article title={titulo} intro={intro} path={path} crumb={info.corto} parents={[{ name: "Herramientas", path: "/herramientas" }]} schema={[app, faq]} category="Herramienta gratuita">
     <div className="tools-page">

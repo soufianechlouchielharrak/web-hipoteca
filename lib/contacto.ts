@@ -3,6 +3,8 @@
 export const CONTACTO = {
   nombre: "Maribel Molero", // Nombre del broker
   titulo: "Broker hipotecaria licenciada", // Cargo tal y como se muestra en la web
+  // Poner a true SOLO si Maribel revisa de verdad las guías antes de publicarlas: añade «revisado por» a cada una.
+  revisaContenidos: false,
   registro: "", // Número de inscripción como intermediaria, si aplica. PENDIENTE: pedírselo a Maribel
   foto: "/brand/maribel-molero-avatar.webp", // Avatar cuadrado (cabeza y hombros) para formularios y chips
   retrato: "/brand/maribel-molero.webp", // Busto con fondo transparente (800 × 919) para las tarjetas grandes

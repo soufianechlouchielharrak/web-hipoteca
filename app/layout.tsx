@@ -6,6 +6,7 @@ import "./hipoteca.css";
 import "./brand.css";
 import "./calculadora-compacta.css";
 import "./editorial.css";
+import "./guias.css";
 
 // Los iconos salen de app/icon.png y app/apple-icon.png (convención de archivos de Next).
 export const metadata: Metadata = {

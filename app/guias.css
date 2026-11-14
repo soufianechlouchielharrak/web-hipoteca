@@ -1,0 +1,152 @@
+/* ---- Guías: portada, resumen, figuras, notas, preguntas frecuentes e índice ---- */
+.solo-lectores { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+
+.guia-hero { display: block; width: 100%; height: auto; aspect-ratio: 1216 / 240; border-radius: 18px; margin: 0 0 22px; }
+@media (max-width: 600px) { .guia-hero { aspect-ratio: 1216 / 330; border-radius: 14px; } }
+
+.guia-resumen { margin: 22px 0 26px; padding: 22px 24px; background: #fffdf8; border: 1px solid #e3ddcf; border-left: 4px solid #b8904f; border-radius: 16px; }
+.editorial-body .guia-resumen h2 { font-size: 19px; margin: 0 0 12px; }
+.guia-resumen ul { margin: 0; padding-left: 20px; }
+.guia-resumen li { margin: 0 0 8px; }
+.guia-resumen li:last-child { margin-bottom: 0; }
+
+.guia-nota { margin: 24px 0; padding: 18px 22px; background: #f3efe5; border-left: 4px solid #86602c; border-radius: 12px; }
+.guia-nota > b { display: block; font-size: 14px; letter-spacing: .06em; text-transform: uppercase; color: #765320; margin-bottom: 6px; }
+.editorial-body .guia-nota p { margin: 0; }
+
+.editorial-body section[id^="apartado-"] > h2 { scroll-margin-top: 110px; }
+.editorial-body section[id^="apartado-"] h3 { margin: 28px 0 10px; }
+
+.guia-fig { margin: 30px 0; padding: 20px 20px 16px; background: #fffdf8; border: 1px solid #e3ddcf; border-radius: 18px; }
+.guia-fig figcaption { margin-top: 14px; font-size: 13.5px; line-height: 1.6; color: #56616b; }
+.guia-fig figcaption b { color: #102333; }
+.guia-svg { display: block; width: 100%; height: auto; font-family: inherit; }
+
+/* Pasos (calendario, plan de 90 días) */
+.fig-pasos { list-style: none; margin: 0; padding: 0; counter-reset: paso; display: grid; gap: 0; }
+.fig-pasos li { position: relative; display: grid; grid-template-columns: 40px 1fr; gap: 14px; padding: 0 0 20px; }
+.fig-pasos li:last-child { padding-bottom: 0; }
+.fig-pasos li::before { content: ""; position: absolute; left: 19px; top: 40px; bottom: 0; width: 2px; background: #e3ddcf; }
+.fig-pasos li:last-child::before { display: none; }
+.fig-pasos-n { width: 40px; height: 40px; border-radius: 50%; background: #102333; color: #fff; display: grid; place-items: center; font-weight: 700; font-size: 16px; }
+.fig-pasos b { display: inline-block; font-size: 16px; color: #102333; margin-right: 10px; line-height: 1.4; }
+.fig-pasos em { display: inline-block; font-style: normal; font-size: 12.5px; font-weight: 600; color: #765320; background: #f3e7cb; padding: 2px 10px; border-radius: 999px; line-height: 1.5; }
+.editorial-body .fig-pasos p { margin: 4px 0 0; font-size: 15px; line-height: 1.6; }
+
+/* Lista de comprobación y tarjetas */
+.fig-check, .fig-perfiles { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+.fig-perfiles { grid-template-columns: repeat(3, 1fr); }
+.fig-check section, .fig-perfiles section { padding: 16px 18px; background: #fff; border: 1px solid #e6e0d2; border-radius: 14px; }
+.editorial-body .fig-check h3, .editorial-body .fig-perfiles h3 { margin: 0 0 10px; font-size: 16px; color: #102333; }
+.fig-check ul, .fig-perfiles ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.fig-check li, .fig-perfiles li { position: relative; padding-left: 26px; font-size: 14.5px; line-height: 1.5; margin: 0; }
+.fig-check li::before { content: ""; position: absolute; left: 1px; top: 2px; width: 16px; height: 16px; border: 2px solid #b8904f; border-radius: 4px; background: #fffdf8; }
+.fig-perfiles li::before { content: ""; position: absolute; left: 3px; top: .5em; width: 10px; height: 6px; border-left: 2.5px solid #b8904f; border-bottom: 2.5px solid #b8904f; transform: rotate(-45deg); }
+
+/* Los doce errores */
+.fig-errores { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+.fig-errores li { display: grid; grid-template-columns: 34px 1fr; gap: 12px; align-items: center; padding: 10px 14px; background: #fff; border: 1px solid #e6e0d2; border-radius: 12px; font-size: 15px; line-height: 1.4; margin: 0; }
+.fig-errores b { width: 34px; height: 34px; display: grid; place-items: center; border-radius: 10px; background: #102333; color: #ead2a7; font-size: 15px; }
+
+/* Presupuesto mensual */
+.fig-presup-barra { display: flex; height: 34px; border-radius: 10px; overflow: hidden; border: 1px solid #e3ddcf; }
+.fig-presup-barra span { display: block; height: 100%; }
+.fig-presup-leyenda { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 8px; }
+.fig-presup-leyenda li { display: grid; grid-template-columns: 14px 1fr auto 44px; gap: 10px; align-items: center; font-size: 14.5px; line-height: 1.4; margin: 0; }
+.fig-presup-leyenda i { width: 14px; height: 14px; border-radius: 4px; display: block; }
+.fig-presup-leyenda small { display: block; font-size: 12.5px; color: #626b73; }
+.fig-presup-leyenda b { text-align: right; font-variant-numeric: tabular-nums; }
+.fig-presup-leyenda em { font-style: normal; text-align: right; color: #626b73; font-variant-numeric: tabular-nums; }
+
+/* Preguntas frecuentes */
+.guia-faq { margin-top: 38px; }
+.guia-faq details { border-bottom: 1px solid #ded9cd; padding: 4px 0; }
+.guia-faq summary { padding: 14px 0; cursor: pointer; font-size: 17px; line-height: 1.5; font-weight: 600; color: #102333; }
+.editorial-body .guia-faq details p { margin: 0 0 16px; }
+
+.guia-seguir { columns: 2; column-gap: 32px; }
+.guia-seguir li { break-inside: avoid; margin-bottom: 6px; }
+
+/* Índice de guías por categorías */
+.guias-cat { margin: 0 0 12px; }
+.guias-cat h2 { font-size: clamp(24px, 2.6vw, 32px); margin: 44px 0 6px; color: #102333; letter-spacing: -.02em; }
+.guias-cat-desc { font-size: 16px; color: #56616b; margin: 0 0 6px; max-width: 70ch; }
+.guide-link { position: relative; }
+.guide-link-tag { display: inline-block; font-style: normal; font-size: 11.5px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: #102333; background: #d8b574; padding: 3px 10px; border-radius: 999px; margin-bottom: 12px; }
+
+@media (max-width: 760px) {
+  .fig-perfiles, .fig-check, .fig-errores { grid-template-columns: 1fr; }
+  .guia-seguir { columns: 1; }
+  .guia-fig { padding: 16px 14px 14px; border-radius: 16px; }
+  .guia-resumen { padding: 18px 18px; }
+}
+@media (max-width: 479px) {
+  .fig-presup-leyenda li { grid-template-columns: 14px 1fr auto; }
+  .fig-presup-leyenda em { display: none; }
+  .fig-pasos li { grid-template-columns: 34px 1fr; gap: 12px; }
+  .fig-pasos-n { width: 34px; height: 34px; font-size: 14px; }
+  .fig-pasos li::before { left: 16px; top: 34px; }
+}
+
+/* Glosario */
+.glosario-letras { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 26px; position: sticky; top: 84px; z-index: 5; padding: 10px 0; background: #f7f5ef; }
+.glosario-letras a { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 10px; background: #102333; color: #fffefa !important; text-decoration: none; font-weight: 700; font-size: 15px; }
+.glosario-letras a:hover { background: #86602c; }
+.editorial-body .glosario-grupo > h2 { margin: 34px 0 6px; padding-bottom: 8px; border-bottom: 2px solid #d8b574; font-size: 30px; scroll-margin-top: 150px; }
+.glosario-grupo dl { margin: 0; }
+.glosario-termino { padding: 16px 0; border-bottom: 1px solid #e6e0d2; scroll-margin-top: 150px; }
+.glosario-termino dt { font-size: 17px; font-weight: 700; color: #102333; margin: 0 0 6px; line-height: 1.4; }
+.editorial-body .glosario-termino dd { margin: 0; font-size: 15.5px; line-height: 1.7; }
+@media (max-width: 479px) { .glosario-letras { top: 66px; } .glosario-letras a { width: 36px; height: 36px; } }
+
+/* Barras de coste (ofertas) */
+.fig-barras { display: grid; gap: 22px; }
+.fig-barras-cab { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; margin-bottom: 6px; }
+.fig-barras-cab b { font-size: 15.5px; color: #102333; line-height: 1.35; }
+.fig-barras-cab span { font-size: 13px; color: #56616b; white-space: nowrap; }
+.fig-barras-barra { display: flex; height: 30px; border-radius: 8px; overflow: hidden; background: #efe9dd; }
+.fig-barras-barra i { display: block; height: 100%; }
+.fig-barras-total { margin-top: 6px; display: flex; flex-wrap: wrap; gap: 2px 10px; align-items: baseline; }
+.fig-barras-total b { font-size: 17px; color: #102333; font-variant-numeric: tabular-nums; }
+.fig-barras-total b.es-mejor { color: #2f6b3a; }
+.fig-barras-total em { font-style: normal; font-size: 12.5px; font-weight: 700; color: #2f6b3a; background: #e3f0e5; padding: 1px 9px; border-radius: 999px; }
+.fig-barras-total small { flex-basis: 100%; font-size: 12.5px; color: #626b73; }
+.fig-leyenda { display: flex; flex-wrap: wrap; gap: 8px 22px; list-style: none; margin: 4px 0 0; padding: 0; font-size: 13.5px; color: #46535d; }
+.fig-leyenda li { display: flex; align-items: center; gap: 8px; margin: 0; }
+.fig-leyenda i { width: 13px; height: 13px; border-radius: 3px; display: block; }
+
+/* Escala energética */
+.fig-escala p { margin: 0 0 10px; font-size: 13.5px; color: #46535d; }
+.fig-escala p:last-child { margin: 10px 0 0; }
+.fig-escala ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.fig-escala li { margin: 0; height: 36px; display: flex; align-items: center; padding-left: 16px; font-size: 20px; clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 50%, calc(100% - 16px) 100%, 0 100%); }
+
+/* Líneas de tiempo comparadas */
+.fig-gantt-eje { display: flex; justify-content: space-between; font-size: 12.5px; color: #56616b; margin-bottom: 6px; }
+.fig-gantt section { padding: 12px 0 6px; border-top: 1px solid #e6e0d2; }
+.fig-gantt h3 { margin: 0 0 10px; font-size: 15.5px; color: #102333; }
+.editorial-body .fig-gantt h3 { margin: 0 0 10px; }
+.fig-gantt-rejilla { display: grid; row-gap: 6px; background: repeating-linear-gradient(90deg, #e6e0d2 0 1px, transparent 1px calc(100% / 3)); }
+.fig-gantt-rejilla i { display: block; font-style: normal; font-size: 13px; font-weight: 600; color: #fff; padding: 4px 10px; border-radius: 6px; line-height: 1.5; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.fig-gantt-venta { background: #102333; }
+.fig-gantt-compra { background: #b8904f; }
+.fig-gantt-doble { background: #b5483a; }
+.editorial-body .fig-gantt section p { margin: 10px 0 4px; font-size: 14px; line-height: 1.55; }
+
+/* Ajustes de especificidad dentro de las figuras */
+.guia-fig ol, .guia-fig ul { padding-left: 0; }
+.editorial-body section[id^="apartado-"] .guia-fig h3 { margin: 0 0 10px; font-weight: 700; }
+.editorial-body section[id^="apartado-"] .fig-gantt h3 { margin: 0 0 10px; font-size: 15.5px; }
+.editorial-body .fig-check h3, .editorial-body .fig-perfiles h3 { margin: 0 0 10px; }
+
+/* Índice de guías: tres columnas en escritorio */
+.editorial-main:has(.guias-indice) .editorial-body { max-width: 100%; }
+.editorial-body .guias-indice .guide-links { grid-template-columns: repeat(3, 1fr); gap: 22px 26px; }
+@media (max-width: 1000px) { .editorial-body .guias-indice .guide-links { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 640px) { .editorial-body .guias-indice .guide-links { grid-template-columns: 1fr; } }
+.editorial-main:has(.guias-indice) .editorial-body > h2 { max-width: 780px; }
+.editorial-main:has(.guias-indice) .editorial-body > p { max-width: 780px; }
+
+/* Tablas de pocas columnas: sin ancho mínimo, para que no se corten en móvil */
+.tool-table.tool-table-corta { min-width: 0; }
+.tool-table.tool-table-corta th, .tool-table.tool-table-corta td { padding: 11px 10px; }
