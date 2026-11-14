@@ -9,7 +9,8 @@ import { GUIAS_COMPRA_DOCUMENTOS } from "./compra-documentos";
 import { GUIAS_ARRAS_NOTARIA } from "./arras-notaria";
 import { GUIAS_REVISION_OFERTAS } from "./revision-ofertas";
 import { GUIAS_REVISION_DEUDA } from "./revision-deuda";
+import { GUIAS_REVISION_TRAMITES } from "./revision-tramites";
 import type { GuiaLarga } from "./tipos";
 
 /** Guías largas, con figuras y tablas calculadas. Las de "completas" sustituyen a la versión breve del mismo slug. */
-export const GUIAS_LARGAS: GuiaLarga[] = [...GUIAS_ARRAS_NOTARIA, ...GUIAS_REVISION_OFERTAS, ...GUIAS_REVISION_DEUDA, ...GUIAS_COMPRA_DOCUMENTOS, ...GUIAS_PRESUPUESTO, ...GUIAS_ANTIGUAS, ...GUIAS_ANTIGUAS_2, ...GUIAS_COMPLETAS, ...GUIAS_PERFIL, ...GUIAS_TRAMITES, ...GUIAS_CUENTA];
+export const GUIAS_LARGAS: GuiaLarga[] = [...GUIAS_ARRAS_NOTARIA, ...GUIAS_REVISION_OFERTAS, ...GUIAS_REVISION_DEUDA, ...GUIAS_REVISION_TRAMITES, ...GUIAS_COMPRA_DOCUMENTOS, ...GUIAS_PRESUPUESTO, ...GUIAS_ANTIGUAS, ...GUIAS_ANTIGUAS_2, ...GUIAS_COMPLETAS, ...GUIAS_PERFIL, ...GUIAS_TRAMITES, ...GUIAS_CUENTA];
