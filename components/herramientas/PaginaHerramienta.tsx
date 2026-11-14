@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import Article from "@/components/editorial/Article";
 import Revision from "@/components/editorial/Revision";
+import { BrokerAside } from "@/components/editorial/BrokerCard";
 import { GUIAS } from "@/lib/guias";
 import { HERRAMIENTAS, REVISION_DATOS } from "@/lib/herramientas";
 import { ORG_ID, SITE_NAME, SITE_URL } from "@/lib/site";
@@ -43,12 +44,7 @@ export default function PaginaHerramienta({ slug, titulo, intro, herramienta, ex
         <h2>Otras herramientas</h2>
         <ul>{otras.map((h) => <li key={h.slug}><a href={`/herramientas/${h.slug}`}>{h.titulo}</a></li>)}<li><a href="/#calculadora">Calculadora de presupuesto: qué casa te puedes permitir</a></li></ul>
         <Revision />
-        <aside className="editorial-broker" aria-label="Estudio gratuito con un broker">
-          <p className="editorial-broker-kicker">100 % gratuito</p>
-          <h2>¿Quieres que un broker estudie tu caso?</h2>
-          <p>Un broker hipotecario titulado revisa tu situación real y te dice si la hipoteca es viable o no, sin coste.</p>
-          <a className="editorial-cta" href="/simulacion-gratuita">Pedir mi simulación gratis</a>
-        </aside>
+        <BrokerAside />
       </div>
     </div>
   </Article>;

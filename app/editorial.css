@@ -164,3 +164,56 @@
 @media (max-width: 640px) { .tool { padding: 18px 16px; border-radius: 18px; } .tool-kpi b { font-size: 22px; } }
 
 .tool-wide { grid-column: 1 / -1; }
+
+/* ---- Broker: tarjeta de presentación, cierre de guías, chip del hero y cabecera del formulario ---- */
+.broker-card { display: grid; grid-template-columns: minmax(0, 340px) 1fr; background: #fffdf8; border: 1px solid #e3ddcf; border-radius: 24px; overflow: hidden; margin: 28px 0; box-shadow: 0 30px 70px -50px rgba(16,35,51,.45); }
+.broker-card-photo { position: relative; min-height: 400px; background: radial-gradient(120% 90% at 50% 18%, #f8f3e8 0%, #e9dcc0 62%, #d9c49a 100%); }
+.broker-card-photo img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: 50% 0; }
+.broker-card-body { padding: 30px 32px; align-self: center; }
+.broker-card .broker-card-kicker { margin: 0 0 6px; color: #86602c; font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: .09em; line-height: 1.4; }
+.broker-card .broker-card-body h2 { margin: 0; font-size: clamp(26px, 3vw, 34px); line-height: 1.15; letter-spacing: -.025em; color: #102333; font-weight: 600; }
+.broker-card .broker-card-title { margin: 6px 0 16px; font-size: 16px; font-weight: 600; color: #86602c; line-height: 1.4; }
+.broker-card .broker-card-lead { margin: 0 0 14px; font-size: 16px; line-height: 1.65; color: #46535d; }
+.broker-card .broker-card-list { list-style: none; margin: 0 0 18px; padding: 0; display: grid; gap: 9px; }
+.broker-card .broker-card-list li { position: relative; margin: 0; padding: 0 0 0 26px; font-size: 15px; line-height: 1.55; color: #46535d; }
+.broker-card .broker-card-list li::before { content: ""; position: absolute; left: 2px; top: .42em; width: 12px; height: 7px; border-left: 2.5px solid #b8904f; border-bottom: 2.5px solid #b8904f; transform: rotate(-45deg); }
+.broker-card-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin: 4px 0 14px; }
+.broker-card-actions .editorial-cta { margin-top: 0; }
+.broker-card .broker-card-tel { font-size: 15px; font-weight: 600; color: #765320; text-underline-offset: 3px; }
+.broker-card .broker-card-note { margin: 0; font-size: 13px; line-height: 1.55; color: #667078; }
+.broker-card.is-compact { grid-template-columns: minmax(0, 240px) 1fr; }
+.broker-card.is-compact .broker-card-photo { min-height: 340px; }
+.broker-card.is-compact .broker-card-body { padding: 24px 28px; }
+.broker-home { max-width: 1120px; margin: 0 auto; padding: 56px 28px 8px; position: relative; z-index: 2; }
+.broker-home .broker-card { margin: 0; }
+
+.editorial-broker .editorial-broker-persona { display: flex; align-items: center; gap: 12px; margin: 14px 0 12px; }
+.editorial-broker .editorial-broker-persona img { width: 56px; height: 56px; border-radius: 50%; object-fit: cover; flex: none; border: 2px solid #c9a25a; background: #e9dcc0; }
+.editorial-broker .editorial-broker-persona div { display: grid; gap: 1px; }
+.editorial-broker .editorial-broker-persona b { color: #fff; font-size: 16px; line-height: 1.3; }
+.editorial-broker .editorial-broker-persona span { color: #d9d2c1; font-size: 13.5px; line-height: 1.4; }
+
+.hero-17-section .hc-hero-broker { display: flex; align-items: center; gap: 12px; width: fit-content; max-width: 100%; margin: 12px auto 0; padding: 6px 18px 6px 6px; background: #fffdf8; border: 1px solid #e3ddcf; border-radius: 999px; text-align: left; text-decoration: none; box-shadow: 0 16px 34px -24px rgba(16,35,51,.55); transition: border-color .2s, transform .2s; }
+.hero-17-section .hc-hero-broker:hover { border-color: #b8904f; transform: translateY(-1px); }
+.hc-hero-broker img { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; flex: none; background: #e9dcc0; }
+.hc-hero-broker span { display: grid; gap: 1px; min-width: 0; }
+.hc-hero-broker b { font-size: 14px; line-height: 1.3; font-weight: 600; color: #102333; }
+.hc-hero-broker small { font-size: 13px; line-height: 1.3; color: #765320; font-weight: 600; }
+
+.hc-lead-oferta .hc-lead-quien { display: flex; align-items: center; gap: 14px; }
+.hc-lead-oferta .hc-lead-quien img { width: 64px; height: 64px; border-radius: 50%; object-fit: cover; flex: none; border: 2px solid #c9a25a; background: #e9dcc0; }
+.hc-lead-oferta .hc-lead-quien .hc-h3 { margin: 0; }
+.hc-lead-oferta .hc-lead-quien p { margin: 4px 0 0; font-size: 13px; font-weight: 500; line-height: 1.4; color: #d9d2c1; }
+
+@media (max-width: 700px) {
+  .broker-card, .broker-card.is-compact { grid-template-columns: 1fr; }
+  .broker-card-photo, .broker-card.is-compact .broker-card-photo { min-height: 0; aspect-ratio: 1 / 1; }
+  .broker-card.is-compact .broker-card-photo { aspect-ratio: 4 / 3.4; }
+  .broker-card-body, .broker-card.is-compact .broker-card-body { padding: 24px 22px 26px; }
+  .broker-home { padding: 40px 22px 4px; }
+  .hero-17-section .hc-hero-broker { padding-right: 16px; }
+}
+@media (max-width: 479px) {
+  .hc-hero-broker b { font-size: 13px; }
+  .hc-lead-oferta .hc-lead-quien img { width: 52px; height: 52px; }
+}

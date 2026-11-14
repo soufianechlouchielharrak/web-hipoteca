@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import Article from "@/components/editorial/Article";
 import GuiaExtra from "@/components/editorial/GuiaExtra";
 import Revision from "@/components/editorial/Revision";
+import { BrokerAside, BrokerPerfil } from "@/components/editorial/BrokerCard";
 import { HERRAMIENTAS, HERRAMIENTA_DE_GUIA, REVISION_DATOS } from "@/lib/herramientas";
 import { GUIAS } from "@/lib/guias";
 import { OG_IMAGE, ORG_ID, SITE_NAME, SITE_URL, WEBSITE_ID, pageMetadata } from "@/lib/site";
@@ -31,17 +32,13 @@ export default async function Page({ params }: Props) {
     <nav aria-label="En esta guía" className="editorial-toc">{g.sections.map((s,i)=><a key={s.title} href={`#apartado-${i}`}>{s.title}</a>)}</nav>
     {g.sections.map((s,i)=><section id={`apartado-${i}`} key={s.title}><h2>{s.title}</h2>{s.paragraphs.map(p=><p key={p}>{p}</p>)}</section>)}
     <GuiaExtra slug={g.slug} />
+    {g.slug === "broker-hipotecario-como-funciona" && <BrokerPerfil id="broker-guia" compacta />}
     {herramienta && <aside className="editorial-tool-link" aria-label="Herramienta relacionada"><h2>Pruébalo con tus datos</h2><p>{herramienta.descripcion}</p><a className="editorial-cta" href={`/herramientas/${herramienta.slug}`}>{herramienta.titulo}</a></aside>}
     <h2>Fuentes y límites</h2><ul>{g.sources.map(s=><li key={s.url}><a href={s.url}>{s.label}</a></li>)}</ul>
     <p>Los ejemplos son hipotéticos. Consulta también nuestra <a href="/metodologia">metodología y criterios de actualización</a>.</p>
     <a className="editorial-cta" href="/#calculadora">Probar con mis datos</a>
     <Revision />
-    <aside className="editorial-broker" aria-label="Estudio gratuito con un broker">
-      <p className="editorial-broker-kicker">100 % gratuito</p>
-      <h2>¿Quieres que un broker estudie tu caso?</h2>
-      <p>Un broker hipotecario titulado revisa tu situación real y te dice si la hipoteca es viable o no, sin coste.</p>
-      <a className="editorial-cta" href="/simulacion-gratuita">Pedir mi simulación gratis</a>
-    </aside>
+    <BrokerAside />
     <h2>Sigue preparando tu compra</h2><ul>{GUIAS.filter(other=>other.slug!==g.slug).map(other=><li key={other.slug}><a href={`/guias/${other.slug}`}>{other.short}</a></li>)}</ul>
   </Article>;
 }

@@ -13,6 +13,7 @@ import VideoFloat from "@/components/sections/VideoFloat";
 import SearchPopup from "@/components/sections/SearchPopup";
 import { ORG_ID, SITE_NAME, SITE_URL, WEBSITE_ID, jsonLd, pageMetadata } from "@/lib/site";
 import { CONTACTO } from "@/lib/contacto";
+import { BrokerPerfil } from "@/components/editorial/BrokerCard";
 import Interactions from "@/components/Interactions";
 
 export const metadata = pageMetadata("Calculadora de hipoteca gratis: qué casa te puedes permitir", "Calcula gratis tu presupuesto, cuota y gastos con seis datos y sin registro. Y si quieres, un broker hipotecario estudia tu caso sin coste.", "/");
@@ -50,6 +51,7 @@ export default function Home() {
         <Apps />
         <Search />
         <StickySteps />
+        <div className="broker-home"><BrokerPerfil id="broker-inicio" /></div>
         <Cta />
         <VideoFloat />
       </main>

@@ -3,7 +3,7 @@ import { type FormEvent, useState } from "react";
 import type { Datos } from "@/lib/hipoteca/calculo";
 import { eur } from "@/lib/hipoteca/calculo";
 import { PROVINCIAS } from "@/lib/hipoteca/datos";
-import { CONTACTO } from "@/lib/contacto";
+import { CONTACTO, PRIMER_NOMBRE } from "@/lib/contacto";
 
 const PASOS = [
   "Rellenas tu solicitud en menos de dos minutos.",
@@ -76,7 +76,9 @@ export function Contacto({ datos, precio }: { datos?: Datos; precio?: number }) 
     }
   }
 
-  const hayBroker = CONTACTO.nombre || CONTACTO.titulo || CONTACTO.foto || CONTACTO.registro;
+  // Con nombre y foto, la broker ya aparece en la cabecera del formulario; la ficha inferior solo cubre datos parciales.
+  const brokerEnCabecera = Boolean(CONTACTO.nombre && CONTACTO.foto);
+  const hayBroker = !brokerEnCabecera && (CONTACTO.nombre || CONTACTO.titulo || CONTACTO.foto || CONTACTO.registro);
 
   return (
     <>
@@ -91,7 +93,18 @@ export function Contacto({ datos, precio }: { datos?: Datos; precio?: number }) 
       <section className="hc-card hc-lead" id="hc-contacto" aria-labelledby="hc-lead-t">
         <div className="hc-lead-oferta">
           <span className="hc-lead-badge">100 % gratuito</span>
-          <h3 className="hc-h3" id="hc-lead-t">¿Es viable tu hipoteca? Un broker te llama y lo confirma</h3>
+          <div className="hc-lead-quien">
+            {CONTACTO.nombre && CONTACTO.foto && (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img src={CONTACTO.foto} alt={`${CONTACTO.nombre}, ${CONTACTO.titulo || "broker hipotecaria"}`} width={64} height={64} />
+            )}
+            <div>
+              <h3 className="hc-h3" id="hc-lead-t">
+                {CONTACTO.nombre ? `¿Es viable tu hipoteca? ${PRIMER_NOMBRE} te llama y lo confirma` : "¿Es viable tu hipoteca? Un broker te llama y lo confirma"}
+              </h3>
+              {CONTACTO.nombre && <p>{[CONTACTO.nombre, CONTACTO.titulo, CONTACTO.registro && `Registro ${CONTACTO.registro}`].filter(Boolean).join(" · ")}</p>}
+            </div>
+          </div>
         </div>
 
         {enviado ? (

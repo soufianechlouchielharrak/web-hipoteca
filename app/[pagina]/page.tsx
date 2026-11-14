@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import Article from "@/components/editorial/Article";
 import CookieSettings from "@/components/CookieSettings";
+import { BrokerPerfil, brokerPersonaLd } from "@/components/editorial/BrokerCard";
 import { CONTACTO } from "@/lib/contacto";
 import { LEGAL_COMPLETO, RESPONSABLE, SITE_NAME, SITE_URL, pageMetadata } from "@/lib/site";
 
@@ -43,6 +44,9 @@ function SobreNosotros() {
     <h2>Una primera orientación, en lenguaje claro</h2>
     <p>{SITE_NAME} es un proyecto de un profesional autónomo del sector inmobiliario. Reúne una calculadora de capacidad de compra, escenarios de hipoteca y guías prácticas para quien quiere preparar su presupuesto antes de visitar viviendas o hablar con un banco.</p>
     <p>La idea nace del trabajo diario con compradores: muchas personas empiezan a buscar casa sin saber cuánto pueden gastar de verdad, qué gastos tendrán además de la entrada o qué documentación les pedirá el banco. Esta web intenta responder a esas preguntas antes de que se conviertan en un problema.</p>
+    <h2>Quién atiende tu solicitud</h2>
+    <p>Cuando pides una simulación gratuita, te atiende una broker hipotecaria, no un formulario automático. Esta es la persona que da la cara en {SITE_NAME}:</p>
+    <BrokerPerfil id="broker-sobre-nosotros" />
     <h2>Qué hacemos y qué no hacemos</h2>
     <p>La calculadora estima tu presupuesto con un motor de cálculo determinista y unas hipótesis que puedes consultar y modificar. El asistente con inteligencia artificial ayuda a interpretar los resultados, pero no hace las cuentas ni decide nada.</p>
     <p>{SITE_NAME} no es una entidad financiera, no concede préstamos y no garantiza aprobaciones. Si quieres un estudio de tu caso real, puedes pedir una <a href="/simulacion-gratuita">simulación gratuita</a>: tu solicitud la atiende un broker hipotecario colaborador, que revisa tu situación con tu documentación y te dice si la operación es viable. La decisión final siempre corresponde a la entidad financiera.</p>
@@ -62,6 +66,8 @@ function Contacto() {
     <p>Los datos identificativos del titular figuran en el <a href="/aviso-legal">aviso legal</a>.</p>
     <h2>Si quieres que estudien tu hipoteca</h2>
     <p>La forma más rápida es rellenar la <a href="/simulacion-gratuita">solicitud de simulación gratuita</a>: así el broker hipotecario recibe los datos que necesita para llamarte preparada.</p>
+    <BrokerPerfil id="broker-contacto" compacta />
+
     <h2>Para comunicar un error</h2>
     <p>Indica la página, el dato que consideras incorrecto y una fuente que permita comprobarlo. Para un fallo técnico, añade el navegador y los pasos que lo reproducen. No envíes documentación bancaria, contraseñas ni datos identificativos innecesarios por correo.</p>
     <h2>Para ejercer tus derechos sobre tus datos</h2>
@@ -148,7 +154,8 @@ export default async function Page({ params }: Props) {
   const { pagina } = await params;
   if (!valid(pagina)) notFound();
   const Contenido = CONTENIDO[pagina];
-  return <Article title={PAGES[pagina][0]} intro={PAGES[pagina][1]} path={`/${pagina}`} category="Información del proyecto">
+  const persona = pagina === "sobre-nosotros" ? brokerPersonaLd(SITE_URL) : null;
+  return <Article title={PAGES[pagina][0]} intro={PAGES[pagina][1]} path={`/${pagina}`} category="Información del proyecto" schema={persona ? [persona] : []}>
     <Contenido />
   </Article>;
 }

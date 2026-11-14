@@ -1,3 +1,5 @@
+import { CONTACTO } from "@/lib/contacto";
+
 // La mano con el móvil y sus notificaciones se han sustituido por el portátil (Portatil.tsx).
 export default function Hero() {
   return (
@@ -69,7 +71,18 @@ export default function Hero() {
                   Calcular mi hipoteca
                 </div>
               </a>
-              <a href="/simulacion-gratuita" className="hc-alt-cta">Que un broker me haga una simulación gratis →</a>
+              {CONTACTO.nombre && CONTACTO.foto ? (
+                <a href="/simulacion-gratuita" className="hc-hero-broker">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={CONTACTO.foto} alt="" width={40} height={40} />
+                  <span>
+                    <b>{CONTACTO.nombre} · {CONTACTO.titulo || "broker hipotecaria"}</b>
+                    <small>Pídele una simulación gratis →</small>
+                  </span>
+                </a>
+              ) : (
+                <a href="/simulacion-gratuita" className="hc-alt-cta">Que un broker me haga una simulación gratis →</a>
+              )}
               <div style={{ WebkitTransform: "translate3d(50%, 130%, 0) scale3d(0, 0, 1) rotateX(0) rotateY(0) rotateZ(45deg) skew(0, 0)", MozTransform: "translate3d(50%, 130%, 0) scale3d(0, 0, 1) rotateX(0) rotateY(0) rotateZ(45deg) skew(0, 0)", msTransform: "translate3d(50%, 130%, 0) scale3d(0, 0, 1) rotateX(0) rotateY(0) rotateZ(45deg) skew(0, 0)", transform: "translate3d(50%, 130%, 0) scale3d(0, 0, 1) rotateX(0) rotateY(0) rotateZ(45deg) skew(0, 0)" }} className="qr-div-overflow is-hero-button">
                 <div className="qr-wp">
                   <span className="brand-cta-note">Sin registro. Directamente en tu navegador.</span>
