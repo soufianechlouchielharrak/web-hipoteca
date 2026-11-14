@@ -35,7 +35,9 @@ export type TablaId =
   | "reestructurar-opciones"
   | "ahorro-por-precio"
   | "plan-ahorro"
-  | "capacidad-escenarios";
+  | "capacidad-escenarios"
+  | "gastos-reparto"
+  | "gastos-ejemplo";
 
 export type Bloque =
   | { p: string }
@@ -44,6 +46,7 @@ export type Bloque =
   | { ol: string[]; inicio?: number }
   | { nota: string; titulo?: string }
   | { fig: FiguraId }
+  | { checklist: "documentacion" }
   | { tabla: TablaId };
 
 export type IconoId = "casa" | "documento" | "calculadora" | "escudo" | "calendario" | "personas" | "hoja" | "balanza" | "llave" | "lupa" | "grafico" | "cartera";

@@ -3,7 +3,8 @@ import { eur, pct } from "@/lib/hipoteca/calculo";
 import { EJ_AYUDA, EJ_CUOTA, EJ_DENEGADA, EJ_EDAD, EJ_ESTRES, EJ_MANT, EJ_OFERTAS, EJ_OFERTAS_BASE, EJ_PLAZOS, EJ_REESTR, EJ_VENDER } from "@/lib/guias-largas/ejemplos";
 import type { Bloque, TablaId } from "@/lib/guias-largas/tipos";
 import FiguraGuia from "@/components/editorial/Figuras";
-import { duracionAhorro, EJ_AHORRO_PRECIOS, EJ_CAPACIDAD, EJ_PLAN_AHORRO } from "@/lib/guias-largas/presupuesto-ejemplos";
+import DocumentacionChecklist from "@/components/editorial/DocumentacionChecklist";
+import { duracionAhorro, EJ_AHORRO_COMPRA as A, EJ_AHORRO_PRECIOS, EJ_CAPACIDAD, EJ_PLAN_AHORRO } from "@/lib/guias-largas/presupuesto-ejemplos";
 
 /** Texto con **negrita** y enlaces [texto](/ruta). Nada más: el contenido sale de nuestros propios archivos. */
 export function Texto({ children }: { children: string }) {
@@ -34,6 +35,31 @@ const importe = (n: number) => <span className="guia-importe">{eur(n)}</span>;
 
 function TablaGuia({ id }: { id: TablaId }) {
   switch (id) {
+    case "gastos-reparto":
+      return <Tabla titulo="Compraventa e hipoteca: dos operaciones con gastos distintos"
+        cabeceras={["Concepto", "Quién lo asume / qué comprobar"]}
+        filas={[
+          ["Impuestos de la compra", <div style={izq} key="a">Comprador, según el impuesto y la operación. Confirma territorio, base y beneficios aplicables.</div>],
+          ["Notaría de la compraventa", <div style={izq} key="b">Reparto según la normativa aplicable y los pactos válidos. Revísalo en el contrato de compra.</div>],
+          ["Registro de la adquisición y gestión de la compra", <div style={izq} key="c">Presupuesta las partidas que te correspondan como comprador. Pide que se separen de las de la hipoteca.</div>],
+          ["Tasación para la hipoteca", <div style={izq} key="d">Prestatario, salvo que la entidad asuma voluntariamente su coste.</div>],
+          ["Notaría, registro y gestoría de la hipoteca", <div style={izq} key="e">Prestamista en préstamos sujetos a la Ley 5/2019. Las copias notariales las paga quien las solicita.</div>],
+          ["AJD de la escritura del préstamo hipotecario", <div style={izq} key="f">Prestamista. Es distinto del AJD que pueda corresponder a una compraventa.</div>],
+        ]}
+        nota="Reparto para una nueva hipoteca incluida en el ámbito de la Ley 5/2019. No aplica automáticamente a contratos antiguos. Fuente: Banco de España y artículo 14 de la ley. Los pactos de compraventa deben respetar la normativa aplicable." />;
+    case "gastos-ejemplo":
+      return <Tabla titulo="Compra de 200.000 €: dinero propio y préstamo, sin duplicar la entrada"
+        cabeceras={["Partida", "Importe"]}
+        filas={[
+          ["Precio de la vivienda", importe(A.precio)],
+          ["Préstamo supuesto del 80 % (parte del precio)", importe(A.precio - A.entrada)],
+          ["Aportación propia al precio (entrada del 20 %)", importe(A.entrada)],
+          ["Impuesto hipotético del 7 % sobre el precio", importe(A.impuestos)],
+          ["Otros gastos estimados de compra y tasación", importe(A.gastos)],
+          [<b key="adicional">Impuestos y gastos adicionales al precio</b>, <b className="guia-importe" key="suma">{eur(A.impuestos + A.gastos)}</b>],
+          [<b key="propio">Dinero propio necesario para la operación</b>, <b className="guia-importe" key="firma">{eur(A.firma)}</b>],
+        ]}
+        nota="Vivienda usada; impuesto inventado del 7 % con base igual al precio solo para este ejercicio. Los 1.900 € son estimaciones del motor, no tarifas ni un reparto legal de gastos. Sin reformas, mudanza, honorarios de intermediación, seguros ni comisiones del préstamo. La reserva personal se calcula aparte." />;
     case "ahorro-por-precio":
       return <Tabla titulo="Ahorro necesario según el precio de la vivienda"
         cabeceras={["Precio", "Entrada del 20 %", "Impuesto supuesto del 7 %", "Gastos estimados", "Total con reserva de 8.000 €"]}
@@ -188,6 +214,7 @@ export function Bloques({ bloques }: { bloques: Bloque[] }) {
     if ("ol" in b) return <ol key={i} start={b.inicio}>{b.ol.map((x, j) => <li key={j}><Texto>{x}</Texto></li>)}</ol>;
     if ("nota" in b) return <aside key={i} className="guia-nota"><b>{b.titulo ?? "En la práctica"}</b><p><Texto>{b.nota}</Texto></p></aside>;
     if ("fig" in b) return <FiguraGuia key={i} id={b.fig} />;
+    if ("checklist" in b) return <DocumentacionChecklist key={i} />;
     return <TablaGuia key={i} id={b.tabla} />;
   })}</>;
 }

@@ -208,3 +208,35 @@
 .guia-importe { white-space: nowrap; }
 .guia-dos-limites > div:first-child { background: #f7efdf; border-color: #d8bc85; }
 @media (max-width: 420px) { .guia-presupuesto-cajas { grid-template-columns: 1fr; } }
+
+/* Lista de documentos: estado temporal, sin recoger archivos ni datos personales. */
+.guia-docs { margin: 24px 0; padding: clamp(16px, 4vw, 28px); border: 1px solid #d8bc85; border-radius: 18px; background: #fffdf7; }
+.editorial-body .guia-docs .guia-docs-titulo { margin: 0 0 8px; font-size: 24px; font-weight: 700; color: #102333; }
+.guia-docs-controles { display: grid; gap: 14px; margin: 20px 0; }
+.guia-docs-controles label { display: block; font-size: 15px; font-weight: 600; }
+.guia-docs select { display: block; width: 100%; max-width: 360px; margin-top: 7px; padding: 11px; border: 1px solid #cfc8b8; border-radius: 8px; background: #fff; color: #102333; font: inherit; }
+.guia-docs input { width: 19px; height: 19px; flex: none; accent-color: #315d44; }
+.guia-docs-controles > label:first-child { display: flex; gap: 10px; align-items: center; }
+.editorial-body .guia-docs-progreso { padding: 10px 14px; background: #e9f0e7; border-radius: 9px; font-size: 15px; font-weight: 700; color: #274936; }
+.guia-docs fieldset { min-width: 0; margin: 22px 0; padding: 0; border: 0; }
+.guia-docs legend { width: 100%; margin-bottom: 8px; padding: 0; font-size: 16px; font-weight: 700; color: #102333; }
+.guia-docs fieldset label { display: flex; align-items: flex-start; gap: 11px; padding: 12px 0; border-bottom: 1px solid #e6e0d2; font-size: 15px; line-height: 1.5; cursor: pointer; }
+.guia-docs fieldset input { margin-top: 2px; }
+.guia-docs-listo span { color: #386248; }
+.guia-docs-acciones { display: flex; flex-wrap: wrap; gap: 10px; }
+.guia-docs button { min-height: 44px; padding: 10px 16px; border: 1px solid #102333; border-radius: 9px; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; background: #102333; color: #fff; }
+.guia-docs button + button { background: transparent; color: #102333; }
+.guia-docs button:disabled { opacity: .5; cursor: default; }
+.guia-docs :is(button, select, input):focus-visible { outline: 3px solid #b8904f; outline-offset: 3px; }
+.editorial-body .guia-docs-privacidad { margin: 14px 0 0; font-size: 13px; line-height: 1.55; color: #626b73; }
+.guia-docs-impresion { display: none; }
+@media print {
+  body:has(> .guia-docs-impresion) > :not(.guia-docs-impresion) { display: none !important; }
+  body:has(> .guia-docs-impresion) { background: #fff; color: #111; margin: 0; padding: 0; }
+  .guia-docs-impresion { display: block; font: 11pt/1.45 Arial, sans-serif; }
+  .guia-docs-impresion h1 { font-size: 19pt; line-height: 1.2; }
+  .guia-docs-impresion h2 { font-size: 13pt; break-after: avoid; }
+  .guia-docs-impresion ul { list-style: none; padding: 0; }
+  .guia-docs-impresion li { margin: 9pt 0; break-inside: avoid; }
+  .guia-docs-impresion p:last-child { font-size: 9pt; overflow-wrap: anywhere; }
+}

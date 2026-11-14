@@ -15,6 +15,8 @@ require.extensions[".ts"] = (m, file) => m._compile(ts.transpileModule(fs.readFi
 const { GUIAS } = require("../lib/guias.ts");
 const { GUIAS_TODAS, contarPalabras } = require("../lib/guias-todas.ts");
 const { GUIAS_PRESUPUESTO } = require("../lib/guias-largas/presupuesto.ts");
+const { GUIAS_COMPRA_DOCUMENTOS } = require("../lib/guias-largas/compra-documentos.ts");
+const { gruposDocumentales, PERFILES_DOCUMENTALES } = require("../lib/guias-largas/documentacion-lista.ts");
 const { HERRAMIENTAS, cuotaMensual } = require("../lib/herramientas.ts");
 const { gastosCompra } = require("../lib/hipoteca/calculo.ts");
 const { EJ_AHORRO_COMPRA: ahorro, EJ_AHORRO_PRECIOS, EJ_PLAN_AHORRO, EJ_CAPACIDAD, SUPUESTOS_COMPRA: s } = require("../lib/guias-largas/presupuesto-ejemplos.ts");
@@ -40,7 +42,7 @@ assert.ok(EJ_CAPACIDAD[2].resultado.precio > EJ_CAPACIDAD[0].resultado.precio);
 assert.equal(new Set(GUIAS_TODAS.map((g) => g.slug)).size, GUIAS_TODAS.length);
 assert.equal(GUIAS_TODAS.length, 47, "Las ampliaciones no deben duplicar ni eliminar URL");
 const rutas = new Set(["/", "/simulacion-gratuita", ...GUIAS_TODAS.map((g) => `/guias/${g.slug}`), ...HERRAMIENTAS.map((h) => `/herramientas/${h.slug}`)]);
-for (const g of GUIAS_PRESUPUESTO) {
+for (const g of [...GUIAS_PRESUPUESTO, ...GUIAS_COMPRA_DOCUMENTOS]) {
   assert.equal(g.fecha, GUIAS.find((o) => o.slug === g.slug).fecha, "Debe conservarse la fecha original");
   assert.equal(GUIAS_TODAS.find((o) => o.slug === g.slug).larga, true);
   const textos = JSON.stringify(g);
@@ -48,4 +50,19 @@ for (const g of GUIAS_PRESUPUESTO) {
     assert.ok(rutas.has(match[1].split("#")[0]), `Enlace interno desconocido: ${match[1]}`);
   }
 }
+// La señal es parte del precio: no se añade al presupuesto otra vez.
+cerca(10000 + (ahorro.firma - 10000), ahorro.entrada + ahorro.impuestos + ahorro.gastos);
+cerca(ahorro.precio * s.financiacion + ahorro.firma, ahorro.precio + ahorro.impuestos + ahorro.gastos);
+for (const p of PERFILES_DOCUMENTALES) {
+  for (const otro of PERFILES_DOCUMENTALES) {
+    const uno = gruposDocumentales([p.valor]);
+    const dos = gruposDocumentales([p.valor, otro.valor]);
+    const documentos = dos.flatMap((g) => g.documentos);
+    assert.equal(new Set(documentos.map((d) => d.id)).size, documentos.length, "Cada titular necesita marcas independientes");
+    assert.deepEqual(dos[0], uno[0]);
+    assert.deepEqual(dos.at(-1), uno.at(-1), "Los documentos de vivienda no se duplican");
+    assert.equal(dos.length, 3);
+  }
+}
+console.log(JSON.stringify({ nuevas: GUIAS_TODAS.filter((g) => GUIAS_COMPRA_DOCUMENTOS.some((p) => p.slug === g.slug)).map((g) => ({ slug: g.slug, palabras: contarPalabras(g) })) }, null, 2));
 console.log(JSON.stringify({ ok: true, guias: GUIAS_TODAS.length, objetivoAhorro: Math.round(ahorro.objetivo), escenarios: EJ_CAPACIDAD.map((e) => ({ nombre: e.nombre, precio: e.resultado.precio, limite: e.resultado.limitadoPor })), ampliadas: GUIAS_TODAS.filter((g) => GUIAS_PRESUPUESTO.some((p) => p.slug === g.slug)).map((g) => ({ slug: g.slug, palabras: contarPalabras(g) })) }, null, 2));
