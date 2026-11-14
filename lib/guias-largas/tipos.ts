@@ -14,7 +14,9 @@ export type FiguraId =
   | "perfiles-laborales"
   | "pasos-cancelacion"
   | "impago-proceso"
-  | "checklist-visita";
+  | "checklist-visita"
+  | "ahorro-compra"
+  | "dos-limites";
 
 export type TablaId =
   | "cuota-hitos"
@@ -30,7 +32,10 @@ export type TablaId =
   | "plazo-por-edad"
   | "gastos-propietario"
   | "vida-util-elementos"
-  | "reestructurar-opciones";
+  | "reestructurar-opciones"
+  | "ahorro-por-precio"
+  | "plan-ahorro"
+  | "capacidad-escenarios";
 
 export type Bloque =
   | { p: string }

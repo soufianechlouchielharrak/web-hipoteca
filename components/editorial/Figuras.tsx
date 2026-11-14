@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { eur, pct } from "@/lib/hipoteca/calculo";
 import { EJ_CUOTA, EJ_OFERTAS, EJ_PRESUPUESTO, EJ_PRESUPUESTO_SOBRA } from "@/lib/guias-largas/ejemplos";
 import type { FiguraId } from "@/lib/guias-largas/tipos";
+import { EJ_AHORRO_COMPRA, EJ_CAPACIDAD, SUPUESTOS_COMPRA } from "@/lib/guias-largas/presupuesto-ejemplos";
 
 const INK = "#102333";
 const ORO = "#b8904f";
@@ -331,6 +332,29 @@ function ChecklistVisita() {
 
 export default function FiguraGuia({ id }: { id: FiguraId }) {
   switch (id) {
+    case "ahorro-compra": {
+      const e = EJ_AHORRO_COMPRA;
+      return <Figura id="f-ahorro-compra" titulo={`Los cuatro destinos del ahorro para comprar por ${eur(e.precio)}`}
+        descripcion="Entrada, impuestos, gastos y una reserva que no se gasta en la firma."
+        pie={`Con financiación del 80 %, impuesto supuesto del 7 % y gastos estimados: ${eur(e.firma)} para la compra y ${eur(SUPUESTOS_COMPRA.reserva)} de reserva. Objetivo total: ${eur(e.objetivo)}.`}>
+        <div className="guia-presupuesto-cajas">{[
+          ["Entrada", e.entrada, "La parte del precio que aportas tú"],
+          ["Impuestos", e.impuestos, "7 % hipotético, revisable según la compra"],
+          ["Trámites y tasación", e.gastos, "Estimación del motor, no presupuesto cerrado"],
+          ["Reserva", SUPUESTOS_COMPRA.reserva, "Dinero que conservas después de las llaves"],
+        ].map(([nombre, importe, detalle]) => <div key={nombre}><span>{nombre}</span><b>{eur(Number(importe))}</b><small>{detalle}</small></div>)}</div>
+      </Figura>;
+    }
+    case "dos-limites": {
+      const r = EJ_CAPACIDAD[0].resultado;
+      return <Figura id="f-dos-limites" titulo="Tu presupuesto debe superar dos comprobaciones" descripcion="Se compara el límite de entrada y gastos con el de cuota e ingresos; se toma el menor."
+        pie={`En el caso base, el motor redondea el precio máximo a ${eur(r.precio)}. El límite más ajustado es el de ${r.limitadoPor === "ahorros" ? "entrada y gastos" : "cuota e ingresos"}. Supuestos completos en la tabla de escenarios.`}>
+        <div className="guia-presupuesto-cajas guia-dos-limites">
+          <div><span>1 · Entrada y gastos</span><b>{eur(Math.floor(r.porAhorros / 100) * 100)}</b><small>Precio máximo que permiten los ahorros del ejemplo</small></div>
+          <div><span>2 · Cuota e ingresos</span><b>{eur(Math.floor(r.porIngresos / 100) * 100)}</b><small>Precio máximo que permite la capacidad de pago del ejemplo</small></div>
+        </div>
+      </Figura>;
+    }
     case "cuota-anual": return <CuotaAnual />;
     case "ofertas-coste": return <OfertasCoste />;
     case "escala-energetica": return <EscalaEnergetica />;

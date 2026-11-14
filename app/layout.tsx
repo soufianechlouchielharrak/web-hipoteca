@@ -8,6 +8,7 @@ import "./calculadora-compacta.css";
 import "./editorial.css";
 import "./guias.css";
 import RegistroOrigen from "@/components/RegistroOrigen";
+import ContactoMovil from "@/components/ContactoMovil";
 
 // Los iconos salen de app/icon.png y app/apple-icon.png (convención de archivos de Next).
 export const metadata: Metadata = {
@@ -30,7 +31,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     // `w-mod-js` lo pone Webflow con un script en el <head>; `w-mod-ix` lo añade Interactions al arrancar.
     <html lang="es" className="w-mod-js" suppressHydrationWarning>
-      <body className="body-2">{children}<RegistroOrigen /></body>
+      <body className="body-2">{children}<RegistroOrigen /><ContactoMovil /></body>
     </html>
   );
 }

@@ -199,3 +199,12 @@
   .buscador-item { gap: 12px; padding: 10px 12px; }
   .buscador-item img { width: 72px; height: 45px; }
 }
+/* Desglose del ahorro y límites del presupuesto: cifras compartidas con el texto. */
+.guia-presupuesto-cajas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.guia-presupuesto-cajas > div { display: grid; align-content: start; gap: 7px; padding: 18px; border: 1px solid #e4dccd; border-radius: 14px; background: #fffefa; }
+.guia-presupuesto-cajas span { font-size: 14px; font-weight: 600; color: #5b554a; }
+.guia-presupuesto-cajas b { font-size: clamp(24px, 5vw, 34px); color: #102333; line-height: 1.15; }
+.guia-presupuesto-cajas small { font-size: 13px; line-height: 1.5; color: #65645e; }
+.guia-importe { white-space: nowrap; }
+.guia-dos-limites > div:first-child { background: #f7efdf; border-color: #d8bc85; }
+@media (max-width: 420px) { .guia-presupuesto-cajas { grid-template-columns: 1fr; } }

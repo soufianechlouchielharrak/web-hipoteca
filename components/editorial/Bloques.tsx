@@ -3,6 +3,7 @@ import { eur, pct } from "@/lib/hipoteca/calculo";
 import { EJ_AYUDA, EJ_CUOTA, EJ_DENEGADA, EJ_EDAD, EJ_ESTRES, EJ_MANT, EJ_OFERTAS, EJ_OFERTAS_BASE, EJ_PLAZOS, EJ_REESTR, EJ_VENDER } from "@/lib/guias-largas/ejemplos";
 import type { Bloque, TablaId } from "@/lib/guias-largas/tipos";
 import FiguraGuia from "@/components/editorial/Figuras";
+import { duracionAhorro, EJ_AHORRO_PRECIOS, EJ_CAPACIDAD, EJ_PLAN_AHORRO } from "@/lib/guias-largas/presupuesto-ejemplos";
 
 /** Texto con **negrita** y enlaces [texto](/ruta). Nada más: el contenido sale de nuestros propios archivos. */
 export function Texto({ children }: { children: string }) {
@@ -29,9 +30,25 @@ const Tabla = ({ titulo, cabeceras, filas, nota }: { titulo: string; cabeceras: 
 );
 
 const izq = { textAlign: "left" } as const;
+const importe = (n: number) => <span className="guia-importe">{eur(n)}</span>;
 
 function TablaGuia({ id }: { id: TablaId }) {
   switch (id) {
+    case "ahorro-por-precio":
+      return <Tabla titulo="Ahorro necesario según el precio de la vivienda"
+        cabeceras={["Precio", "Entrada del 20 %", "Impuesto supuesto del 7 %", "Gastos estimados", "Total con reserva de 8.000 €"]}
+        filas={EJ_AHORRO_PRECIOS.map((e) => [importe(e.precio), importe(e.entrada), importe(e.impuestos), importe(e.gastos), <b className="guia-importe" key="total">{eur(e.objetivo)}</b>])}
+        nota="Ejemplos de vivienda usada con financiación del 80 %. El 7 % es un supuesto educativo, no el impuesto de tu comunidad. Los gastos son estimaciones del motor; la reserva de 8.000 € se conserva después de comprar. No incluye reformas, mudanza ni honorarios de intermediación." />;
+    case "plan-ahorro":
+      return <Tabla titulo="Tiempo para alcanzar el objetivo empezando con 30.000 €"
+        cabeceras={["Ahorro al mes", "Cantidad que falta", "Tiempo necesario"]}
+        filas={EJ_PLAN_AHORRO.map((e) => [importe(e.mensual), importe(e.falta), duracionAhorro(e.meses)])}
+        nota="Se redondea al mes completo siguiente. Precio, gastos y ahorro mensual constantes; no se supone rentabilidad ni se descuenta inflación. Revisa el objetivo si cambian el precio o tu situación." />;
+    case "capacidad-escenarios":
+      return <Tabla titulo="Qué cambia el presupuesto y qué no: cuatro escenarios calculados"
+        cabeceras={["Escenario", "Ahorro disponible para la compra", "Precio máximo orientativo", "Límite que pesa más"]}
+        filas={EJ_CAPACIDAD.map((e) => [e.nombre, importe(e.datos.ahorros), <b className="guia-importe" key="precio">{eur(e.resultado.precio)}</b>, e.resultado.limitadoPor === "ahorros" ? "Entrada y gastos" : "Cuota e ingresos"])}
+        nota="Caso base: 3.000 € netos al mes, otras deudas de 200 €/mes y 70.000 € ahorrados, de los que se reservan 8.000 €. Préstamo fijo al 3 %, 30 años, financiación máxima del 80 % y esfuerzo máximo del 35 %. Impuesto supuesto del 7 % y gastos del motor. Son condiciones del ejemplo, no una oferta ni criterios universales de los bancos." />;
     case "cuota-hitos": {
       const anios = [1, 2, 3, 5, 10, 15, 20, 25];
       return <Tabla titulo={`Reparto de la cuota en una hipoteca de ${eur(EJ_CUOTA.capital)} al ${pct(EJ_CUOTA.tin)} a ${EJ_CUOTA.anos} años`}

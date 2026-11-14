@@ -127,7 +127,12 @@ export function Contacto({ datos, precio }: { datos?: Datos; precio?: number }) 
             {CONTACTO.whatsapp && <p>Si te viene mejor, también puedes escribirnos por <WhatsAppLink className="wa-link">WhatsApp</WhatsAppLink>.</p>}
           </div>
         ) : (
-          <form className="hc-lead-form" onSubmit={enviar}>
+          <form className="hc-lead-form" onSubmit={enviar} onInvalidCapture={(e) => {
+            // Un campo opcional puede conservar un valor inválido aunque su apartado esté cerrado.
+            const apartado = (e.target as HTMLElement).closest("details");
+            if (apartado) apartado.open = true;
+          }}>
+            <p className="hc-lead-instruccion">Déjanos estos cuatro datos para que podamos llamarte. El resto es opcional.</p>
             <div className="hc-grid-2">
               <div className="hc-field">
                 <label className="hc-label" htmlFor="hc-lead-nombre">Nombre</label>
@@ -161,74 +166,78 @@ export function Contacto({ datos, precio }: { datos?: Datos; precio?: number }) 
               </div>
             </div>
 
-            <div className="hc-grid-2">
-              <div className="hc-field">
-                <label className="hc-label" htmlFor="hc-lead-precio">Precio de la vivienda que quieres comprar (€) <span className="hc-help">(opcional)</span></label>
-                <div className="hc-input">
-                  <input id="hc-lead-precio" name="precioVivienda" type="number" inputMode="numeric" min="0" step="any" defaultValue={precio ?? ""} />
+            <details className="hc-lead-mas hc-lead-economicos" open={tieneDatos}>
+              <summary>{tieneDatos ? "Revisar los datos de mi simulación" : "Añadir datos de mi compra (opcional)"}</summary>
+              <p className="hc-help hc-lead-datos-ayuda">{tieneDatos ? "Hemos incluido los datos de tu calculadora. Puedes revisarlos o cambiarlos antes de enviar." : "Si ya conoces tu presupuesto, estos datos ayudan a preparar la llamada. También puedes contárnoslos después."}</p>
+              <div className="hc-grid-2">
+                <div className="hc-field">
+                  <label className="hc-label" htmlFor="hc-lead-precio">Precio de la vivienda que quieres comprar (€) <span className="hc-help">(opcional)</span></label>
+                  <div className="hc-input">
+                    <input id="hc-lead-precio" name="precioVivienda" type="number" inputMode="numeric" min="0" step="any" defaultValue={precio ?? ""} />
+                  </div>
+                </div>
+                <div className="hc-field">
+                  <label className="hc-label" htmlFor="hc-lead-vivienda">Vivienda nueva o de segunda mano</label>
+                  <div className="hc-select">
+                    <select id="hc-lead-vivienda" name="vivienda" defaultValue={datos?.vivienda ?? "usada"}>
+                      <option value="usada">De segunda mano</option>
+                      <option value="nueva">Obra nueva</option>
+                      <option value="sin-decidir">Todavía no lo sé</option>
+                    </select>
+                  </div>
                 </div>
               </div>
+
+              <div className="hc-grid-2">
+                <div className="hc-field">
+                  <label className="hc-label" htmlFor="hc-lead-ingresos">Ingresos netos mensuales del hogar (€) <span className="hc-help">(opcional)</span></label>
+                  <div className="hc-input">
+                    <input id="hc-lead-ingresos" name="ingresos" type="number" inputMode="numeric" min="0" step="any" defaultValue={datos?.ingresos ?? ""} />
+                  </div>
+                </div>
+                <div className="hc-field">
+                  <label className="hc-label" htmlFor="hc-lead-ahorros">Ahorros disponibles para la compra (€) <span className="hc-help">(opcional)</span></label>
+                  <div className="hc-input">
+                    <input id="hc-lead-ahorros" name="ahorros" type="number" inputMode="numeric" min="0" step="any" defaultValue={datos?.ahorros ?? ""} />
+                  </div>
+                </div>
+              </div>
+
+              <div className="hc-grid-2">
+                <div className="hc-field">
+                  <label className="hc-label" htmlFor="hc-lead-contrato">Situación laboral <span className="hc-help">(opcional)</span></label>
+                  <div className="hc-select">
+                    <select id="hc-lead-contrato" name="contrato" defaultValue={datos?.contrato ?? ""}>
+                      <option value="">Sin indicar</option>
+                      {CONTRATOS.map((c) => <option key={c.valor} value={c.valor}>{c.texto}</option>)}
+                    </select>
+                  </div>
+                </div>
+                <div className="hc-field">
+                  <label className="hc-label" htmlFor="hc-lead-primera">¿Es tu primera vivienda? <span className="hc-help">(opcional)</span></label>
+                  <div className="hc-select">
+                    <select id="hc-lead-primera" name="primera" defaultValue="">
+                      <option value="">Sin indicar</option>
+                      <option value="si">Sí</option>
+                      <option value="no">No, ya tengo vivienda</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+
               <div className="hc-field">
-                <label className="hc-label" htmlFor="hc-lead-vivienda">Vivienda nueva o de segunda mano</label>
+                <label className="hc-label" htmlFor="hc-lead-uso">Destino de la vivienda</label>
                 <div className="hc-select">
-                  <select id="hc-lead-vivienda" name="vivienda" defaultValue={datos?.vivienda ?? "usada"}>
-                    <option value="usada">De segunda mano</option>
-                    <option value="nueva">Obra nueva</option>
-                    <option value="sin-decidir">Todavía no lo sé</option>
+                  <select id="hc-lead-uso" name="uso" defaultValue={datos?.uso === "segunda" ? "segunda" : "habitual"}>
+                    <option value="habitual">Vivienda habitual</option>
+                    <option value="segunda">Segunda vivienda o inversión</option>
                   </select>
                 </div>
               </div>
-            </div>
-
-            <div className="hc-grid-2">
-              <div className="hc-field">
-                <label className="hc-label" htmlFor="hc-lead-ingresos">Ingresos netos mensuales del hogar (€) <span className="hc-help">(opcional)</span></label>
-                <div className="hc-input">
-                  <input id="hc-lead-ingresos" name="ingresos" type="number" inputMode="numeric" min="0" step="any" defaultValue={datos?.ingresos ?? ""} />
-                </div>
-              </div>
-              <div className="hc-field">
-                <label className="hc-label" htmlFor="hc-lead-ahorros">Ahorros disponibles para la compra (€) <span className="hc-help">(opcional)</span></label>
-                <div className="hc-input">
-                  <input id="hc-lead-ahorros" name="ahorros" type="number" inputMode="numeric" min="0" step="any" defaultValue={datos?.ahorros ?? ""} />
-                </div>
-              </div>
-            </div>
-
-            <div className="hc-grid-2">
-              <div className="hc-field">
-                <label className="hc-label" htmlFor="hc-lead-contrato">Situación laboral <span className="hc-help">(opcional)</span></label>
-                <div className="hc-select">
-                  <select id="hc-lead-contrato" name="contrato" defaultValue={datos?.contrato ?? ""}>
-                    <option value="">Sin indicar</option>
-                    {CONTRATOS.map((c) => <option key={c.valor} value={c.valor}>{c.texto}</option>)}
-                  </select>
-                </div>
-              </div>
-              <div className="hc-field">
-                <label className="hc-label" htmlFor="hc-lead-primera">¿Es tu primera vivienda? <span className="hc-help">(opcional)</span></label>
-                <div className="hc-select">
-                  <select id="hc-lead-primera" name="primera" defaultValue="">
-                    <option value="">Sin indicar</option>
-                    <option value="si">Sí</option>
-                    <option value="no">No, ya tengo vivienda</option>
-                  </select>
-                </div>
-              </div>
-            </div>
-
-            <div className="hc-field">
-              <label className="hc-label" htmlFor="hc-lead-uso">Destino de la vivienda</label>
-              <div className="hc-select">
-                <select id="hc-lead-uso" name="uso" defaultValue={datos?.uso === "segunda" ? "segunda" : "habitual"}>
-                  <option value="habitual">Vivienda habitual</option>
-                  <option value="segunda">Segunda vivienda o inversión</option>
-                </select>
-              </div>
-            </div>
+            </details>
 
             <details className="hc-lead-mas">
-              <summary>Más opciones (opcional)</summary>
+              <summary>Email, horario y otros detalles (opcional)</summary>
               <div className="hc-grid-2">
                 <div className="hc-field">
                   <label className="hc-label" htmlFor="hc-lead-email">Email</label>
@@ -254,8 +263,7 @@ export function Contacto({ datos, precio }: { datos?: Datos; precio?: number }) 
             </details>
 
             <p className="hc-help hc-lead-envio">
-              Solo enviamos lo que rellenes en este formulario, para que el broker prepare tu caso antes de llamarte. Puedes dejar en blanco los campos que no sepas. Junto con tu solicitud enviamos también, de forma anónima, la última guía que has leído y de dónde llegas a la web, para saber qué contenidos te han resultado útiles.
-              {tieneDatos && <> Los ingresos, ahorros y precio se han tomado de tu simulación y puedes cambiarlos.</>}
+              Usamos tus datos para atender tu solicitud. Incluimos también la última guía que has leído y el origen de la visita para saber qué contenidos te han ayudado.
             </p>
 
             <label className="hc-consent">
