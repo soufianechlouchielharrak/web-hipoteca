@@ -1,6 +1,11 @@
 import Article from "@/components/editorial/Article";
+import BuscadorGuias from "@/components/editorial/BuscadorGuias";
 import GuideLinks from "@/components/editorial/GuideLinks";
-import { GUIAS_TODAS } from "@/lib/guias-todas";
+import { CLAVES_HERRAMIENTA, ENTRADAS_EXTRA, PALABRAS_CLAVE, type EntradaBusqueda } from "@/lib/busqueda";
+import { GLOSARIO, slugTermino } from "@/lib/glosario";
+import { imagenDe } from "@/lib/guias-imagenes";
+import { CATEGORIAS, GUIAS_TODAS } from "@/lib/guias-todas";
+import { HERRAMIENTAS } from "@/lib/herramientas";
 import { pageMetadata } from "@/lib/site";
 
 const TOTAL = GUIAS_TODAS.length;
@@ -8,9 +13,38 @@ const COMPLETAS = GUIAS_TODAS.filter((g) => g.larga).length;
 
 export const metadata = pageMetadata("Guías de hipotecas y compra de vivienda", `${TOTAL} guías prácticas para comprar vivienda con hipoteca: presupuesto, gastos, documentación, ofertas, FEIN, TIN y TAE, amortización, ayuda familiar y más, con ejemplos calculados y fuentes oficiales.`, "/guias");
 
+const limpio = (t: string) => t.replace(/\*\*/g, "").replace(/\[([^\]]+)\]\([^)]+\)/g, "$1");
+const recorta = (t: string, n: number) => (t.length <= n ? t : `${t.slice(0, n).replace(/\s+\S*$/, "")}…`);
+
+/** Índice del buscador: guías, herramientas, glosario y accesos directos. Solo texto corto, para que pese poco. */
+function construirIndice(): EntradaBusqueda[] {
+  const guias = GUIAS_TODAS.map((g): EntradaBusqueda => ({
+    u: `/guias/${g.slug}`,
+    t: g.title,
+    c: g.short,
+    d: g.description,
+    h: [...g.secciones.map((s) => s.title), ...g.faq.map((f) => f.p), ...g.resumen.map(limpio)].join(". "),
+    k: PALABRAS_CLAVE[g.slug] ?? "",
+    tipo: "Guía",
+    cat: CATEGORIAS.find((c) => c.id === g.categoria)?.titulo ?? "Guías",
+    img: imagenDe(g.slug)?.mini,
+    peso: g.larga ? 1.5 : 0,
+  }));
+  const herramientas = HERRAMIENTAS.map((h): EntradaBusqueda => ({
+    u: `/herramientas/${h.slug}`, t: h.titulo, c: h.corto, d: h.descripcion, h: "", k: CLAVES_HERRAMIENTA[h.slug] ?? "", tipo: "Herramienta", cat: "Herramientas gratuitas",
+  }));
+  const glosario = GLOSARIO.map((x): EntradaBusqueda => ({
+    u: `/glosario#${slugTermino(x.t)}`, t: x.t, c: x.t, d: recorta(limpio(x.d), 150), h: limpio(x.d), k: "", tipo: "Glosario", cat: "Glosario hipotecario",
+  }));
+  return [...guias, ...herramientas, ...ENTRADAS_EXTRA, ...glosario];
+}
+
 export default function Page() {
+  const indice = construirIndice();
   return <Article title="Guías para comprar vivienda con hipoteca" intro={`Tu compra, con las cuentas claras: ${TOTAL} guías para entender lo que estás calculando, preparar tu documentación y llegar al banco con las preguntas adecuadas. ${COMPLETAS} de ellas son guías completas, con figuras, tablas calculadas y preguntas frecuentes.`} path="/guias" crumb="Guías" ads>
-    <GuideLinks />
+    <BuscadorGuias indice={indice}>
+      <GuideLinks />
+    </BuscadorGuias>
     <h2>Del cálculo a la conversación con tu banco</h2>
     <p>Estas guías explican el funcionamiento y los límites de la herramienta. Contienen ejemplos educativos calculados con el mismo motor que la calculadora y enlaces a fuentes públicas como el BOE o el Banco de España. No son recomendaciones individuales ni ofertas de financiación.</p>
     <p>Empieza por tu presupuesto, revisa la entrada y los gastos, y después compara escenarios con las mismas condiciones. Consulta la <a href="/metodologia">metodología</a> para saber qué incluye cada resultado y el <a href="/glosario">glosario hipotecario</a> si algún término te resulta nuevo.</p>
