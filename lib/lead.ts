@@ -49,6 +49,15 @@ export function construirLead(b: Record<string, unknown>): ResultadoLead {
     "Otros detalles": otros || "Ninguno",
     "Consentimiento": "Aceptado en el formulario",
   };
+  // Contexto anónimo de la visita (solo si la persona envía el formulario): qué contenido la trajo hasta aquí.
+  const c = (typeof b.contenidoPrevio === "object" && b.contenidoPrevio ? b.contenidoPrevio : {}) as Record<string, unknown>;
+  const en = (typeof b.entrada === "object" && b.entrada ? b.entrada : {}) as Record<string, unknown>;
+  const pagina = texto(b.paginaFormulario, 120);
+  const guia = texto(c.titulo, 140) ? `${texto(c.titulo, 140)} (${texto(c.ruta, 120)})` : "Ninguna";
+  const origen = texto(en.ref, 80) ? `${texto(en.ref, 80)} · primera página: ${texto(en.ruta, 120) || "/"}` : "No disponible";
+  datos["Página del formulario"] = pagina || "No disponible";
+  datos["Última guía o herramienta que leyó"] = guia;
+  datos["Cómo llegó a la web"] = origen;
   if (email) datos.email = email; // FormSubmit lo usa como dirección de respuesta
   return { datos, email };
 }

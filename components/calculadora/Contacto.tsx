@@ -3,7 +3,9 @@ import { type FormEvent, useState } from "react";
 import type { Datos } from "@/lib/hipoteca/calculo";
 import { eur } from "@/lib/hipoteca/calculo";
 import { PROVINCIAS } from "@/lib/hipoteca/datos";
-import { CONTACTO, PRIMER_NOMBRE, whatsappUrl } from "@/lib/contacto";
+import { CONTACTO, PRIMER_NOMBRE } from "@/lib/contacto";
+import { leerOrigen } from "@/lib/origen";
+import WhatsAppLink from "@/components/WhatsAppLink";
 import { enviarDesdeNavegador } from "@/lib/lead";
 import { RESPONSABLE } from "@/lib/site";
 
@@ -61,6 +63,10 @@ export function Contacto({ datos, precio }: { datos?: Datos; precio?: number }) 
         uso: f.get("uso"),
         otrosDetalles: String(f.get("otros") ?? "").trim() || null,
         consentimiento: f.get("consentimiento") === "on",
+        // Contexto anónimo: qué página tenía delante y qué contenido leyó antes (solo se envía con la solicitud).
+        paginaFormulario: window.location.pathname,
+        contenidoPrevio: leerOrigen().contenido,
+        entrada: leerOrigen().entrada,
       };
       const res = await fetch("/api/lead", {
         method: "POST",
@@ -118,7 +124,7 @@ export function Contacto({ datos, precio }: { datos?: Datos; precio?: number }) 
         {enviado ? (
           <div className="hc-lead-ok" role="status">
             <p>Gracias. Hemos recibido tu solicitud y te contactaremos lo antes posible.</p>
-            {whatsappUrl() && <p>Si te viene mejor, también puedes escribirnos por <a className="wa-link" href={whatsappUrl()!} target="_blank" rel="noopener">WhatsApp</a>.</p>}
+            {CONTACTO.whatsapp && <p>Si te viene mejor, también puedes escribirnos por <WhatsAppLink className="wa-link">WhatsApp</WhatsAppLink>.</p>}
           </div>
         ) : (
           <form className="hc-lead-form" onSubmit={enviar}>
@@ -248,7 +254,7 @@ export function Contacto({ datos, precio }: { datos?: Datos; precio?: number }) 
             </details>
 
             <p className="hc-help hc-lead-envio">
-              Solo enviamos lo que rellenes en este formulario, para que el broker prepare tu caso antes de llamarte. Puedes dejar en blanco los campos que no sepas.
+              Solo enviamos lo que rellenes en este formulario, para que el broker prepare tu caso antes de llamarte. Puedes dejar en blanco los campos que no sepas. Junto con tu solicitud enviamos también, de forma anónima, la última guía que has leído y de dónde llegas a la web, para saber qué contenidos te han resultado útiles.
               {tieneDatos && <> Los ingresos, ahorros y precio se han tomado de tu simulación y puedes cambiarlos.</>}
             </p>
 
@@ -273,7 +279,7 @@ export function Contacto({ datos, precio }: { datos?: Datos; precio?: number }) 
             ¿Prefieres llamar?{" "}
             <a href={`tel:+34${CONTACTO.telefono.replace(/\s/g, "")}`}>{CONTACTO.telefono}</a>
             {CONTACTO.nombre && <> · {CONTACTO.nombre}</>}
-            {whatsappUrl() && <> · <a className="wa-link" href={whatsappUrl()!} target="_blank" rel="noopener">Escríbele por WhatsApp</a></>}
+            {CONTACTO.whatsapp && <> · <WhatsAppLink className="wa-link">Escríbele por WhatsApp</WhatsAppLink></>}
           </p>
         )}
 

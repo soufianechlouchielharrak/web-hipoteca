@@ -1,4 +1,5 @@
-import { CONTACTO, PRIMER_NOMBRE, whatsappUrl } from "@/lib/contacto";
+import { CONTACTO, PRIMER_NOMBRE } from "@/lib/contacto";
+import WhatsAppLink from "@/components/WhatsAppLink";
 
 const telHref = `tel:+34${CONTACTO.telefono.replace(/\s/g, "")}`;
 
@@ -36,7 +37,7 @@ export function BrokerAside() {
           : "Un broker hipotecario titulado revisa tu situación real y te dice si la hipoteca es viable o no, sin coste."}
       </p>
       <a className="editorial-cta" href="/simulacion-gratuita">Pedir mi simulación gratis</a>
-      {whatsappUrl() && <a className="editorial-broker-wa" href={whatsappUrl()!} target="_blank" rel="noopener">o escríbele por WhatsApp</a>}
+      {CONTACTO.whatsapp && <WhatsAppLink className="editorial-broker-wa">o escríbele por WhatsApp</WhatsAppLink>}
     </aside>
   );
 }
@@ -75,7 +76,7 @@ export function BrokerPerfil({ cta = { href: "/simulacion-gratuita", texto: "Ped
           <div className="broker-card-actions">
             {cta && <a className="editorial-cta" href={cta.href}>{cta.texto}</a>}
             {telefono && <a className="broker-card-tel" href={telHref}>o llama al {telefono}</a>}
-            {whatsappUrl() && <a className="broker-card-tel wa-link" href={whatsappUrl()!} target="_blank" rel="noopener">o escríbele por WhatsApp</a>}
+            {CONTACTO.whatsapp && <WhatsAppLink className="broker-card-tel wa-link">o escríbele por WhatsApp</WhatsAppLink>}
           </div>
         )}
         <p className="broker-card-note">La simulación es orientativa: la decisión final la toma la entidad financiera según tu caso.</p>

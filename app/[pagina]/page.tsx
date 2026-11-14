@@ -110,6 +110,8 @@ function Privacidad() {
     <h3>Solicitud de simulación gratuita</h3>
     <p>Si rellenas el formulario de simulación, tratamos los datos que indiques: nombre, teléfono, provincia, ciudad y, si los aportas, email, horario preferido, precio de la vivienda, ingresos, ahorros, situación laboral, si es tu primera vivienda, el destino de la vivienda y tus comentarios.</p>
     <p>La finalidad es ponernos en contacto contigo y que un broker hipotecario colaborador estudie la viabilidad de tu hipoteca. Si además nos pides ayuda para buscar vivienda, tus datos podrán utilizarse también para ello. La base legal es tu consentimiento, que das al marcar la casilla del formulario, y la aplicación de medidas precontractuales a petición tuya. Puedes retirar tu consentimiento en cualquier momento sin que afecte a los tratamientos anteriores.</p>
+    <h3>Origen de tu solicitud</h3>
+    <p>Mientras navegas, guardamos en la sesión de tu navegador (se borra al cerrar la pestaña) la última guía o herramienta que has leído y la web desde la que llegaste. No usamos cookies ni identificadores para ello y no se envía a ningún sitio por sí solo. Solo acompaña a tu solicitud si rellenas el formulario o si pulsas el botón de WhatsApp (el mensaje inicial menciona la guía que acabas de leer, y puedes cambiarlo antes de enviarlo). Lo usamos para saber qué contenidos resultan útiles y mejorarlos. La base legal es nuestro interés legítimo en mejorar el sitio, y la información no te identifica por sí misma.</p>
     <h3>WhatsApp y teléfono</h3>
     <p>Si nos escribes por WhatsApp o nos llamas al número publicado, trataremos tu número de teléfono y el contenido de la conversación para atender tu consulta. WhatsApp es un servicio de Meta, que trata los datos según sus propias condiciones. La base legal es tu consentimiento, que das al iniciar la conversación.</p>
     <h3>Correo electrónico</h3>
@@ -134,7 +136,7 @@ function Cookies() {
     <h2>Qué son las cookies</h2>
     <p>Las cookies son pequeños archivos que un sitio web guarda en tu navegador para recordar información sobre tu visita. Tecnologías similares, como el almacenamiento local o los identificadores de dispositivo, cumplen funciones parecidas. En esta política, «cookies» incluye todas ellas.</p>
     <h2>Cookies propias</h2>
-    <p>{SITE_NAME} no utiliza cookies propias de análisis ni de publicidad. La calculadora funciona en la memoria de la página y no guarda tus datos en tu dispositivo.</p>
+    <p>{SITE_NAME} no utiliza cookies propias de análisis ni de publicidad. La calculadora funciona en la memoria de la página y no guarda tus datos en tu dispositivo. Lo único que se guarda, de forma temporal en la sesión de tu navegador y sin cookies, es la última guía que has leído y la web de la que vienes; se borra al cerrar la pestaña y solo se envía si rellenas el formulario o pulsas WhatsApp. No se usa para publicidad ni para seguirte entre webs.</p>
     <h2>Cookies de terceros: Google</h2>
     <p>En las páginas de contenido (guías, cómo funciona y metodología) se pueden mostrar anuncios de Google AdSense. Para ello, Google y sus socios pueden instalar cookies con estas finalidades:</p>
     <ul>
