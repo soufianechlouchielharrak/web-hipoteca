@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import type { IconoId } from "@/lib/guias-largas/tipos";
+import { PIE_IMAGEN, imagenDe } from "@/lib/guias-imagenes";
 
 // Iconos de línea en una cuadrícula de 48 × 48.
 const ICONOS: Record<IconoId, ReactNode> = {
@@ -34,6 +35,8 @@ function aleatorio(seed: number) {
  * para que cada una tenga el suyo) y un icono del tema. Es decorativa, por eso no tiene texto alternativo.
  */
 export default function GuiaHero({ slug, icono }: { slug: string; icono: IconoId }) {
+  const imagen = imagenDe(slug);
+  if (imagen) return <Portada src={imagen.src} alt={imagen.alt} />;
   const rnd = aleatorio(semilla(slug));
   const cols = 14, filas = 3, w = 64, h = 80, x0 = 320;
   const celdas: ReactNode[] = [];
@@ -53,5 +56,16 @@ export default function GuiaHero({ slug, icono }: { slug: string; icono: IconoId
       <circle cx="170" cy="120" r="84" fill="none" stroke="#102333" strokeWidth="3" />
       <g transform="translate(110 60) scale(2.5)" fill="none" stroke="#102333" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">{ICONOS[icono]}</g>
     </svg>
+  );
+}
+
+/** Ilustración de cabecera con su pie: se indica que es una imagen generada con IA. */
+export function Portada({ src, alt }: { src: string; alt: string }) {
+  return (
+    <figure className="guia-portada">
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src={src} alt={alt} width={1200} height={750} fetchPriority="high" decoding="async" />
+      <figcaption>{PIE_IMAGEN}</figcaption>
+    </figure>
   );
 }

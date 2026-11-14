@@ -150,3 +150,10 @@
 /* Tablas de pocas columnas: sin ancho mínimo, para que no se corten en móvil */
 .tool-table.tool-table-corta { min-width: 0; }
 .tool-table.tool-table-corta th, .tool-table.tool-table-corta td { padding: 11px 10px; }
+
+/* Ilustraciones generadas con IA */
+.guia-portada { margin: 0 0 22px; }
+.guia-portada img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 18px; background: #f3eee3; }
+.guia-portada figcaption { margin-top: 8px; font-size: 12.5px; color: #667078; }
+.guide-link-img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 12px; background: #f3eee3; margin-bottom: 14px; }
+@media (max-width: 600px) { .guia-portada img { border-radius: 14px; } }

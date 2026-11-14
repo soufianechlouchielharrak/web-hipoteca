@@ -1,6 +1,8 @@
 import Article from "@/components/editorial/Article";
 import { Texto } from "@/components/editorial/Bloques";
+import { Portada } from "@/components/editorial/GuiaHero";
 import { GLOSARIO, inicial, slugTermino } from "@/lib/glosario";
+import { imagenDe } from "@/lib/guias-imagenes";
 import { SITE_NAME, SITE_URL, pageMetadata } from "@/lib/site";
 
 const TITULO = "Glosario hipotecario: los términos de tu hipoteca explicados en lenguaje claro";
@@ -16,6 +18,7 @@ export default function Page() {
     hasDefinedTerm: ordenados.map((x) => ({ "@type": "DefinedTerm", name: x.t, description: x.d.replace(/\*\*|\[([^\]]+)\]\([^)]+\)/g, "$1"), url: `${SITE_URL}/glosario#${slugTermino(x.t)}`, inDefinedTermSet: `${SITE_URL}/glosario#glosario` })),
   };
   return <Article title={TITULO} intro={INTRO} path="/glosario" crumb="Glosario" category="Referencia" schema={[conjunto]} ads>
+    {imagenDe("glosario") && <Portada src={imagenDe("glosario")!.src} alt={imagenDe("glosario")!.alt} />}
     <nav className="glosario-letras" aria-label="Ir a la letra">{letras.map((l) => <a key={l} href={`#letra-${l}`}>{l}</a>)}</nav>
     {letras.map((l) => <section key={l} id={`letra-${l}`} className="glosario-grupo" aria-label={`Términos con la letra ${l}`}>
       <h2>{l}</h2>

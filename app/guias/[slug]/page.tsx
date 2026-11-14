@@ -8,6 +8,7 @@ import { BrokerAside, BrokerPerfil } from "@/components/editorial/BrokerCard";
 import { HERRAMIENTAS, HERRAMIENTA_DE_GUIA, REVISION_DATOS } from "@/lib/herramientas";
 import { CATEGORIAS, GUIAS_TODAS, contarPalabras, minutosLectura, relacionadas } from "@/lib/guias-todas";
 import { OG_IMAGE, ORG_ID, SITE_NAME, SITE_URL, WEBSITE_ID, pageMetadata } from "@/lib/site";
+import { imagenDe } from "@/lib/guias-imagenes";
 const fechaLarga = (iso: string) => new Date(`${iso}T12:00:00Z`).toLocaleDateString("es-ES", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
 type Props = { params: Promise<{ slug: string }> };
 export function generateStaticParams() { return GUIAS_TODAS.map(({ slug }) => ({ slug })); }
@@ -15,7 +16,11 @@ export async function generateMetadata({ params }: Props) {
   const { slug } = await params;
   const g = GUIAS_TODAS.find(g => g.slug === slug);
   if (!g) notFound();
-  return pageMetadata(g.title, g.description, `/guias/${g.slug}`, "article");
+  const meta = pageMetadata(g.title, g.description, `/guias/${g.slug}`, "article");
+  const img = imagenDe(g.slug);
+  if (!img) return meta;
+  const imagen = { url: img.src, width: 1200, height: 750, alt: img.alt };
+  return { ...meta, openGraph: { ...meta.openGraph, images: [imagen] }, twitter: { ...meta.twitter, images: [img.src] } };
 }
 export default async function Page({ params }: Props) {
   const { slug } = await params;
@@ -28,7 +33,7 @@ export default async function Page({ params }: Props) {
   const org = { "@type": "Organization", "@id": ORG_ID, name: SITE_NAME, url: SITE_URL, logo: { "@type": "ImageObject", url: `${SITE_URL}/brand/logo-web.png` } };
   const articulo = {
     "@type": "Article", "@id": `${url}#articulo`, headline: g.title, description: g.description, inLanguage: "es-ES",
-    datePublished: g.fecha, dateModified: actualizado, mainEntityOfPage: url, image: SITE_URL + OG_IMAGE.url,
+    datePublished: g.fecha, dateModified: actualizado, mainEntityOfPage: url, image: SITE_URL + (imagenDe(g.slug)?.src ?? OG_IMAGE.url),
     wordCount: contarPalabras(g), articleSection: categoria?.titulo,
     author: org, publisher: org, isPartOf: { "@type": "WebSite", "@id": WEBSITE_ID, name: SITE_NAME, url: SITE_URL },
   };
