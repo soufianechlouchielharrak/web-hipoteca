@@ -21,7 +21,9 @@ const esc = (v: string) => v.replace(/&/g, "&amp;").replace(/</g, "&lt;").replac
 
 // Vía recomendada: Resend (RESEND_API_KEY). Con el remitente de pruebas onboarding@resend.dev solo se puede
 // escribir al correo con el que se creó la cuenta de Resend; con un dominio verificado, a cualquiera (RESEND_FROM).
-async function enviarConResend(asunto: string, campos: [string, string][], respuesta: string) {
+type Resultado = { ok: boolean; motivo: string };
+
+async function enviarConResend(asunto: string, campos: [string, string][], respuesta: string): Promise<Resultado> {
   const filas = campos.map(([k, v]) => `<tr><td style="padding:6px 14px 6px 0;color:#555"><b>${esc(k)}</b></td><td style="padding:6px 0">${esc(v)}</td></tr>`).join("");
   const res = await fetch("https://api.resend.com/emails", {
     method: "POST",
@@ -35,12 +37,16 @@ async function enviarConResend(asunto: string, campos: [string, string][], respu
     }),
     signal: AbortSignal.timeout(15_000),
   });
-  if (!res.ok) console.error("[lead] Resend rechazó el envío", res.status, (await res.text().catch(() => "")).slice(0, 300));
-  return res.ok;
+  if (!res.ok) {
+    const cuerpo = (await res.text().catch(() => "")).slice(0, 300);
+    console.error("[lead] Resend rechazó el envío", res.status, cuerpo);
+    return { ok: false, motivo: `resend:${res.status}` };
+  }
+  return { ok: true, motivo: "resend" };
 }
 
 // Vía de respaldo sin claves: FormSubmit (el destino debe activarse una vez desde el correo que envía).
-async function enviarConFormSubmit(datos: Record<string, string>) {
+async function enviarConFormSubmit(datos: Record<string, string>): Promise<Resultado> {
   const res = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(DESTINO)}`, {
     method: "POST",
     headers: { "Content-Type": "application/json", Accept: "application/json", Origin: SITE_URL, Referer: `${SITE_URL}/` },
@@ -50,9 +56,9 @@ async function enviarConFormSubmit(datos: Record<string, string>) {
   const r = await res.json().catch(() => null);
   if (!res.ok || r?.success === "false" || r?.success === false) {
     console.error("[lead] FormSubmit rechazó la solicitud", res.status, r?.message);
-    return false;
+    return { ok: false, motivo: `formsubmit:${res.status}:${String(r?.message ?? "sin-respuesta-json").replace(/[^\w .:-]/g, "").slice(0, 80)}` };
   }
-  return true;
+  return { ok: true, motivo: "formsubmit" };
 }
 
 export async function POST(req: Request) {
@@ -105,14 +111,26 @@ export async function POST(req: Request) {
 
   const asunto = String(datos._subject);
   const campos = Object.entries(datos).filter(([k]) => !k.startsWith("_") && k !== "email");
-  try {
-    const ok = process.env.RESEND_API_KEY
-      ? await enviarConResend(asunto, campos, email)
-      : await enviarConFormSubmit(datos);
-    if (!ok) return Response.json({ error: "No hemos podido enviar tu solicitud. Inténtalo de nuevo en unos minutos." }, { status: 502 });
-  } catch (e) {
-    console.error("[lead] fallo al enviar", e instanceof Error ? e.message : e);
-    return Response.json({ error: "No hemos podido enviar tu solicitud. Inténtalo de nuevo en unos minutos." }, { status: 502 });
+  // Cadena de alternativas: si una vía falla, se prueba la siguiente antes de dar el error al usuario.
+  const intentos: string[] = [];
+  let enviada = false;
+  const vias: (() => Promise<Resultado>)[] = [];
+  if (process.env.RESEND_API_KEY) vias.push(() => enviarConResend(asunto, campos, email));
+  vias.push(() => enviarConFormSubmit(datos));
+  for (const via of vias) {
+    try {
+      const r = await via();
+      intentos.push(r.motivo);
+      if (r.ok) { enviada = true; break; }
+    } catch (e) {
+      intentos.push(`excepcion:${e instanceof Error ? e.name : "desconocida"}`);
+      console.error("[lead] fallo al enviar", e instanceof Error ? e.message : e);
+    }
+  }
+  if (!enviada) {
+    console.error("[lead] solicitud NO enviada", intentos.join(" | "));
+    // El motivo técnico va solo en una cabecera, nunca en el cuerpo que ve el usuario.
+    return Response.json({ error: "No hemos podido enviar tu solicitud. Inténtalo de nuevo en unos minutos o llámanos." }, { status: 502, headers: { "x-lead-diag": intentos.join(" | ").slice(0, 240) } });
   }
 
   return Response.json({ ok: true });
