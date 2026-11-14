@@ -3,7 +3,9 @@ import { type FormEvent, useState } from "react";
 import type { Datos } from "@/lib/hipoteca/calculo";
 import { eur } from "@/lib/hipoteca/calculo";
 import { PROVINCIAS } from "@/lib/hipoteca/datos";
-import { CONTACTO, PRIMER_NOMBRE } from "@/lib/contacto";
+import { CONTACTO, PRIMER_NOMBRE, whatsappUrl } from "@/lib/contacto";
+import { enviarDesdeNavegador } from "@/lib/lead";
+import { RESPONSABLE } from "@/lib/site";
 
 const PASOS = [
   "Rellenas tu solicitud en menos de dos minutos.",
@@ -43,29 +45,35 @@ export function Contacto({ datos, precio }: { datos?: Datos; precio?: number }) 
     setEnviando(true);
     setError("");
     try {
+      const cuerpo = {
+        nombre: String(f.get("nombre") ?? "").trim(),
+        telefono: String(f.get("telefono") ?? "").trim(),
+        email: String(f.get("email") ?? "").trim() || null,
+        horario: f.get("horario"),
+        provincia: f.get("provincia"),
+        ciudad: String(f.get("ciudad") ?? "").trim(),
+        precioVivienda: numero(f.get("precioVivienda")),
+        viviendaNueva: f.get("vivienda"),
+        ingresosNetosMensuales: numero(f.get("ingresos")),
+        ahorros: numero(f.get("ahorros")),
+        situacionLaboral: f.get("contrato") || null,
+        primeraVivienda: f.get("primera") || null,
+        uso: f.get("uso"),
+        otrosDetalles: String(f.get("otros") ?? "").trim() || null,
+        consentimiento: f.get("consentimiento") === "on",
+      };
       const res = await fetch("/api/lead", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          nombre: String(f.get("nombre") ?? "").trim(),
-          telefono: String(f.get("telefono") ?? "").trim(),
-          email: String(f.get("email") ?? "").trim() || null,
-          horario: f.get("horario"),
-          provincia: f.get("provincia"),
-          ciudad: String(f.get("ciudad") ?? "").trim(),
-          precioVivienda: numero(f.get("precioVivienda")),
-          viviendaNueva: f.get("vivienda"),
-          ingresosNetosMensuales: numero(f.get("ingresos")),
-          ahorros: numero(f.get("ahorros")),
-          situacionLaboral: f.get("contrato") || null,
-          primeraVivienda: f.get("primera") || null,
-          uso: f.get("uso"),
-          otrosDetalles: String(f.get("otros") ?? "").trim() || null,
-          consentimiento: f.get("consentimiento") === "on",
-        }),
+        body: JSON.stringify(cuerpo),
       });
       if (!res.ok) {
         const d = await res.json().catch(() => null);
+        // Si el servidor no ha podido enviarla (error 5xx), se reintenta desde el navegador antes de dar el error.
+        if (res.status >= 500 && (await enviarDesdeNavegador(cuerpo, RESPONSABLE.email))) {
+          setEnviado(true);
+          return;
+        }
         throw new Error(d?.error ?? "No hemos podido enviar tu solicitud. Inténtalo más tarde.");
       }
       setEnviado(true);
@@ -108,7 +116,10 @@ export function Contacto({ datos, precio }: { datos?: Datos; precio?: number }) 
         </div>
 
         {enviado ? (
-          <p className="hc-lead-ok" role="status">Gracias. Hemos recibido tu solicitud y te contactaremos lo antes posible.</p>
+          <div className="hc-lead-ok" role="status">
+            <p>Gracias. Hemos recibido tu solicitud y te contactaremos lo antes posible.</p>
+            {whatsappUrl() && <p>Si te viene mejor, también puedes escribirnos por <a className="wa-link" href={whatsappUrl()!} target="_blank" rel="noopener">WhatsApp</a>.</p>}
+          </div>
         ) : (
           <form className="hc-lead-form" onSubmit={enviar}>
             <div className="hc-grid-2">
@@ -249,7 +260,7 @@ export function Contacto({ datos, precio }: { datos?: Datos; precio?: number }) 
               </span>
             </label>
 
-            {error && <p className="hc-lead-error" role="alert">{error}</p>}
+            {error && <p className="hc-lead-error" role="alert">{error}{CONTACTO.telefono && <> Puedes llamar al <a href={`tel:+34${CONTACTO.telefono.replace(/\s/g, "")}`}>{CONTACTO.telefono}</a>.</>}</p>}
 
             <button type="submit" className="hc-btn hc-btn-ai hc-btn-block" disabled={enviando}>
               {enviando ? "Enviando…" : "Quiero que me hagan la simulación gratis"}
@@ -262,6 +273,7 @@ export function Contacto({ datos, precio }: { datos?: Datos; precio?: number }) 
             ¿Prefieres llamar?{" "}
             <a href={`tel:+34${CONTACTO.telefono.replace(/\s/g, "")}`}>{CONTACTO.telefono}</a>
             {CONTACTO.nombre && <> · {CONTACTO.nombre}</>}
+            {whatsappUrl() && <> · <a className="wa-link" href={whatsappUrl()!} target="_blank" rel="noopener">Escríbele por WhatsApp</a></>}
           </p>
         )}
 

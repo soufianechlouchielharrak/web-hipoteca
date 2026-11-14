@@ -12,7 +12,7 @@ const PAGES = {
   privacidad: ["Política de privacidad", "Qué datos personales tratamos en TuHipotecaFácil.es, con qué finalidad, durante cuánto tiempo y cómo puedes ejercer tus derechos."],
   cookies: ["Política de cookies", "Qué cookies y tecnologías similares se utilizan en TuHipotecaFácil.es, incluida la publicidad de Google, y cómo gestionar tu consentimiento."],
 } as const;
-const ACTUALIZADO = "11 de octubre de 2026";
+const ACTUALIZADO = "14 de noviembre de 2026";
 type Props = { params: Promise<{ pagina: string }> };
 function valid(key: string): key is keyof typeof PAGES { return Object.hasOwn(PAGES, key); }
 export function generateStaticParams() { return Object.keys(PAGES).map(pagina => ({ pagina })); }
@@ -110,6 +110,8 @@ function Privacidad() {
     <h3>Solicitud de simulación gratuita</h3>
     <p>Si rellenas el formulario de simulación, tratamos los datos que indiques: nombre, teléfono, provincia, ciudad y, si los aportas, email, horario preferido, precio de la vivienda, ingresos, ahorros, situación laboral, si es tu primera vivienda, el destino de la vivienda y tus comentarios.</p>
     <p>La finalidad es ponernos en contacto contigo y que un broker hipotecario colaborador estudie la viabilidad de tu hipoteca. Si además nos pides ayuda para buscar vivienda, tus datos podrán utilizarse también para ello. La base legal es tu consentimiento, que das al marcar la casilla del formulario, y la aplicación de medidas precontractuales a petición tuya. Puedes retirar tu consentimiento en cualquier momento sin que afecte a los tratamientos anteriores.</p>
+    <h3>WhatsApp y teléfono</h3>
+    <p>Si nos escribes por WhatsApp o nos llamas al número publicado, trataremos tu número de teléfono y el contenido de la conversación para atender tu consulta. WhatsApp es un servicio de Meta, que trata los datos según sus propias condiciones. La base legal es tu consentimiento, que das al iniciar la conversación.</p>
     <h3>Correo electrónico</h3>
     <p>Si nos escribes, usaremos tu dirección y el contenido del mensaje para responderte. La base legal es tu consentimiento y nuestro interés legítimo en atender las consultas que recibimos.</p>
     <h3>Publicidad</h3>
