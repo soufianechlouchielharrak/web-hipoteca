@@ -50,7 +50,7 @@ export const HERRAMIENTA_EXTRAER: Anthropic.Tool = {
           "Suma de ingresos NETOS MENSUALES de todos los titulares, en euros. Si da sueldos brutos anuales, conviértelos a netos mensuales aproximados en 12 pagas.",
       },
       deudas: { type: "number", description: "Suma de cuotas mensuales de otros préstamos (coche, personales…), en euros." },
-      edad: { type: "integer", description: "Edad del titular más joven." },
+      edad: { type: "integer", description: "Edad de referencia para la simulación; no determina el plazo real de una solicitud conjunta." },
       contrato: {
         type: "string",
         enum: ["indefinido", "funcionario", "temporal", "autonomo"],
@@ -128,10 +128,10 @@ export function contexto(d: Datos, precioObjetivo: number | null) {
   const l: string[] = [];
   l.push("DATOS DEL USUARIO");
   l.push(`- Provincia: ${d.provincia} (${r.ccaa.nombre})`);
-  l.push(`- Ahorros: ${eur(d.ahorros)}`);
+  l.push(`- Ahorro disponible para comprar, con la reserva ya excluida: ${eur(d.ahorros)}`);
   l.push(`- Ingresos netos mensuales (suma de titulares): ${eur(d.ingresos)}`);
   l.push(`- Otras deudas: ${eur(d.deudas)}/mes`);
-  l.push(`- Edad del titular más joven: ${d.edad} años`);
+  l.push(`- Edad de referencia del modelo: ${d.edad} años`);
   l.push(`- Contrato: ${CONTRATOS[d.contrato]}`);
   l.push(`- Uso: ${d.uso === "habitual" ? "vivienda habitual" : "segunda residencia"}; vivienda ${d.vivienda === "usada" ? "de segunda mano" : "de obra nueva"}`);
   l.push(`- Hipoteca elegida: ${tipoTexto(d)}; plazo pedido ${d.plazo} años (plazo posible: ${plazoEfectivo(d)} años)`);

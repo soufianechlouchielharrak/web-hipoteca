@@ -1,0 +1,50 @@
+.hc-reserva-resumen { order: 4; padding: 16px 20px; border: 1px solid #d8c49f; border-radius: 16px; background: #f4eedf; display: grid; gap: 8px; }
+.hc-reserva-resumen span { display: flex; justify-content: space-between; gap: 14px; font-size: 14px; }
+.hc-reserva-resumen b { white-space: nowrap; }
+.hc-comparaciones { order: 5; min-width: 0; }
+.hc-advisor-disclosure { order: 6; }
+.hc-nudge { order: 7; }
+.hc-lead { order: 8; }
+.hc-comparaciones .hc-help { line-height: 1.65; }
+.hc-acciones { display: flex; flex-wrap: wrap; gap: 9px; margin: 16px 0; }
+.hc-acciones button { color: #fffefa; background: #102333; border: 1px solid #102333; border-radius: 10px; font: inherit; font-size: 13px; line-height: 1.4; min-height: 44px; padding: 11px 14px; cursor: pointer; }
+.hc-acciones button:disabled { opacity: .55; cursor: default; }
+.hc-acciones-secundarias button { color: #102333; background: transparent; }
+.hc-acciones button:focus-visible, .hc-tabla-scroll:focus-visible { outline: 3px solid #b8904f; outline-offset: 3px; }
+.hc-tabla-scroll { position: relative; max-width: 100%; overflow-x: auto; margin-top: 18px; }
+.hc-comparar-tabla { min-width: 650px; table-layout: fixed; }
+.hc-comparar-tabla caption { text-align: left; font-size: 12px; padding-bottom: 10px; color: #56616b; }
+.hc-comparar-tabla td, .hc-comparar-tabla th { padding: 10px 12px; border-bottom: 1px solid #e5e1d8; vertical-align: top; min-width: 140px; white-space: normal; overflow-wrap: anywhere; line-height: 1.5; }
+.hc-comparar-tabla th:first-child { min-width: 165px; background: #fbf8f1; }
+.hc-comparar-tabla input { width: 100%; max-width: 200px; padding: 9px; border-radius: 6px; border: 1px solid #acbac5; color: #102333; background: white; font: inherit; }
+.hc-comparar-tabla td .hc-link { display: block; text-align: left; margin: 5px 0; line-height: 1.5; }
+.hc-estado:empty { display: none; }
+#hc-informe { display: none; }
+.recorridos-compra { margin: 32px 0 48px; color: #102333; }
+.recorridos-inicio { max-width: 1180px; margin: 36px auto 64px; padding: 0 24px; position: relative; z-index: 2; }
+.recorridos-compra > h2 { font-size: clamp(28px, 3.5vw, 42px); line-height: 1.15; margin: 0 0 16px; }
+.recorridos-compra > p { font-size: 16px; line-height: 1.6; margin-bottom: 24px; }
+.recorridos-tarjetas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.recorrido-compra { padding: 24px; border: 1px solid #ddd5c5; border-radius: 18px; background: #fffefa; min-width: 0; scroll-margin-top: 100px; }
+.recorrido-numero { color: #86602c; font-size: 13px; font-weight: 700; letter-spacing: .1em; }
+.recorridos-compra .recorrido-compra h3 { font-size: 23px; line-height: 1.2; margin: 12px 0; }
+.recorridos-compra .recorrido-compra p { font-size: 15px; line-height: 1.6; margin: 0 0 18px; }
+.recorrido-compra a { color: #765320; text-decoration: underline; text-underline-offset: 3px; font-size: 15px; }
+.recorrido-compra ol { padding-left: 18px; margin-bottom: 0; }
+.recorrido-compra li { margin-bottom: 18px; line-height: 1.5; }
+.recorrido-compra small { display: block; color: #56616b; font-size: 13px; line-height: 1.5; margin-top: 5px; }
+@media (max-width: 900px) { .recorridos-tarjetas { grid-template-columns: 1fr; } }
+@media print {
+  body:has(> #hc-informe) > :not(#hc-informe) { display: none !important; }
+  body:has(> #hc-informe), html:has(#hc-informe) { background: white !important; height: auto !important; overflow: visible !important; }
+  #hc-informe { display: block !important; color: #102333; background: white; font: 10pt/1.45 Arial, sans-serif; }
+  #hc-informe h1 { font-size: 23pt; margin: 0 0 10pt; }
+  #hc-informe h2 { font-size: 15pt; margin: 20pt 0 8pt; break-after: avoid; }
+  #hc-informe .hc-informe-comparacion { break-before: page; }
+  #hc-informe p { margin: 8pt 0; color: #263442; }
+  #hc-informe table { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 9pt; }
+  #hc-informe td, #hc-informe th { padding: 6pt; border: 1px solid #c8ced2; text-align: left; overflow-wrap: anywhere; vertical-align: top; }
+  #hc-informe th { background: #f3eee3; font-weight: bold; }
+  #hc-informe tr { break-inside: avoid; }
+  @page { size: A4; margin: 14mm; }
+}

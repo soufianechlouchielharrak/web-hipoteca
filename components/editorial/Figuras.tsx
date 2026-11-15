@@ -217,7 +217,7 @@ const CALENDARIO = [
   { t: "Oferta vinculante: FEIN y FiAE", plazo: "Mínimo 10 días naturales hasta la firma", d: "La ley exige que tengas la documentación con esa antelación mínima." },
   { t: "Visita al notario", plazo: "Dentro de ese plazo", d: "Gratuita. El notario te explica el contrato y deja constancia en un acta." },
   { t: "Firma de la hipoteca y la compraventa", plazo: "Un día", d: "Normalmente en la misma notaría. Pago del precio y entrega de llaves o de la escritura." },
-  { t: "Impuestos y registro", plazo: "30 días hábiles", d: "El impuesto de la compra se liquida en ese plazo. La gestoría suele encargarse de todo." },
+  { t: "Impuestos y registro", plazo: "Plazo según territorio", d: "Confirma el plazo y desde qué acto se cuenta: en Madrid el plazo general de TPO es de 30 días hábiles; en Cataluña, un mes. Coordina la presentación y la inscripción con quien gestione tu compra." },
   { t: "Llaves, suministros y comunidad", plazo: "Los primeros días", d: "Cambia la titularidad de luz, agua y gas, avisa al administrador y revisa el estado real de la casa." },
 ];
 

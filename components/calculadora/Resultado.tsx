@@ -99,7 +99,7 @@ export function Resultado({
           {des.tramos.length > 1 && <p className="hc-muted">Después ≈ {eur(des.cuotaMax)}/mes con el euríbor simulado</p>}
         </div>
         <div>
-          <p className="hc-k">De tus ingresos</p>
+          <p className="hc-k">Hipoteca y otras cuotas</p>
           <p className="hc-big">{Number.isFinite(des.esfuerzo) ? pct(des.esfuerzo * 100, 0) : "—"}</p>
           <div className="hc-gauge" aria-hidden>
             <i style={{ width: `${Math.min(100, (des.esfuerzo / 0.5) * 100)}%` }} className={des.esfuerzo > esfuerzoTope ? "is-over" : ""} />
@@ -111,7 +111,7 @@ export function Resultado({
 
       <dl className="hc-rates">
         <div><dt>Tipo</dt><dd>{tipoCorto(datos)}</dd></div>
-        <div><dt>Plazo</dt><dd>{des.plazo} años</dd></div>
+        <div><dt>Plazo</dt><dd>{des.plazo >= CRITERIOS.plazoMin ? `${des.plazo} años` : "Sin plazo viable"}</dd></div>
         <div><dt>Financiación simulada</dt><dd>{pct(des.ltv * 100, 0)}</dd></div>
       </dl>
 
@@ -151,7 +151,7 @@ export function Resultado({
             </tbody>
           </table>
           <p className="hc-muted hc-small">
-            Los gastos de constitución de la hipoteca (notaría, registro y gestoría del préstamo) los paga el banco desde 2019.
+            En préstamos sujetos a la Ley 5/2019, el prestamista paga notaría, registro y gestoría del préstamo; las copias notariales las paga quien las solicita. Son distintos de los gastos de compraventa.
           </p>
           {anios.length > 0 && <Amortizacion anios={anios} />}
         </div>

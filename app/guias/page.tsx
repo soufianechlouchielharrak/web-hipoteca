@@ -1,6 +1,7 @@
 import Article from "@/components/editorial/Article";
 import BuscadorGuias from "@/components/editorial/BuscadorGuias";
 import GuideLinks from "@/components/editorial/GuideLinks";
+import RecorridosCompra from "@/components/editorial/RecorridosCompra";
 import { CLAVES_HERRAMIENTA, ENTRADAS_EXTRA, PALABRAS_CLAVE, type EntradaBusqueda } from "@/lib/busqueda";
 import { GLOSARIO, slugTermino } from "@/lib/glosario";
 import { imagenDe } from "@/lib/guias-imagenes";
@@ -43,6 +44,7 @@ export default function Page() {
   const indice = construirIndice();
   return <Article title="Guías para comprar vivienda con hipoteca" intro={`Tu compra, con las cuentas claras: ${TOTAL} guías para entender lo que estás calculando, preparar tu documentación y llegar al banco con las preguntas adecuadas. ${COMPLETAS} de ellas son guías completas, con figuras, tablas calculadas y preguntas frecuentes.`} path="/guias" crumb="Guías" ads>
     <BuscadorGuias indice={indice}>
+      <RecorridosCompra />
       <GuideLinks />
     </BuscadorGuias>
     <h2>Del cálculo a la conversación con tu banco</h2>

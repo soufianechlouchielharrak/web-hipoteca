@@ -97,6 +97,7 @@ function AvisoLegal() {
 }
 
 function Privacidad() {
+  const ACTUALIZADO = "15 de noviembre de 2026";
   return <>
     <h2>Responsable del tratamiento</h2>
     <p>El responsable del tratamiento de tus datos es el titular de {SITE_NAME}. Puedes contactar con él en:</p>
@@ -104,7 +105,7 @@ function Privacidad() {
     <p>Sus datos identificativos completos figuran en el <a href="/aviso-legal">aviso legal</a>.</p>
     <h2>Datos que tratamos y para qué</h2>
     <h3>Calculadora</h3>
-    <p>Los cálculos que haces al rellenar los campos se ejecutan en tu navegador. No necesitas registrarte ni identificarte y esos valores no se guardan en ningún servidor ni en tu dispositivo.</p>
+    <p>Los cálculos que haces al rellenar los campos se ejecutan en tu navegador. No necesitas registrarte ni identificarte. Puedes comparar hasta tres escenarios durante la visita. Solo si pulsas «Guardar en este dispositivo», se conservan en el almacenamiento local del navegador los datos económicos y condiciones de la simulación actual y sus comparaciones, sin incluir los datos del formulario de contacto. Guardar no envía esos datos al servidor. El guardado permanece hasta que lo borras desde la calculadora o eliminas los datos del sitio en el navegador; no uses esta opción en un dispositivo compartido. Si lo recuperas, los resultados se recalculan con las referencias de la web. Puedes imprimir un resumen o guardarlo como PDF desde tu navegador.</p>
     <h3>Asistente con inteligencia artificial y dictado</h3>
     <p>Si pulsas Rellenar con IA, Analizar o envías una pregunta, el texto y los datos necesarios se envían al servidor para responderte. Cuando el servicio está activo, se procesan con Anthropic como proveedor de inteligencia artificial. No guardamos un historial de estas consultas. El micrófono solo se activa al pulsar Dictar y con el permiso de tu navegador, que es quien realiza la transcripción. Evita escribir nombres, DNI, datos bancarios u otra información innecesaria para el cálculo.</p>
     <h3>Solicitud de simulación gratuita</h3>
@@ -132,11 +133,13 @@ function Privacidad() {
 }
 
 function Cookies() {
+  const ACTUALIZADO = "15 de noviembre de 2026";
   return <>
     <h2>Qué son las cookies</h2>
     <p>Las cookies son pequeños archivos que un sitio web guarda en tu navegador para recordar información sobre tu visita. Tecnologías similares, como el almacenamiento local o los identificadores de dispositivo, cumplen funciones parecidas. En esta política, «cookies» incluye todas ellas.</p>
     <h2>Cookies propias</h2>
-    <p>{SITE_NAME} no utiliza cookies propias de análisis ni de publicidad. La calculadora funciona en la memoria de la página y no guarda tus datos en tu dispositivo. Lo único que se guarda, de forma temporal en la sesión de tu navegador y sin cookies, es la última guía que has leído y la web de la que vienes; se borra al cerrar la pestaña y solo se envía si rellenas el formulario o pulsas WhatsApp. No se usa para publicidad ni para seguirte entre webs.</p>
+    <p>{SITE_NAME} no utiliza cookies propias de análisis ni de publicidad. La calculadora permite comparar escenarios en la memoria de la página. Si solicitas «Guardar en este dispositivo», utiliza el almacenamiento local del navegador para conservar la simulación actual y hasta tres comparaciones, sin datos de contacto. Es una función opcional que se activa al pulsar ese botón; puedes recuperar o borrar el guardado desde la calculadora. Permanece hasta que lo eliminas o borras los datos del sitio y no se transmite al guardar. No se usa para publicidad ni para seguirte entre webs.</p>
+    <p>Por separado, se guarda temporalmente en la sesión del navegador la última guía o herramienta leída y la web de procedencia. Se borra al cerrar la pestaña y solo acompaña al formulario o al mensaje de WhatsApp si utilizas esos canales. Consulta el detalle en <a href="/privacidad">Privacidad</a>.</p>
     <h2>Cookies de terceros: Google</h2>
     <p>En las páginas de contenido (guías, cómo funciona y metodología) se pueden mostrar anuncios de Google AdSense. Para ello, Google y sus socios pueden instalar cookies con estas finalidades:</p>
     <ul>

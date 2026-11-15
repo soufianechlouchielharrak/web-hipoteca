@@ -15,7 +15,7 @@ export interface Datos {
   ingresos: number;
   /** Cuotas mensuales de otros préstamos. */
   deudas: number;
-  /** Edad del titular más joven. */
+  /** Edad de referencia del modelo; en solicitudes conjuntas hay que estudiar a todos los titulares. */
   edad: number;
   contrato: Contrato;
   uso: Uso;
@@ -98,7 +98,7 @@ export function ccaaDe(d: Datos) {
 
 /** Plazo real: el que pide el usuario, recortado para terminar de pagar antes de los 75. */
 export function plazoEfectivo(d: Datos) {
-  return Math.min(d.plazo, CRITERIOS.edadFin - d.edad, CRITERIOS.plazoMax);
+  return Math.max(0, Math.min(d.plazo, CRITERIOS.edadFin - d.edad, CRITERIOS.plazoMax));
 }
 
 export function ltvMax(d: Datos) {
@@ -285,7 +285,7 @@ export function desglose(d: Datos, precio: number): Desglose {
     motivo = `La cuota supondría el ${pct(esfuerzo * 100, 0)} de tus ingresos; el límite de este modelo es el ${pct(esfTope * 100, 0)}.`;
   } else if (esfuerzo <= CRITERIOS.esfuerzoComodo && (d.contrato === "indefinido" || d.contrato === "funcionario")) {
     veredicto = "solida";
-    motivo = `Destinas el ${pct(esfuerzo * 100, 0)} de tus ingresos a la cuota y aportas al menos el ${pct((1 - ltvTope) * 100, 0)} del precio: encaja en los criterios de esfuerzo de esta simulación.`;
+    motivo = `Destinas el ${pct(esfuerzo * 100, 0)} de tus ingresos a la hipoteca y otras cuotas, y aportas al menos el ${pct((1 - ltvTope) * 100, 0)} del precio: encaja en los criterios de esfuerzo de esta simulación.`;
   } else {
     veredicto = "ajustada";
     motivo =

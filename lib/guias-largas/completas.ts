@@ -108,7 +108,7 @@ export const GUIAS_COMPLETAS: GuiaLarga[] = [
 
   {
     fecha: "2026-10-11",
-    actualizada: "2026-11-14",
+    actualizada: "2026-11-15",
     slug: "pasos-comprar-vivienda-con-hipoteca",
     title: "Pasos para comprar una vivienda con hipoteca: de la primera simulación a las llaves",
     short: "Pasos de la compra",
@@ -195,6 +195,9 @@ export const GUIAS_COMPLETAS: GuiaLarga[] = [
       { p: "¿Qué pasa si la tasación sale por debajo del precio?", r: "El banco presta sobre el menor de los dos valores, así que tendrás que aportar la diferencia o renegociar con el vendedor. Por eso conviene dejar margen de ahorro. Hay más en la guía de [tasación](/guias/tasacion-vivienda-hipoteca)." },
       { p: "¿Necesito abogado para comprar una vivienda?", r: "No es obligatorio. El notario te explica el contrato y el registrador revisa la inscripción, pero un abogado puede ayudarte a revisar las arras, la documentación del vendedor y las condiciones de la compra en casos complejos." },
     ],
-    sources: [F_BDE_GUIA, F_BDE_CONTRATACION, F_BDE_GASTOS, F_LCCI, F_NOTARIOS, F_REGISTRADORES],
+    sources: [F_BDE_GUIA, F_BDE_CONTRATACION, F_BDE_GASTOS, F_LCCI, F_NOTARIOS, F_REGISTRADORES,
+      { label: "Agencia Tributaria de Cataluña: compraventa y plazo de presentación", url: "https://atc.gencat.cat/es/tributs/itpajd/tpo/tramit-compravenda-immobles/" },
+      { label: "Comunidad de Madrid: TPO y plazo de presentación", url: "https://www.comunidad.madrid/atencion-contribuyente/transmisiones-patrimoniales-onerosas" },
+    ],
   },
 ];

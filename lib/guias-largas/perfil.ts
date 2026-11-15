@@ -18,6 +18,7 @@ export const GUIAS_PERFIL: GuiaLarga[] = [
   {
     fecha: "2026-11-14",
     slug: "hipoteca-segun-tu-situacion-laboral",
+    actualizada: "2026-11-15",
     title: "Hipoteca según tu situación laboral: qué mira el banco en cada caso",
     short: "Hipoteca según tu trabajo",
     description: "Indefinido, funcionario, temporal, periodo de prueba, autónomo o pensionista: qué valora cada entidad, qué documentos suelen pedir y cómo reforzar tu solicitud.",
@@ -62,7 +63,7 @@ export const GUIAS_PERFIL: GuiaLarga[] = [
           { h3: "Administrador o socio de una sociedad" },
           { p: "Si cobras nómina de tu propia sociedad o parte de tu renta son dividendos, el análisis se extiende a la empresa: cuentas anuales, impuesto de sociedades y solidez financiera. Es un estudio más largo que el de un asalariado, así que empieza antes y reúne la documentación completa." },
           { h3: "Pensionista o jubilado" },
-          { p: "Una pensión es un ingreso estable y fácil de demostrar. El límite suele ser la **edad**: muchas entidades fijan una edad máxima al terminar de pagar, lo que acorta el plazo y sube la cuota. Más entrada o un cotitular más joven ayudan. Mira la [guía para mayores de 45 años](/guias/hipoteca-mayores-de-45-anos)." },
+          { p: "Una pensión es un ingreso acreditable. La entidad valora edad, plazo e ingresos durante el préstamo. Más entrada reduce el capital necesario. Si hay un cotitular, deben estudiarse ambos perfiles: que sea más joven no garantiza un plazo mayor. Mira la [guía para mayores de 45 años](/guias/hipoteca-mayores-de-45-anos)." },
           { h3: "Sin ingresos propios o con ingresos poco documentables" },
           { p: "Sin ingresos demostrables es muy difícil obtener una hipoteca en solitario. Las vías habituales pasan por un cotitular con ingresos o, en su caso, un avalista. Los ingresos en efectivo no declarados no pueden contar: sin documentos que los acrediten, la entidad no puede tenerlos en cuenta." },
         ],

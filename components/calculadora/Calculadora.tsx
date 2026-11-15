@@ -10,6 +10,8 @@ import { Campo, Deslizador, Numero, Segmentado, Selector } from "./campos";
 import { Contacto } from "./Contacto";
 import { Chispa, Flecha } from "./iconos";
 import { Resultado } from "./Resultado";
+import { Comparaciones } from "./Comparaciones";
+import { type Comparacion, type Simulacion, datosDeCompra } from "@/lib/hipoteca/comparaciones";
 
 const PROVS = PROVINCIAS.map((p) => ({ valor: p.nombre, texto: p.nombre }));
 const CONTRATOS = [
@@ -22,21 +24,32 @@ const CONTRATOS = [
 export default function Calculadora() {
   const [datos, setDatos] = useState<Datos>(DATOS_INICIALES);
   const [precioObjetivo, setPrecioObjetivo] = useState<number | null>(null);
+  const [reserva, setReserva] = useState(0);
+  const [comparaciones, setComparaciones] = useState<Comparacion[]>([]);
   const [resaltados, setResaltados] = useState<ReadonlySet<string>>(new Set());
   const [analizarTras, setAnalizarTras] = useState(0);
   const [verAsesor, setVerAsesor] = useState(false);
   const flashTimer = useRef<number>(0);
 
-  const r = useMemo(() => resumen(datos, precioObjetivo), [datos, precioObjetivo]);
-  const asistente = useAsistente(datos, precioObjetivo);
+  const actual = useMemo(() => ({ datos, reserva, precioObjetivo }), [datos, reserva, precioObjetivo]);
+  const paraCompra = useMemo(() => datosDeCompra(actual), [actual]);
+  const r = useMemo(() => resumen(paraCompra, precioObjetivo), [paraCompra, precioObjetivo]);
+  const asistente = useAsistente(paraCompra, precioObjetivo);
 
   const cambiar = useCallback(<K extends keyof Datos>(k: K, v: Datos[K]) => {
     setDatos((d) => sanear({ ...d, [k]: v }));
+    if (k === "ahorros") setReserva(r => Math.min(r, Math.max(0, Math.round(v as number))));
   }, []);
+
+  const recuperar = (s: Simulacion, c?: Comparacion[]) => {
+    setDatos(sanear(s.datos)); setReserva(Math.min(s.reserva, s.datos.ahorros)); setPrecioObjetivo(s.precioObjetivo);
+    if (c) setComparaciones(c);
+  };
 
   const rellenar = useCallback((c: Campos) => {
     const { precioObjetivo: precio, ...resto } = c;
     setDatos((d) => sanear({ ...d, ...resto }));
+    if (resto.ahorros !== undefined) setReserva(r => Math.min(r, Math.max(0, Math.round(resto.ahorros!))));
     setPrecioObjetivo(precio && precio > 0 ? precio : null);
     setResaltados(new Set(Object.keys(c)));
     window.clearTimeout(flashTimer.current);
@@ -87,7 +100,7 @@ export default function Calculadora() {
             </div>
 
             <div className="hc-grid-2">
-            <Campo id="hc-ahorros" etiqueta="Ahorros que puedes aportar" resaltado={f("ahorros")}>
+            <Campo id="hc-ahorros" etiqueta="Ahorros disponibles" ayuda="Incluye aquí la reserva que quieras apartar debajo." resaltado={f("ahorros")}>
               <Numero id="hc-ahorros" valor={datos.ahorros} sufijo="€" alCambiar={(v) => cambiar("ahorros", v)} />
 
             </Campo>
@@ -104,8 +117,18 @@ export default function Calculadora() {
 
             </div>
 
+            <details className="hc-options hc-reserva">
+              <summary>Reserva para imprevistos <span>{eur(reserva)} apartados</span></summary>
+              <div className="hc-options-body">
+                <Campo id="hc-reserva" etiqueta="Dinero que quieres conservar" ayuda="Se descuenta de tus ahorros antes de calcular la entrada y los gastos. Tú decides cuánto reservar.">
+                  <Numero id="hc-reserva" valor={reserva} sufijo="€" alCambiar={v => setReserva(Math.min(datos.ahorros, Math.max(0, Math.round(v))))} />
+                </Campo>
+                <p className="hc-help">Para comprar quedan <strong>{eur(paraCompra.ahorros)}</strong>. La reserva no se suma dos veces ni se utiliza para completar una compra más cara.</p>
+              </div>
+            </details>
+
             <div className="hc-grid-2">
-              <Campo id="hc-edad" etiqueta="Edad del titular más joven" resaltado={f("edad")}>
+              <Campo id="hc-edad" etiqueta="Edad de referencia" ayuda="Si sois varios, prueba las edades de cada titular. El banco valora a todos." resaltado={f("edad")}>
                 <Numero id="hc-edad" valor={datos.edad} sufijo="años" alCambiar={(v) => cambiar("edad", v)} />
               </Campo>
               <Campo id="hc-deudas" etiqueta="Otros préstamos" resaltado={f("deudas")}>
@@ -213,12 +236,16 @@ export default function Calculadora() {
         </div>
 
         <div className="hc-col">
-          <Resultado datos={datos} r={r} precioObjetivo={precioObjetivo} alCambiarPrecio={setPrecioObjetivo} />
+          <Resultado datos={paraCompra} r={r} precioObjetivo={precioObjetivo} alCambiarPrecio={setPrecioObjetivo} />
+          <aside className="hc-reserva-resumen" aria-label="Ahorro y reserva">
+            <span>Ahorros totales <b>{eur(datos.ahorros)}</b></span><span>Reserva apartada <b>{eur(reserva)}</b></span><span>Para la compra <b>{eur(paraCompra.ahorros)}</b></span>
+          </aside>
+          <Comparaciones actual={actual} comparaciones={comparaciones} alComparar={setComparaciones} alRecuperar={recuperar} />
           <aside className="hc-nudge" aria-label="Estudio gratuito con un broker">
             <p><b>¿Es viable con tu caso real?</b> Un broker lo comprueba gratis con tus datos.</p>
             <a className="hc-nudge-btn" href="#hc-contacto">Que me llame un broker</a>
           </aside>
-          <Contacto datos={datos} precio={r.des.precio} />
+          <Contacto datos={paraCompra} precio={r.des.precio} />
         </div>
       </div>
 

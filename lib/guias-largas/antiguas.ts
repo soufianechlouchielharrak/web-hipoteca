@@ -210,7 +210,7 @@ export const GUIAS_ANTIGUAS: GuiaLarga[] = [
 
   {
     fecha: "2026-10-11",
-    actualizada: "2026-11-14",
+    actualizada: "2026-11-15",
     slug: "hipoteca-mayores-de-45-anos",
     title: "Hipoteca a partir de los 45 o 50 años: plazos, cuotas y estrategias",
     short: "Hipoteca con más edad",
@@ -221,7 +221,7 @@ export const GUIAS_ANTIGUAS: GuiaLarga[] = [
       "La ley no fija una edad máxima para pedir una hipoteca, pero **cada entidad exige terminar de pagarla antes de una edad límite**, que muchas sitúan alrededor de los 70-75 años.",
       "Cuanta más edad tienes al firmar, menos años de plazo te quedan y más sube la cuota para el mismo importe.",
       `En el ejemplo de esta guía (${eur(150000)} al 3 %), con 40 años la cuota puede ser de ${eur(e40.l75.cuota, 2)} y con 60 años, de ${eur(e60.l75.cuota, 2)}: un ${Math.round((e60.l75.cuota / e40.l75.cuota - 1) * 100)} % más.`,
-      "Una entrada mayor, un cotitular más joven, un precio algo menor o un plazo realista son las palancas que más ayudan.",
+      "Una entrada mayor, un precio menor y un plazo realista reducen el préstamo necesario. Un cotitular exige estudiar la capacidad de pago de ambos, sin garantizar más plazo.",
     ],
     secciones: [
       {
@@ -253,7 +253,7 @@ export const GUIAS_ANTIGUAS: GuiaLarga[] = [
         bloques: [
           { ul: [
             "**Aportar más entrada.** Reduce el importe a financiar y, con él, la cuota. Mira [financiar el 80, el 90 o el 100 %](/guias/hipoteca-80-90-100-financiacion).",
-            "**Un cotitular más joven.** Si tu pareja u otra persona más joven entra como cotitular, el plazo posible puede ampliarse. Ambos sois responsables de la deuda: lee [hipoteca en pareja](/guias/hipoteca-en-pareja).",
+            "**Una solicitud conjunta.** La entidad estudia las edades, ingresos presentes y previsibles y responsabilidad de ambos. No presupongas que añadir a alguien más joven amplía automáticamente el plazo. Lee [hipoteca en pareja](/guias/hipoteca-en-pareja).",
             "**Vender para comprar.** Si ya tienes una vivienda, el dinero de la venta puede reducir mucho lo que necesitas financiar. Mira [vender para comprar otra vivienda](/guias/vender-para-comprar-otra-vivienda).",
             "**Una vivienda más económica o con menos gastos.** Ajustarla al plazo disponible reduce el riesgo y la cuota.",
             "**Ingresos estables, historial limpio y poca deuda.** Es lo que más pesa cuando el plazo es corto. Revisa [cómo mejorar tu perfil](/guias/mejorar-perfil-antes-hipoteca) y tu [informe de la CIRBE](/guias/historial-credito-cirbe-asnef-hipoteca).",
@@ -275,7 +275,7 @@ export const GUIAS_ANTIGUAS: GuiaLarga[] = [
     ],
     faq: [
       { p: "¿Hay una edad máxima para pedir una hipoteca?", r: "No existe un límite legal. Cada entidad fija una edad máxima al terminar de pagar según su política de riesgo, y por eso el plazo posible depende de la edad que tengas al firmar." },
-      { p: "¿Pueden darme una hipoteca a 30 años si tengo 55?", r: "Depende de la entidad. Si su edad límite es 75, el plazo máximo sería de 20 años. Algunas entidades pueden ser más flexibles o admitir un cotitular más joven. Consulta varias antes de descartar la compra." },
+      { p: "¿Pueden darme una hipoteca a 30 años si tengo 55?", r: "Depende de la entidad y del expediente. Si el modelo exige terminar a los 75, el plazo sería de 20 años. En una solicitud conjunta deben estudiarse las edades e ingresos de todos: un cotitular más joven no garantiza más plazo." },
       { p: "¿Cuenta mi pensión como ingreso?", r: "Sí, una pensión es un ingreso estable y fácil de acreditar. Si tu plazo se extiende más allá de la jubilación, las entidades suelen calcular con la pensión prevista." },
       { p: "¿Es obligatorio contratar un seguro de vida?", r: "No es obligatorio por ley, pero puede ser una condición para obtener una bonificación del tipo. Compara su coste con el ahorro que te da y recuerda que puedes aportar uno de otra compañía." },
       { p: "¿Compensa alquilar si ya tengo más de 50 años?", r: "Depende de tus números. Compáralo en [comprar o alquilar con números](/guias/comprar-o-alquilar-con-numeros): un horizonte corto y una cuota elevada pueden inclinar la balanza hacia el alquiler." },

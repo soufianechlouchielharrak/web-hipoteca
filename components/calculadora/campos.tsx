@@ -50,8 +50,9 @@ export function Numero({
         aria-describedby={describedBy}
         value={texto ?? mostrar(valor)}
         onFocus={(e) => {
-          setTexto(decimales ? mostrar(valor) : String(Math.round(valor)));
-          requestAnimationFrame(() => e.target.select());
+          // Selecciona sin reescribir el valor: un pegado inmediato no debe concatenarse
+          // con el importe anterior por una actualización pendiente del foco.
+          e.currentTarget.select();
         }}
         onBlur={() => setTexto(null)}
         onChange={(e) => {

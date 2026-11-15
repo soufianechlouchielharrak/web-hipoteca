@@ -1,5 +1,5 @@
 "use client";
-import { type FormEvent, useState } from "react";
+import { type FormEvent, useEffect, useRef, useState } from "react";
 import type { Datos } from "@/lib/hipoteca/calculo";
 import { eur } from "@/lib/hipoteca/calculo";
 import { PROVINCIAS } from "@/lib/hipoteca/datos";
@@ -40,6 +40,16 @@ export function Contacto({ datos, precio }: { datos?: Datos; precio?: number }) 
   const [enviado, setEnviado] = useState(false);
   const [error, setError] = useState("");
   const tieneDatos = datos !== undefined && precio !== undefined;
+  const formulario = useRef<HTMLFormElement>(null);
+  const editados = useRef(new Set<string>());
+  useEffect(() => {
+    if (!datos || precio === undefined || !formulario.current) return;
+    const valores = { provincia: datos.provincia, precioVivienda: precio, vivienda: datos.vivienda, ingresos: datos.ingresos, ahorros: datos.ahorros, contrato: datos.contrato, uso: datos.uso };
+    for (const [name, value] of Object.entries(valores)) {
+      const campo = formulario.current.elements.namedItem(name);
+      if (!editados.current.has(name) && (campo instanceof HTMLInputElement || campo instanceof HTMLSelectElement)) campo.value = String(value);
+    }
+  }, [datos, precio]);
 
   async function enviar(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -127,7 +137,7 @@ export function Contacto({ datos, precio }: { datos?: Datos; precio?: number }) 
             {CONTACTO.whatsapp && <p>Si te viene mejor, también puedes escribirnos por <WhatsAppLink className="wa-link">WhatsApp</WhatsAppLink>.</p>}
           </div>
         ) : (
-          <form className="hc-lead-form" onSubmit={enviar} onInvalidCapture={(e) => {
+          <form ref={formulario} className="hc-lead-form" onChange={e => { const campo = e.target; if (campo instanceof HTMLInputElement || campo instanceof HTMLSelectElement) editados.current.add(campo.name); }} onSubmit={enviar} onInvalidCapture={(e) => {
             // Un campo opcional puede conservar un valor inválido aunque su apartado esté cerrado.
             const apartado = (e.target as HTMLElement).closest("details");
             if (apartado) apartado.open = true;

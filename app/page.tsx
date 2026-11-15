@@ -15,6 +15,7 @@ import { ORG_ID, SITE_NAME, SITE_URL, WEBSITE_ID, jsonLd, pageMetadata } from "@
 import { CONTACTO } from "@/lib/contacto";
 import { BrokerPerfil } from "@/components/editorial/BrokerCard";
 import Interactions from "@/components/Interactions";
+import RecorridosCompra from "@/components/editorial/RecorridosCompra";
 
 export const metadata = pageMetadata("Calculadora de hipoteca gratis: qué casa te puedes permitir", "Calcula gratis tu presupuesto, cuota y gastos con seis datos y sin registro. Y si quieres, un broker hipotecario estudia tu caso sin coste.", "/");
 
@@ -47,6 +48,7 @@ export default function Home() {
         <Portatil>
           <Calculadora />
         </Portatil>
+        <RecorridosCompra compacto />
         <IntroCards />
         <Apps />
         <Search />
