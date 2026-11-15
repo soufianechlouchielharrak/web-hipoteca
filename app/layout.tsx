@@ -8,6 +8,7 @@ import "./calculadora-compacta.css";
 import "./editorial.css";
 import "./guias.css";
 import "./presupuesto.css";
+import "./refinamiento.css";
 import RegistroOrigen from "@/components/RegistroOrigen";
 import ContactoMovil from "@/components/ContactoMovil";
 

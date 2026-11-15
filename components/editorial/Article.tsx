@@ -6,11 +6,12 @@ import AdsenseScripts from "@/components/AdsenseScripts";
 
 type Miga = { name: string; path: string };
 
-export default function Article({ title, intro, path, children, category = "Aprende antes de comprar", crumb, parents = [], schema = [], ads = false }: {
+export default function Article({ title, intro, path, children, hero, category = "Aprende antes de comprar", crumb, parents = [], schema = [], ads = false }: {
   title: string;
   intro: string;
   path: string;
   children: ReactNode;
+  hero?: ReactNode;
   category?: string;
   /** Nombre corto para la ruta de navegación (por defecto, el título). */
   crumb?: string;
@@ -28,12 +29,14 @@ export default function Article({ title, intro, path, children, category = "Apre
   };
   return <>
     <Nav />
-    <main id="contenido" className="editorial-main">
+    <main id="contenido" className={`editorial-main${hero ? " editorial-main-guide" : ""}`}>
       <nav className="breadcrumbs" aria-label="Ruta de navegación">
         {migas.slice(0, -1).map((m) => <span key={m.path}><a href={m.path}>{m.name}</a><span aria-hidden> / </span></span>)}
         <span aria-current="page">{migas[migas.length - 1].name}</span>
       </nav>
-      <header className="editorial-head"><p className="editorial-kicker">{category}</p><h1>{title}</h1><p>{intro}</p></header>
+      <header className={`editorial-head${hero ? " editorial-head-illustrated" : ""}`}>
+        {hero ? <><div className="editorial-heading"><p className="editorial-kicker">{category}</p><h1>{title}</h1><p className="editorial-intro">{intro}</p></div><div className="editorial-illustration">{hero}</div></> : <><p className="editorial-kicker">{category}</p><h1>{title}</h1><p>{intro}</p></>}
+      </header>
       <article className="editorial-body">{children}</article>
     </main>
     <Footer />

@@ -1,0 +1,83 @@
+/* Lectura y acciones: la misma paleta, con menos recorrido y una jerarquía común. */
+.home-hero-direct { position: relative; z-index: 2; max-width: 1020px; margin: auto; padding: 136px 28px 38px; text-align: center; }
+.home-hero-kicker { color: #765320; font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; margin: 0 0 18px; }
+.home-hero-direct h1 { max-width: 19ch; margin: 0 auto 22px; color: #102333; font: 600 clamp(40px, 5.4vw, 70px)/1.08 Notosans, sans-serif; letter-spacing: -.045em; text-wrap: balance; }
+.home-hero-direct h1 span { color: #86602c; }
+.home-hero-intro { max-width: 54ch; margin: 0 auto 26px; color: #4e5b66; font-size: clamp(17px, 1.6vw, 20px); line-height: 1.65; }
+.home-hero-actions { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 12px 24px; }
+.home-hero-primary { display: inline-flex; align-items: center; justify-content: center; gap: 16px; min-height: 52px; padding: 15px 26px; background: #102333; color: #fffefa; border-radius: 30px; font-size: 16px; font-weight: 600; text-decoration: none; white-space: nowrap; transition: background .18s; }
+.home-hero-primary:hover { background: #263d4d; }
+.home-hero-secondary { display: inline-flex; align-items: center; min-height: 48px; color: #765320; font-size: 15px; text-underline-offset: 5px; }
+.home-hero-benefits { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 22px; list-style: none; padding: 0; margin: 20px 0 0; color: #52606b; font-size: 13px; }
+.home-hero-benefits li { margin: 0; }
+.home-hero-benefits li::before { content: "✓"; color: #765320; margin-right: 7px; }
+.home-hero-contact { display: inline-flex; align-items: center; gap: 12px; margin-top: 24px; color: #52606b; font-size: 13px; line-height: 1.65; text-align: left; text-decoration: none; }
+.home-hero-contact img { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; }
+.home-hero-contact b { display: block; color: #102333; font-weight: 600; }
+.home-hero-contact:hover b { text-decoration: underline; text-underline-offset: 4px; }
+
+.editorial-head-illustrated { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); align-items: center; gap: 36px; max-width: none; margin-bottom: 32px; }
+.editorial-head-illustrated h1 { font-size: clamp(32px, 3.7vw, 48px); line-height: 1.16; margin: 14px 0 18px; text-wrap: balance; }
+.editorial-intro { color: #4e5b66; font-size: 17px; line-height: 1.7; margin: 0; }
+.editorial-illustration { min-width: 0; }
+.editorial-illustration .guia-portada { margin: 0; }
+.editorial-illustration .guia-portada img { width: 100%; max-height: 310px; object-fit: contain; border-radius: 16px; }
+.editorial-illustration .guia-portada figcaption { color: #52606b; line-height: 1.6; font-size: 12px; }
+.editorial-main-guide .editorial-body { margin-right: auto; margin-left: auto; }
+.editorial-main-guide .breadcrumbs { margin-bottom: 26px; }
+.editorial-main-guide .editorial-meta { line-height: 1.7; }
+.editorial-main-guide .guia-resumen { border: 1px solid #e0d7c6; box-shadow: none; background: #f2ede3; }
+.editorial-main-guide .editorial-toc { background: transparent; border: 1px solid #e0d7c6; }
+.editorial-main-guide .editorial-toc a { text-decoration-thickness: 1px; }
+
+.hc { --hc-muted: #52606b; }
+.hc-card { box-shadow: 0 4px 18px -14px #10233340; }
+.hc-metrics { gap: 12px; }
+.hc-metrics > div { border: 0; background: #f3f1eb; border-radius: 12px; min-width: 0; }
+.hc-metrics .hc-big { font-size: clamp(23px, 2.4cqi, 29px); line-height: 1.3; font-variant-numeric: tabular-nums; }
+.hc-metrics .hc-k { color: #41515e; }
+.hc-metrics > .hc-effort { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr auto; gap: 7px 16px; align-items: center; background: transparent; padding: 8px 0 0; border: 0; border-radius: 0; box-shadow: none; }
+.hc-effort .hc-k, .hc-effort .hc-big { margin: 0; }
+.hc-effort .hc-big { font-size: 19px; }
+.hc-effort .hc-gauge { grid-column: 1 / -1; width: 100%; margin: 0; }
+.hc-effort .hc-muted { grid-column: 1 / -1; margin: 0; }
+.hc-price-n, .hc-break span, .tool-table td { font-variant-numeric: tabular-nums; }
+.hc-target { border: 1px solid #e4ded2; background: #faf8f3; }
+.hc-res .hc-rates { margin-top: 20px; }
+.hc-res .hc-options summary { line-height: 1.6; }
+.guide-link, .recorrido { transition: border-color .18s, box-shadow .18s; }
+.guide-link:hover, .guide-link:focus-visible { border-color: #a67b3c; }
+.guide-link-img { border-radius: 14px; background: #f3eee3; object-fit: contain; }
+.guia-chart { border-radius: 14px; }
+.editorial-body .tool-chart, .editorial-body .guia-chart { color: #102333; }
+.site-nav a:not(.site-calculate):hover, .site-footer a:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+@media (max-width: 767px) {
+ .home-hero-direct { padding: 108px 22px 26px; }
+ .home-hero-direct h1 { font-size: clamp(36px, 8.8vw, 52px); margin-bottom: 18px; }
+ .home-hero-kicker { font-size: 11px; line-height: 1.6; letter-spacing: .065em; }
+ .home-hero-intro { font-size: 17px; margin-bottom: 22px; }
+ .home-hero-actions { flex-direction: column; gap: 4px; }
+ .home-hero-primary { width: min(100%, 340px); font-size: 15px; }
+ .home-hero-benefits { gap: 7px 14px; font-size: 12px; margin-top: 12px; }
+ .home-hero-contact { margin-top: 18px; }
+ .lx-track, .lx-track.is-quieto { height: auto !important; }
+ .lx-stage, .lx-over { display: none; }
+ .lx-screen { position: relative; margin-top: 0; transform: none !important; clip-path: none !important; pointer-events: auto !important; }
+ .lx-screen .hc { padding-top: 28px; }
+ .editorial-head-illustrated { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+ .editorial-head-illustrated h1 { font-size: clamp(30px, 7.2vw, 40px); }
+ .editorial-illustration { width: 100%; max-width: 440px; margin: auto; }
+ .editorial-illustration .guia-portada img { height: 200px; max-height: none; aspect-ratio: auto; }
+ .editorial-intro { font-size: 16px; }
+ .hc-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+ .hc-metrics > div { padding: 13px 11px; }
+ .hc-metrics .hc-k { font-size: 12px; line-height: 1.55; }
+ .hc-metrics .hc-big { font-size: 23px; }
+ .hc-metrics .hc-effort .hc-big { font-size: 18px; }
+}
+
+@media print {
+ .editorial-head-illustrated { display: block; }
+ .editorial-illustration { max-width: 300px; }
+}

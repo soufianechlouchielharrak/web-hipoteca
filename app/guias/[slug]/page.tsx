@@ -38,8 +38,7 @@ export default async function Page({ params }: Props) {
     author: org, publisher: org, isPartOf: { "@type": "WebSite", "@id": WEBSITE_ID, name: SITE_NAME, url: SITE_URL },
   };
   const seguir = relacionadas(g.slug);
-  return <Article title={g.title} intro={g.description} path={`/guias/${g.slug}`} category={categoria?.titulo ?? "Aprende antes de comprar"} crumb={g.title.split(":")[0]} parents={[{ name: "Guías", path: "/guias" }]} schema={[articulo]} ads>
-    <GuiaHero slug={g.slug} icono={g.icono} />
+  return <Article title={g.title} intro={g.description} path={`/guias/${g.slug}`} category={categoria?.titulo ?? "Aprende antes de comprar"} crumb={g.title.split(":")[0]} parents={[{ name: "Guías", path: "/guias" }]} schema={[articulo]} hero={<GuiaHero slug={g.slug} icono={g.icono} />} ads>
     <p className="editorial-meta">Contenido del proyecto TuHipotecaFácil.es · Publicado el {fechaLarga(g.fecha)} · {actualizado !== g.fecha ? `Actualizado el ${fechaLarga(actualizado)} · ` : ""} {minutosLectura(g)} min de lectura · Uso educativo</p>
     {g.resumen.length > 0 && <aside className="guia-resumen" aria-label="Ideas clave de la guía"><h2>Lo esencial en un minuto</h2><ul>{g.resumen.map((r, i) => <li key={i}><Texto>{r}</Texto></li>)}</ul></aside>}
     <nav aria-label="En esta guía" className="editorial-toc">{g.secciones.map((s,i)=><a key={s.title} href={`#apartado-${i}`}>{s.title}</a>)}{g.faq.length > 0 && <a href="#preguntas">Preguntas frecuentes</a>}</nav>

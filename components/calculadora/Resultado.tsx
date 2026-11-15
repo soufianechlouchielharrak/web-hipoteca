@@ -99,6 +99,11 @@ export function Resultado({
           {des.tramos.length > 1 && <p className="hc-muted">Después ≈ {eur(des.cuotaMax)}/mes con el euríbor simulado</p>}
         </div>
         <div>
+          <p className="hc-k">Entrada y gastos</p>
+          <p className="hc-big">{eur(Math.max(0, aportado))}</p>
+          <p className="hc-muted">Ahorro necesario para esta compra</p>
+        </div>
+        <div className="hc-effort">
           <p className="hc-k">Hipoteca y otras cuotas</p>
           <p className="hc-big">{Number.isFinite(des.esfuerzo) ? pct(des.esfuerzo * 100, 0) : "—"}</p>
           <div className="hc-gauge" aria-hidden>

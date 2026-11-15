@@ -1,5 +1,4 @@
 import Nav from "@/components/sections/Nav";
-import HeroGrid from "@/components/sections/HeroGrid";
 import Hero from "@/components/sections/Hero";
 import Portatil from "@/components/sections/Portatil";
 import Calculadora from "@/components/calculadora/Calculadora";
@@ -43,7 +42,6 @@ export default function Home() {
     <>
       <Nav />
       <main id="contenido" className="page-wrapper">
-        <HeroGrid />
         <Hero />
         <Portatil>
           <Calculadora />

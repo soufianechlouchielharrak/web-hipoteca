@@ -22,6 +22,8 @@ export default function Portatil({ children }: { children: ReactNode }) {
     const H = hueco.current!;
     const P = pantalla.current!;
     const reducir = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const movil = window.matchMedia("(max-width: 767px)");
+    const quieto = () => reducir.matches || movil.matches;
     let r0 = { x: 0, y: 0, w: 1, h: 1 };
     let b0 = 0;
     let recorrido = 0;
@@ -37,13 +39,13 @@ export default function Portatil({ children }: { children: ReactNode }) {
       b0 = r.width * 0.03; // grosor del marco: el mismo 3 % que --b en el CSS
       ancho = S.clientWidth;
       alto = S.clientHeight;
-      recorrido = alto * (window.innerWidth <= 767 ? 1.4 : 1.6);
+      recorrido = alto * 0.75;
       T.style.height = `${recorrido + P.offsetHeight}px`;
     };
 
     const pintar = () => {
       raf = 0;
-      if (reducir.matches) return;
+      if (quieto()) return;
       const tr = T.getBoundingClientRect();
       // 1 px de margen: el scroll puede quedarse en una fracción por debajo del final.
       const p = recorrido > 0 && -tr.top < recorrido - 1 ? entre(-tr.top, 0, recorrido) : 1;
@@ -91,15 +93,15 @@ export default function Portatil({ children }: { children: ReactNode }) {
       if (!raf) raf = requestAnimationFrame(pintar);
     };
     const recalcular = () => {
-      if (reducir.matches) return;
+      if (quieto()) return;
       medir();
       abierta = false;
       pintar();
     };
     const aplicarMovimiento = () => {
-      T.classList.toggle("is-quieto", reducir.matches);
-      P.classList.toggle("is-quieto", reducir.matches);
-      if (reducir.matches) {
+      T.classList.toggle("is-quieto", quieto());
+      P.classList.toggle("is-quieto", quieto());
+      if (quieto()) {
         P.style.transform = "";
         P.style.clipPath = "";
         T.style.height = "auto";
@@ -113,12 +115,12 @@ export default function Portatil({ children }: { children: ReactNode }) {
     };
     const alClicar = () => irAlFinal(true);
     const alEnfocar = () => {
-      if (!abierta && !reducir.matches) irAlFinal(false);
+      if (!abierta && !quieto()) irAlFinal(false);
     };
     const alNavegar = (event: MouseEvent) => {
       const link = (event.target as Element).closest<HTMLAnchorElement>('a[href^="#"]');
       const hash = link?.getAttribute("href");
-      if (!hash || hash === "#" || reducir.matches || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      if (!hash || hash === "#" || quieto() || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
       const target = document.getElementById(hash.slice(1));
       if (!target || !P.contains(target)) return;
       event.preventDefault();
@@ -134,7 +136,7 @@ export default function Portatil({ children }: { children: ReactNode }) {
     // antes de colocar el destino; su posición transformada no es el destino real.
     let activo = true;
     const abrirDestino = () => {
-      if (!activo || reducir.matches || !window.location.hash) return;
+      if (!activo || quieto() || !window.location.hash) return;
       const target = document.getElementById(window.location.hash.slice(1));
       if (!target || !P.contains(target)) return;
       const scale = P.getBoundingClientRect().width / P.offsetWidth;
@@ -149,6 +151,7 @@ export default function Portatil({ children }: { children: ReactNode }) {
     window.addEventListener("scroll", pedir, { passive: true });
     window.addEventListener("resize", recalcular);
     reducir.addEventListener("change", aplicarMovimiento);
+    movil.addEventListener("change", aplicarMovimiento);
     boton?.addEventListener("click", alClicar);
     P.addEventListener("focusin", alEnfocar);
     document.addEventListener("click", alNavegar);
@@ -160,6 +163,7 @@ export default function Portatil({ children }: { children: ReactNode }) {
       window.removeEventListener("scroll", pedir);
       window.removeEventListener("resize", recalcular);
       reducir.removeEventListener("change", aplicarMovimiento);
+      movil.removeEventListener("change", aplicarMovimiento);
       boton?.removeEventListener("click", alClicar);
       P.removeEventListener("focusin", alEnfocar);
       document.removeEventListener("click", alNavegar);
