@@ -78,7 +78,7 @@ for (const provincia of ["Asturias", "Valencia", "Madrid", "Illes Balears"]) {
 const fiscalGuia = GUIAS_TODAS.find(g => g.slug === "impuestos-compra-vivienda-itp-iva-ajd");
 assert.equal(fiscalGuia.actualizada, REVISION_FISCAL);
 assert.equal(GUIAS_TODAS.length, 47);
-assert.equal(GUIAS_TODAS.filter(g => g.larga).length, 42);
+assert.equal(GUIAS_TODAS.filter(g => g.larga).length, 47);
 const evidencia = path.join(require("node:os").tmpdir(), "thf-fiscal-20261115");
 fs.mkdirSync(evidencia, { recursive: true });
 fs.writeFileSync(path.join(evidencia, "fuentes.json"), JSON.stringify([...new Map(Object.values(FISCALIDAD).flatMap(f => f.fuentes).map(f => [f.url, f])).values()], null, 2));
