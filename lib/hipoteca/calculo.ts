@@ -1,6 +1,7 @@
 // Cálculo de la hipoteca: funciones puras que usan tanto la interfaz como las rutas de IA.
 // La IA nunca calcula cifras: recibe las que salen de aquí y las explica.
 import { CCAA, CRITERIOS, EURIBOR, GASTOS, TIPOS, provincia } from "./datos";
+import { tributosVivienda } from "./fiscalidad";
 
 export type Contrato = "indefinido" | "funcionario" | "temporal" | "autonomo";
 export type Uso = "habitual" | "segunda";
@@ -109,13 +110,10 @@ export function esfuerzoMax(d: Datos) {
 }
 
 /** Impuesto de la compra en tanto por uno (ITP, o IVA + AJD en obra nueva). */
-export function impuestoCompra(d: Datos): { pct: number; nombre: string } {
-  const c = ccaaDe(d);
-  if (d.vivienda === "nueva") {
-    const iva = d.provincia === "Ceuta" || d.provincia === "Melilla" ? "IPSI" : c.nombre === "Canarias" ? "IGIC" : "IVA";
-    return { pct: (c.ivaNueva + c.ajd) / 100, nombre: `${iva} ${pct(c.ivaNueva)} + AJD ${pct(c.ajd)}` };
-  }
-  return { pct: c.itp / 100, nombre: `ITP ${pct(c.itp)}` };
+export function impuestoCompra(d: Datos, precio: number): { pct: number; nombre: string; importe: number } {
+  const r = tributosVivienda({ precio, ccaa: provincia(d.provincia).ccaa, vivienda: d.vivienda });
+  const importe = r.impuesto + r.ajd;
+  return { pct: r.tipo / 100, nombre: `${r.etiqueta} · tipo efectivo ${pct(r.tipo, 2)}`, importe };
 }
 
 /** Gastos de compraventa sin impuestos, separados en parte proporcional y fija. */
@@ -182,12 +180,11 @@ export interface Maximo {
 export function precioMaximo(d: Datos, a: Ajustes = {}): Maximo {
   const plazo = plazoEfectivo(d);
   if (plazo < CRITERIOS.plazoMin) return { precio: 0, porAhorros: 0, porIngresos: 0, limitadoPor: "plazo", prestamoMax: 0 };
-  const t = a.impuesto ?? impuestoCompra(d).pct;
   const ltv = a.ltv ?? ltvMax(d);
   const coefMax = Math.max(...tramos(d, plazo).map((x) => x.coef));
   const cuotaDisponible = Math.max(0, esfuerzoMax(d) * d.ingresos - d.deudas);
   const prestamoMax = cuotaDisponible / coefMax;
-  const necesita = (p: number) => p * (1 + t) + gastosCompra(p) - d.ahorros;
+  const necesita = (p: number) => p + (a.impuesto !== undefined ? p * a.impuesto : impuestoCompra(d, p).importe) + gastosCompra(p) - d.ahorros;
   const buscar = (ok: (p: number) => boolean) => {
     if (!ok(0)) return 0;
     let lo = 0;
@@ -244,9 +241,9 @@ export interface Desglose {
 }
 
 export function desglose(d: Datos, precio: number): Desglose {
-  const imp = impuestoCompra(d);
+  const imp = impuestoCompra(d, precio);
   const plazo = plazoEfectivo(d);
-  const impuesto = precio * imp.pct;
+  const impuesto = imp.importe;
   const gd = gastosPartes(precio);
   const gastos = gd.notaria + gd.registro + gd.gestoria + gd.tasacion;
   const total = precio + impuesto + gastos;

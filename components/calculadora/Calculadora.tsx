@@ -223,7 +223,7 @@ export default function Calculadora() {
       </div>
 
       <p className="hc-legal" id="hc-legal">
-        Estimación orientativa, no una oferta ni una aprobación. Tipos de interés, impuestos y precios por m² son hipótesis de cálculo; comprueba los datos de tu operación. <a href="/metodologia">Ver metodología, fuentes y límites</a>.
+        Estimación orientativa, no una oferta ni una aprobación. Los impuestos usan la tarifa estándar con base igual al precio, sin beneficios personales. Si tu valor fiscal es superior o tienes un tipo confirmado, compruébalo en la <a href="/herramientas/impuestos-compra-vivienda">herramienta de impuestos</a>. Los tipos de interés y precios por m² son hipótesis. <a href="/metodologia">Ver metodología, fuentes y límites</a>.
       </p>
     </div>
     </section>

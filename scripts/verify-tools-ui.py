@@ -30,11 +30,13 @@ with sync_playwright() as p:
         assert all('noindex' not in c.lower() for c in page.locator('meta[name="robots"]').evaluate_all('(els)=>els.map(e=>e.content)'))
         assert '?' not in page.locator('h1').inner_text() or ruta.endswith('compensa')
         schemas = page.locator('script[type="application/ld+json"]').all_text_contents()
-        assert any('2026-11-14' in s for s in schemas), ruta
+        fecha = '2026-11-15' if ruta.endswith('/impuestos-compra-vivienda') else '2026-11-14'
+        assert any(fecha in s for s in schemas), ruta
         if '/herramientas/' in ruta:
             expect(page.locator('.tools-text table')).to_have_count(1)
             assert page.locator('.tools-text table caption').inner_text()
-            expect(page.get_by_text('Contenido y ejemplos revisados el 14', exact=False)).to_be_visible()
+            dia = '15' if ruta.endswith('/impuestos-compra-vivienda') else '14'
+            expect(page.get_by_text('Contenido y ejemplos revisados el ' + dia, exact=False)).to_be_visible()
         else:
             assert page.locator('.editorial-body').inner_text().count(' ') > 900
         for width in [320, 390, 768, 1280]:

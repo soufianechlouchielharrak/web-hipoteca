@@ -156,7 +156,7 @@ export function contexto(d: Datos, precioObjetivo: number | null) {
   l.push("HIPÓTESIS DEL SIMULADOR (no son datos de mercado actualizados)");
   l.push(`- Euríbor 12 meses: ${pct(EURIBOR)} (hipótesis de cálculo, no cotización verificada).`);
   l.push(`- Tipos de referencia: fija ${pct(TIPOS.fijo)} TIN; variable euríbor + ${pct(TIPOS.diferencialVariable)}; mixta ${pct(TIPOS.mixtoInicial)} los ${TIPOS.aniosFijosMixta} primeros años y luego euríbor + ${pct(TIPOS.diferencialMixta)}.`);
-  l.push(`- ITP en ${r.ccaa.nombre}: general ${pct(r.ccaa.itp)} (tipo de referencia; los tipos reducidos dependen de requisitos que fija cada comunidad y no están calculados).`);
+  l.push(`- Fiscalidad en ${r.ccaa.nombre}: ${x.impuestoNombre}. Se aplican las tarifas del escenario estándar al precio; no se verifica el valor fiscal ni el derecho a tipos reducidos personales.`);
   l.push("- Aval ICO para jóvenes (hasta 35 años) y familias con menores: el Estado avala hasta el 20 % del préstamo, con límites de ingresos y de precio por comunidad.");
   return l.join("\n");
 }

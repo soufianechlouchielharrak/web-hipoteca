@@ -1,6 +1,7 @@
 "use client";
 import { useId, useMemo, useState, type ReactNode } from "react";
 import { CCAA, EURIBOR, TIPOS, type Ccaa } from "@/lib/hipoteca/datos";
+import { FISCALIDAD } from "@/lib/hipoteca/fiscalidad";
 import { eur, num, pct } from "@/lib/hipoteca/calculo";
 import {
   COMISIONES, amortizacionAnticipada, compararTipos, cuadro, cuadroAnual, cuotaMensual, impuestosCompra, sumaIntereses, type TipoVivienda,
@@ -41,32 +42,54 @@ export function CalculadoraImpuestos() {
   const [ccaa, setCcaa] = useState<Ccaa>("madrid");
   const [vivienda, setVivienda] = useState<TipoVivienda>("usada");
   const [confirmado, setConfirmado] = useState("");
+  const [valorFiscal, setValorFiscal] = useState("");
+  const [indirecto, setIndirecto] = useState("");
+  const [ajd, setAjd] = useState("");
   const p = aNumero(precio);
-  const tipoConfirmado = vivienda === "usada" && confirmado.trim() !== "" ? aNumero(confirmado) : undefined;
-  const r = impuestosCompra({ precio: p, ccaa, vivienda, tipoConfirmado });
+  const opcional = (t: string) => t.trim() === "" ? undefined : Number(t.replace(",", "."));
+  const tipoConfirmado = vivienda === "usada" ? opcional(confirmado) : undefined;
+  const tipoIndirectoConfirmado = vivienda === "nueva" ? opcional(indirecto) : undefined;
+  const tipoAjdConfirmado = vivienda === "nueva" ? opcional(ajd) : undefined;
+  const valor = vivienda === "usada" ? opcional(valorFiscal) : undefined;
+  const invalido = !Number.isFinite(Number(precio)) || p <= 0 || [tipoConfirmado, tipoIndirectoConfirmado, tipoAjdConfirmado].some(t => t !== undefined && (!Number.isFinite(t) || t < 0 || t > 25)) || (valor !== undefined && (!Number.isFinite(valor) || valor < 0));
+  const r = impuestosCompra({ precio: Math.max(0, p), ccaa, vivienda, tipoConfirmado, valorFiscal: valor, tipoIndirectoConfirmado, tipoAjdConfirmado });
+  const referencia = FISCALIDAD[ccaa];
+  const limpiarTipos = () => { setConfirmado(""); setIndirecto(""); setAjd(""); setValorFiscal(""); };
   const filas = useMemo(
-    () => (Object.keys(CCAA) as Ccaa[]).map((c) => ({ c, ...impuestosCompra({ precio: p, ccaa: c, vivienda }) })).sort((a, b) => a.total - b.total),
+    () => p > 0 ? (Object.keys(CCAA) as Ccaa[]).map((c) => ({ c, ...impuestosCompra({ precio: p, ccaa: c, vivienda }) })).sort((a, b) => a.total - b.total) : [],
     [p, vivienda],
   );
   const entrada = p * 0.2;
   return <section className="tool" aria-label="Calculadora de impuestos y gastos de la compra">
     <div className="tool-form">
-      <Campo etiqueta="Precio de la vivienda" valor={precio} onChange={setPrecio} sufijo="€" paso="1000" />
-      <Selector etiqueta="Comunidad autónoma" valor={ccaa} onChange={(v) => setCcaa(v as Ccaa)}>{(Object.keys(CCAA) as Ccaa[]).map((c) => <option key={c} value={c}>{CCAA[c].nombre}</option>)}</Selector>
-      <Selector etiqueta="Tipo de vivienda" valor={vivienda} onChange={(v) => setVivienda(v as TipoVivienda)}><option value="usada">Segunda mano (ITP)</option><option value="nueva">Obra nueva (IVA + AJD)</option></Selector>
-      {vivienda === "usada" && <Campo etiqueta="Tipo de ITP confirmado para tu caso (opcional)" valor={confirmado} onChange={setConfirmado} sufijo="%" paso="0.25" ayuda="Si tu comunidad aplica un tipo reducido (jóvenes, familia numerosa u otro), pregúntalo en su administración tributaria e introdúcelo aquí. La web no verifica requisitos ni usa tipos reducidos por su cuenta." />}
+      <Campo etiqueta="Precio de la vivienda, sin impuestos" valor={precio} onChange={setPrecio} sufijo="€" paso="1000" />
+      <Selector etiqueta="Comunidad autónoma" valor={ccaa} onChange={(v) => { setCcaa(v as Ccaa); limpiarTipos(); }}>{(Object.keys(CCAA) as Ccaa[]).map((c) => <option key={c} value={c}>{CCAA[c].nombre}</option>)}</Selector>
+      <Selector etiqueta="Tipo de vivienda" valor={vivienda} onChange={(v) => { setVivienda(v as TipoVivienda); limpiarTipos(); }}><option value="usada">Segunda mano (ITP)</option><option value="nueva">Primera entrega (IVA, IGIC o IPSI + AJD)</option></Selector>
+      {vivienda === "usada" && <Campo etiqueta="Valor fiscal para ITP (opcional)" valor={valorFiscal} onChange={setValorFiscal} sufijo="€" paso="1000" ayuda="Introduce el valor de referencia o el valor fiscal que corresponda y hayas comprobado. Usamos el mayor entre ese valor y el precio. No es la tasación bancaria." />}
     </div>
+    <details className="tool-tax-custom"><summary>Aplicar tipos que he confirmado para mi caso</summary><p>No se verifica tu derecho a beneficios. Si te han confirmado una tarifa por tramos especial, introduce su tipo efectivo para la base de esta operación. Los tipos se borran al cambiar de territorio o de clase de compra.</p><div className="tool-form">
+      {vivienda === "usada" ? <Campo etiqueta="Tipo de ITP confirmado para tu caso (opcional)" valor={confirmado} onChange={setConfirmado} sufijo="%" paso="0.01" ayuda="Entre 0 y 25 %. Sustituye la tarifa general completa, no solo su primer tramo." /> : <>
+        <Campo etiqueta="Tipo de IVA, IGIC o IPSI confirmado (opcional)" valor={indirecto} onChange={setIndirecto} sufijo="%" paso="0.01" />
+        <Campo etiqueta="Tipo efectivo de AJD confirmado (opcional)" valor={ajd} onChange={setAjd} sufijo="%" paso="0.01" />
+      </>}
+    </div></details>
+    <p className="tool-note">Compra del 100 % de una vivienda libre por persona física, sin beneficios personales. Revisión fiscal: 15 de noviembre de 2026. {referencia.nota}</p>
+    {invalido ? <p role="alert">Introduce un precio mayor que cero, un valor fiscal válido y tipos entre el 0 % y el 25 %.</p> : <>
+    <p>{vivienda === "usada" ? `Base de ITP simulada: ${eur(r.base)}. ${valor === undefined ? "Al no indicar valor fiscal, se supone que coincide con el precio." : "Se utiliza el mayor entre el precio y el valor fiscal indicado."}` : "El impuesto indirecto y el AJD se estiman sobre el precio sin impuestos. Una base fiscal de AJD superior requiere revisar el cálculo con la administración."}</p>
     <div className="tool-kpis" aria-live="polite">
-      <Kpi destacado titulo={`${r.etiqueta} (${pct(r.tipo)})`} valor={eur(r.impuesto + r.ajd)} nota={vivienda === "nueva" ? `IVA ${eur(r.impuesto)} + AJD ${eur(r.ajd)}` : undefined} />
+      <Kpi destacado titulo={`${r.etiqueta} · tipo efectivo ${pct(r.tipo, 2)}`} valor={eur(r.impuesto + r.ajd, 2)} nota={vivienda === "nueva" ? `${r.nombreIndirecto} ${eur(r.impuesto, 2)} + AJD ${eur(r.ajd, 2)}` : undefined} />
       <Kpi titulo="Notaría, registro, gestoría y tasación" valor={eur(r.otrosGastos)} nota="Estimación" />
       <Kpi titulo="Total de gastos de compra" valor={eur(r.total)} nota={`${pct(r.porcentaje, 1)} del precio`} />
       <Kpi titulo="Ahorro necesario con entrada del 20 %" valor={eur(entrada + r.total)} nota={`Entrada ${eur(entrada)} + gastos`} />
     </div>
-    <h2>En qué comunidad pagarías menos con {eur(p)}</h2>
+    {r.tramos.length > 1 && <div className="tool-table-wrap" role="region" aria-label="Desglose del ITP por tramos" tabIndex={0}><table className="tool-table"><caption>Cómo se suma el ITP por tramos</caption><thead><tr><th scope="col">Parte de la base</th><th scope="col">Tipo marginal</th><th scope="col">Cuota</th></tr></thead><tbody>{r.tramos.map(t => <tr key={t.desde}><th scope="row">De {eur(t.desde)} a {eur(t.hasta)}</th><td>{pct(t.tipo, 2)}</td><td>{eur(t.cuota, 2)}</td></tr>)}</tbody></table></div>}
+    </>}
+    <p className="tool-note">Fuentes de {CCAA[ccaa].nombre}: {referencia.fuentes.map((f, i) => <span key={f.url}>{i > 0 && " · "}<a href={f.url} rel="noopener">{f.label}</a></span>)}</p>
+    <h2>Comparación territorial para un precio de {eur(Math.max(0, p))}</h2>
     <div className="tool-table-wrap"><table className="tool-table"><caption>Gastos de compra estimados por comunidad, de menor a mayor</caption>
-      <thead><tr><th scope="col">Comunidad</th><th scope="col">Tipo aplicado</th><th scope="col">Impuesto</th><th scope="col">Total con gastos</th></tr></thead>
-      <tbody>{filas.map((f) => <tr key={f.c} className={f.c === ccaa ? "is-sel" : undefined}><th scope="row">{CCAA[f.c].nombre}</th><td>{pct(f.tipo)}</td><td>{eur(f.impuesto + f.ajd)}</td><td>{eur(f.total)}</td></tr>)}</tbody></table></div>
-    <p className="tool-note">Tipos generales de referencia; la tabla comparativa no aplica tu tipo confirmado. No incluyen tramos por importe, bonificaciones por municipio, familia numerosa, discapacidad ni otras circunstancias. La hipoteca no suma impuestos al comprador: desde la Ley 5/2019 el AJD del préstamo lo paga el banco.</p>
+      <thead><tr><th scope="col">Territorio y fuente</th><th scope="col">Tipo efectivo</th><th scope="col">Impuestos</th><th scope="col">Total con gastos</th></tr></thead>
+      <tbody>{filas.map((f) => <tr key={f.c} className={f.c === ccaa ? "is-sel" : undefined}><th scope="row"><a href={FISCALIDAD[f.c].fuentes[0].url}>{CCAA[f.c].nombre}</a></th><td>{pct(f.tipo, 2)}</td><td>{eur(f.impuesto + f.ajd)}</td><td>{eur(f.total)}</td></tr>)}</tbody></table></div>
+    <p className="tool-note">La comparación supone base igual al precio y aplica las tarifas estándar, incluidos los tramos generales. No aplica tus valores o tipos confirmados ni beneficios personales. El inmueble tributa donde corresponde por su situación: no puedes elegir otra comunidad para esa vivienda. Las cifras no reproducen los redondeos oficiales del tipo medio ni sustituyen una autoliquidación. El AJD del préstamo hipotecario corresponde al prestamista; aquí se calcula el de la escritura de compra.</p>
   </section>;
 }
 

@@ -1,7 +1,8 @@
 // Cálculos de las herramientas independientes (impuestos, amortización anticipada, comparador y cuadro
 // de amortización). Funciones puras: se usan tanto en el navegador como en las tablas de las guías,
 // de modo que los ejemplos publicados salen del mismo código que las calculadoras.
-import { CCAA, type Ccaa } from "@/lib/hipoteca/datos";
+import { type Ccaa } from "@/lib/hipoteca/datos";
+import { tributosVivienda } from "@/lib/hipoteca/fiscalidad";
 import { gastosCompra } from "@/lib/hipoteca/calculo";
 
 /** Fecha de la última revisión de los datos de referencia de las herramientas. */
@@ -82,6 +83,9 @@ export interface EntradaImpuestos {
   vivienda: TipoVivienda;
   /** Tipo de ITP (%) confirmado por el usuario en su administración tributaria para su caso (solo vivienda usada). */
   tipoConfirmado?: number;
+  valorFiscal?: number;
+  tipoIndirectoConfirmado?: number;
+  tipoAjdConfirmado?: number;
 }
 
 export interface ResultadoImpuestos {
@@ -95,23 +99,16 @@ export interface ResultadoImpuestos {
   total: number;
   /** Total como porcentaje del precio. */
   porcentaje: number;
+  base: number;
+  nombreIndirecto: string;
+  tramos: ReturnType<typeof tributosVivienda>["tramos"];
 }
 
 export function impuestosCompra(e: EntradaImpuestos): ResultadoImpuestos {
-  const c = CCAA[e.ccaa];
+  const fiscal = tributosVivienda(e);
   const otrosGastos = gastosCompra(e.precio);
-  if (e.vivienda === "nueva") {
-    const nombre = e.ccaa === "canarias" ? "IGIC" : e.ccaa === "ceuta" || e.ccaa === "melilla" ? "IPSI" : "IVA";
-    const impuesto = (e.precio * c.ivaNueva) / 100;
-    const ajd = (e.precio * c.ajd) / 100;
-    const total = impuesto + ajd + otrosGastos;
-    return { impuesto, ajd, etiqueta: `${nombre} + AJD`, tipo: c.ivaNueva + c.ajd, otrosGastos, total, porcentaje: e.precio > 0 ? (total / e.precio) * 100 : 0 };
-  }
-  const confirmado = e.tipoConfirmado !== undefined && Number.isFinite(e.tipoConfirmado) && e.tipoConfirmado >= 0 && e.tipoConfirmado <= 25;
-  const tipo = confirmado ? (e.tipoConfirmado as number) : c.itp;
-  const impuesto = (e.precio * tipo) / 100;
-  const total = impuesto + otrosGastos;
-  return { impuesto, ajd: 0, etiqueta: confirmado ? "ITP con tipo confirmado" : "ITP", tipo, otrosGastos, total, porcentaje: e.precio > 0 ? (total / e.precio) * 100 : 0 };
+  const total = fiscal.impuesto + fiscal.ajd + otrosGastos;
+  return { ...fiscal, otrosGastos, total, porcentaje: e.precio > 0 ? total / e.precio * 100 : 0 };
 }
 
 // ---------------------------------------------------------------------------------------------

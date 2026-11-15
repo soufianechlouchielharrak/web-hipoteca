@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { amortizacionAnticipada, compararTipos, compraVsAlquiler, cuadro, cuotaMensual, impuestosCompra, sumaIntereses } from "@/lib/herramientas";
 import { eur, pct } from "@/lib/hipoteca/calculo";
 import { CCAA, EURIBOR, TIPOS, type Ccaa } from "@/lib/hipoteca/datos";
+import { FISCALIDAD } from "@/lib/hipoteca/fiscalidad";
 
 const Tabla = ({ titulo, cabeceras, filas, nota }: { titulo: string; cabeceras: string[]; filas: ReactNode[][]; nota: string }) =>
   <div className="editorial-extra">
@@ -17,10 +18,10 @@ export default function GuiaExtra({ slug }: { slug: string }) {
     case "impuestos-compra-vivienda-itp-iva-ajd": {
       const ids = Object.keys(CCAA) as Ccaa[];
       return <><h2>Tipos de referencia por comunidad autónoma</h2>
-        <p>Esta tabla resume los tipos generales que usa la calculadora, y lo que supondría el ITP en una vivienda de segunda mano de {eur(200000)}. Son referencias, no tarifas oficiales: revisa el tipo vigente en tu comunidad.</p>
+        <p>Esta tabla resume las tarifas del escenario estándar y el ITP estimado en una vivienda de segunda mano de {eur(200000)}, con base igual al precio. Consulta las fuentes y límites en la calculadora de impuestos.</p>
         <Tabla titulo="ITP general de segunda mano, AJD e IVA de obra nueva" cabeceras={["Comunidad", "ITP general", "AJD", "IVA o equivalente", "ITP sobre 200.000 €"]}
-          filas={ids.map((c) => [CCAA[c].nombre, pct(CCAA[c].itp), pct(CCAA[c].ajd), pct(CCAA[c].ivaNueva), eur(impuestosCompra({ precio: 200000, ccaa: c, vivienda: "usada" }).impuesto)])}
-          nota="Tipos generales. No se recogen los tramos por importe, los tipos reducidos (jóvenes, familia numerosa, discapacidad u otros) ni las bonificaciones: cada comunidad fija sus requisitos y puede cambiarlos. Confirma tu caso en la administración tributaria de tu comunidad." /></>;
+          filas={ids.map((c) => [CCAA[c].nombre, FISCALIDAD[c].itp, FISCALIDAD[c].ajd, pct(CCAA[c].ivaNueva), eur(impuestosCompra({ precio: 200000, ccaa: c, vivienda: "usada" }).impuesto)])}
+          nota="Incluye las tarifas generales por tramos y los cambios de tipo por valor. No concede beneficios personales ni incluye supuestos especiales o todos los redondeos oficiales. Confirma base, tarifa y requisitos en la administración competente." /></>;
     }
     case "que-es-el-euribor": {
       const tipos = [2, 2.5, 3, 3.5, 4, 5];

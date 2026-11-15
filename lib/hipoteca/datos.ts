@@ -42,7 +42,7 @@ export type Ccaa =
 
 interface DatosCcaa {
   nombre: string;
-  /** ITP general de vivienda usada (%). En varias comunidades sube por tramos en importes altos. */
+  /** ITP inicial (%). Para el importe real usar tributosVivienda: puede haber tramos o saltos. */
   itp: number;
   /** AJD de la escritura de compra en obra nueva (%). */
   ajd: number;
@@ -50,15 +50,15 @@ interface DatosCcaa {
   ivaNueva: number;
 }
 
-/** Referencias fiscales orientativas: verificar con cada administración antes de publicar actualizaciones. */
+/** Escenario estándar de vivienda, persona física y pleno dominio. Fuentes y alcance en fiscalidad.ts. */
 export const CCAA: Record<Ccaa, DatosCcaa> = {
   andalucia: { nombre: "Andalucía", itp: 7, ajd: 1.2, ivaNueva: 10 },
   aragon: { nombre: "Aragón", itp: 8, ajd: 1.5, ivaNueva: 10 },
   asturias: { nombre: "Asturias", itp: 8, ajd: 1.2, ivaNueva: 10 },
-  baleares: { nombre: "Illes Balears", itp: 8, ajd: 1.2, ivaNueva: 10 },
-  canarias: { nombre: "Canarias", itp: 6.5, ajd: 0.75, ivaNueva: 6.5 },
-  cantabria: { nombre: "Cantabria", itp: 7, ajd: 1.5, ivaNueva: 10 },
-  "castilla-la-mancha": { nombre: "Castilla-La Mancha", itp: 9, ajd: 1.25, ivaNueva: 10 },
+  baleares: { nombre: "Illes Balears", itp: 8, ajd: 1.5, ivaNueva: 10 },
+  canarias: { nombre: "Canarias", itp: 6.5, ajd: 1, ivaNueva: 7 },
+  cantabria: { nombre: "Cantabria", itp: 9, ajd: 1.5, ivaNueva: 10 },
+  "castilla-la-mancha": { nombre: "Castilla-La Mancha", itp: 9, ajd: 1.5, ivaNueva: 10 },
   "castilla-y-leon": { nombre: "Castilla y León", itp: 8, ajd: 1.5, ivaNueva: 10 },
   cataluna: { nombre: "Cataluña", itp: 10, ajd: 1.5, ivaNueva: 10 },
   valenciana: { nombre: "Comunitat Valenciana", itp: 9, ajd: 1.4, ivaNueva: 10 },
@@ -67,10 +67,10 @@ export const CCAA: Record<Ccaa, DatosCcaa> = {
   madrid: { nombre: "Comunidad de Madrid", itp: 6, ajd: 0.75, ivaNueva: 10 },
   murcia: { nombre: "Región de Murcia", itp: 7.75, ajd: 1.5, ivaNueva: 10 },
   navarra: { nombre: "Navarra", itp: 6, ajd: 0.5, ivaNueva: 10 },
-  "pais-vasco": { nombre: "País Vasco", itp: 4, ajd: 0.5, ivaNueva: 10 },
+  "pais-vasco": { nombre: "País Vasco", itp: 4, ajd: 0, ivaNueva: 10 },
   rioja: { nombre: "La Rioja", itp: 7, ajd: 1, ivaNueva: 10 },
-  ceuta: { nombre: "Ceuta", itp: 3, ajd: 0.5, ivaNueva: 4 },
-  melilla: { nombre: "Melilla", itp: 3, ajd: 0.5, ivaNueva: 4 },
+  ceuta: { nombre: "Ceuta", itp: 3, ajd: 0.25, ivaNueva: 4 },
+  melilla: { nombre: "Melilla", itp: 3, ajd: 0.25, ivaNueva: 4 },
 };
 
 export interface Provincia {
