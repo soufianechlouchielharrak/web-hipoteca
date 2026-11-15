@@ -17,13 +17,18 @@ export function Texto({ children }: { children: string }) {
   })}</>;
 }
 
+// Mantiene unidos los importes y porcentajes sin impedir que el texto explicativo se ajuste.
+const celdaTabla = (valor: ReactNode) => typeof valor === "string" && /^[−+\-]?\d[\d.,]*\s[€%]$/.test(valor)
+  ? <span className="guia-importe">{valor}</span>
+  : valor;
+
 const Tabla = ({ titulo, cabeceras, filas, nota }: { titulo: string; cabeceras: string[]; filas: ReactNode[][]; nota: string }) => (
   <div className="editorial-extra">
     <div className="tool-table-wrap" tabIndex={0} role="region" aria-label={titulo}>
       <table className={cabeceras.length <= 3 ? "tool-table tool-table-corta" : "tool-table"}>
         <caption>{titulo}</caption>
         <thead><tr>{cabeceras.map((c) => <th key={c} scope="col">{c}</th>)}</tr></thead>
-        <tbody>{filas.map((f, i) => <tr key={i}>{f.map((c, j) => j === 0 ? <th key={j} scope="row">{c}</th> : <td key={j}>{c}</td>)}</tr>)}</tbody>
+        <tbody>{filas.map((f, i) => <tr key={i}>{f.map((c, j) => j === 0 ? <th key={j} scope="row">{celdaTabla(c)}</th> : <td key={j}>{celdaTabla(c)}</td>)}</tr>)}</tbody>
       </table>
     </div>
     <p className="tool-note">{nota}</p>
