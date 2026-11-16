@@ -240,3 +240,9 @@
   .guia-docs-impresion li { margin: 9pt 0; break-inside: avoid; }
   .guia-docs-impresion p:last-child { font-size: 9pt; overflow-wrap: anywhere; }
 }
+.guias-categorias { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; margin: 28px 0 14px; }
+.guias-categorias a { display: flex; justify-content: space-between; gap: 12px; padding: 14px 16px; border: 1px solid #ded7c8; border-radius: 12px; background: #faf8f3; color: #102333; text-decoration: none; font-size: 14px; line-height: 1.5; }
+.guias-categorias a:hover, .guias-categorias a:focus-visible { border-color: #a67b3c; background: #f1eadc; }
+.guias-categorias span { color: #596570; font-variant-numeric: tabular-nums; }
+.guias-cat h2 { scroll-margin-top: 100px; }
+@media (max-width: 600px) { .guias-categorias { grid-template-columns: minmax(0,1fr); } }

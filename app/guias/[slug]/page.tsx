@@ -50,7 +50,7 @@ export default async function Page({ params }: Props) {
     <h2>Fuentes y límites</h2><ul>{g.sources.map(s=><li key={s.url}><a href={s.url} rel="noopener">{s.label}</a></li>)}</ul>
     <p>Los ejemplos son hipotéticos y la información es de carácter general: no sustituye el asesoramiento sobre tu caso. Consulta también nuestra <a href="/metodologia">metodología y criterios de actualización</a>.</p>
     <a className="editorial-cta" href="/#calculadora">Probar con mis datos</a>
-    <Revision fecha={g.actualizada} />
+    <Revision fecha={actualizado} />
     <BrokerAside />
     <h2>Sigue leyendo</h2>
     <ul className="guia-seguir">{seguir.map(o => <li key={o.slug}><a href={`/guias/${o.slug}`}>{o.short}</a></li>)}</ul>

@@ -52,7 +52,7 @@ export type Bloque =
 
 export type IconoId = "casa" | "documento" | "calculadora" | "escudo" | "calendario" | "personas" | "hoja" | "balanza" | "llave" | "lupa" | "grafico" | "cartera";
 
-export type CategoriaId = "empezar" | "cuenta" | "perfil" | "tramites" | "despues";
+export type CategoriaId = "empezar" | "cuenta" | "perfil" | "tramites" | "despues" | "ofertas" | "vivienda" | "impuestos";
 
 export interface Fuente { label: string; url: string }
 

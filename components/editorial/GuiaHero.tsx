@@ -36,7 +36,7 @@ function aleatorio(seed: number) {
  */
 export default function GuiaHero({ slug, icono }: { slug: string; icono: IconoId }) {
   const imagen = imagenDe(slug);
-  if (imagen) return <Portada src={imagen.src} alt={imagen.alt} />;
+  if (imagen) return <Portada src={imagen.src} alt={imagen.alt} pie={imagen.pie} />;
   const rnd = aleatorio(semilla(slug));
   const cols = 14, filas = 3, w = 64, h = 80, x0 = 320;
   const celdas: ReactNode[] = [];
@@ -60,12 +60,12 @@ export default function GuiaHero({ slug, icono }: { slug: string; icono: IconoId
 }
 
 /** Ilustración de cabecera con su pie: se indica que es una imagen generada con IA. */
-export function Portada({ src, alt }: { src: string; alt: string }) {
+export function Portada({ src, alt, pie = PIE_IMAGEN }: { src: string; alt: string; pie?: string }) {
   return (
     <figure className="guia-portada">
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img src={src} alt={alt} width={1200} height={750} fetchPriority="high" decoding="async" />
-      <figcaption>{PIE_IMAGEN}</figcaption>
+      <figcaption>{pie}</figcaption>
     </figure>
   );
 }

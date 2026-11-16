@@ -1,6 +1,8 @@
 // Ilustraciones de las guías, generadas con IA y guardadas en /public/guias (1200 × 750 y miniatura de 480 × 300).
 // Cada una lleva su texto alternativo, que describe lo que se ve. Las guías sin entrada usan el mosaico de la marca.
-export interface ImagenGuia { src: string; mini: string; alt: string }
+import { ARTICULOS } from "@/lib/articulos";
+export interface ImagenGuia { src: string; mini: string; alt: string; pie?: string }
+const esquemas = new Map(ARTICULOS.map(g => [g.slug, g]));
 
 const alt: Record<string, string> = {
   "como-se-reparte-la-cuota-hipoteca": "Ilustración de una casa junto a un gráfico de barras en el que, año tras año, crece la parte dorada del capital amortizado frente a la azul de los intereses.",
@@ -54,6 +56,8 @@ const alt: Record<string, string> = {
 };
 
 export function imagenDe(slug: string): ImagenGuia | null {
+  const articulo = esquemas.get(slug);
+  if (articulo) return { src: `/articulos/${slug}.webp`, mini: `/articulos/${slug}-mini.webp`, alt: `Esquema sobre ${articulo.short.toLowerCase()}: ${articulo.clavesVisuales.join(" → ")}.`, pie: "Esquema de los puntos que se desarrollan en esta guía." };
   const a = alt[slug];
   return a ? { src: `/guias/${slug}.webp`, mini: `/guias/${slug}-mini.webp`, alt: a } : null;
 }

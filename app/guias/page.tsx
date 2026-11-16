@@ -8,9 +8,9 @@ import { imagenDe } from "@/lib/guias-imagenes";
 import { CATEGORIAS, GUIAS_TODAS } from "@/lib/guias-todas";
 import { HERRAMIENTAS } from "@/lib/herramientas";
 import { pageMetadata } from "@/lib/site";
+import { PUBLICACION_ARTICULOS } from "@/lib/articulos";
 
 const TOTAL = GUIAS_TODAS.length;
-const COMPLETAS = GUIAS_TODAS.filter((g) => g.larga).length;
 
 export const metadata = pageMetadata("Guías de hipotecas y compra de vivienda", `${TOTAL} guías prácticas para comprar vivienda con hipoteca: presupuesto, gastos, documentación, ofertas, FEIN, TIN y TAE, amortización, ayuda familiar y más, con ejemplos calculados y fuentes oficiales.`, "/guias");
 
@@ -42,13 +42,15 @@ function construirIndice(): EntradaBusqueda[] {
 
 export default function Page() {
   const indice = construirIndice();
-  return <Article title="Guías para comprar vivienda con hipoteca" intro={`Tu compra, con las cuentas claras: ${TOTAL} guías para entender lo que estás calculando, preparar tu documentación y llegar al banco con las preguntas adecuadas. ${COMPLETAS} de ellas son guías completas, con figuras, tablas calculadas y preguntas frecuentes.`} path="/guias" crumb="Guías" ads>
+  return <Article title="Guías para comprar vivienda con hipoteca" intro={`Tu compra, con las cuentas claras: ${TOTAL} guías con ejemplos, tablas, listas prácticas y preguntas frecuentes para preparar la compra y entender tu hipoteca.`} path="/guias" crumb="Guías" ads>
     <BuscadorGuias indice={indice}>
+      <nav className="guias-categorias" aria-label="Categorías de guías">{CATEGORIAS.map(c => <a key={c.id} href={`#cat-${c.id}`}>{c.titulo}<span>{GUIAS_TODAS.filter(g => g.categoria === c.id).length}</span></a>)}</nav>
+      <p className="editorial-meta">80 artículos nuevos publicados el {new Date(`${PUBLICACION_ARTICULOS}T12:00:00Z`).toLocaleDateString("es-ES", {day:"numeric",month:"long",year:"numeric",timeZone:"UTC"})}.</p>
       <RecorridosCompra />
       <GuideLinks />
     </BuscadorGuias>
     <h2>Del cálculo a la conversación con tu banco</h2>
-    <p>Estas guías explican el funcionamiento y los límites de la herramienta. Contienen ejemplos educativos calculados con el mismo motor que la calculadora y enlaces a fuentes públicas como el BOE o el Banco de España. No son recomendaciones individuales ni ofertas de financiación.</p>
+    <p>Estas guías resuelven dudas de presupuesto, financiación y trámites. Los ejemplos de cuotas y amortización utilizan el mismo motor que las herramientas; los demás casos indican sus supuestos. Las fuentes oficiales y los límites se incluyen en cada artículo. No son recomendaciones individuales ni ofertas de financiación.</p>
     <p>Empieza por tu presupuesto, revisa la entrada y los gastos, y después compara escenarios con las mismas condiciones. Consulta la <a href="/metodologia">metodología</a> para saber qué incluye cada resultado y el <a href="/glosario">glosario hipotecario</a> si algún término te resulta nuevo.</p>
     <p>¿Prefieres calcular? Prueba las <a href="/herramientas">herramientas gratuitas</a>: impuestos de la compra, amortización anticipada, comparador de tipos, cuadro de amortización, TAE y cambio de hipoteca.</p>
   </Article>;
