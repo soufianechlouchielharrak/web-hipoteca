@@ -38,8 +38,8 @@ assert.ok(productos.tae > gratis.tae);
 const cambio = cambioHipoteca({ capitalPendiente: 150000, tinActual: 3.5, anosRestantes: 25, tinNuevo: 2.6, comision: 0, otrosCostes: 800 });
 assert.ok(cambio.ahorroMensual * cambio.mesesRecuperar >= 800);
 assert.ok(cambio.ahorroMensual * (cambio.mesesRecuperar - 1) < 800);
-assert.equal(GUIAS_TODAS.length, 127);
-assert.equal(new Set(GUIAS_TODAS.map(g => g.slug)).size, 127);
+assert.equal(GUIAS_TODAS.length, 147);
+assert.equal(new Set(GUIAS_TODAS.map(g => g.slug)).size, 147);
 const rutas = new Set(["/", ...GUIAS_TODAS.map(g => `/guias/${g.slug}`), ...HERRAMIENTAS.map(h => `/herramientas/${h.slug}`)]);
 for (const g of GUIAS_ARRAS_NOTARIA) {
   assert.equal(g.fecha, GUIAS.find(o => o.slug === g.slug).fecha);
@@ -50,4 +50,4 @@ for (const [guia, herramienta] of Object.entries(HERRAMIENTA_DE_GUIA)) {
   assert.ok(GUIAS_TODAS.some(g => g.slug === guia), guia);
   assert.ok(HERRAMIENTAS.some(h => h.slug === herramienta), herramienta);
 }
-console.log("OK: cuotas, saldos, escenarios de tipos, amortización, TAE, recuperación de costes y 127 URL de guías.");
+console.log("OK: cuotas, saldos, escenarios de tipos, amortización, TAE, recuperación de costes y 147 URL de guías.");

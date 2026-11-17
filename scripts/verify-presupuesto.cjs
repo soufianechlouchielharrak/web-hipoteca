@@ -40,7 +40,7 @@ for (const { datos, resultado: r } of EJ_CAPACIDAD) {
 cerca(EJ_CAPACIDAD[0].resultado.precio, EJ_CAPACIDAD[1].resultado.precio);
 assert.ok(EJ_CAPACIDAD[2].resultado.precio > EJ_CAPACIDAD[0].resultado.precio);
 assert.equal(new Set(GUIAS_TODAS.map((g) => g.slug)).size, GUIAS_TODAS.length);
-assert.equal(GUIAS_TODAS.length, 127, "Se conservan las 47 guías y se incorporan 80 artículos sin duplicados");
+assert.equal(GUIAS_TODAS.length, 147, "Se conservan las 47 guías y se incorporan 100 artículos sin duplicados");
 const rutas = new Set(["/", "/simulacion-gratuita", ...GUIAS_TODAS.map((g) => `/guias/${g.slug}`), ...HERRAMIENTAS.map((h) => `/herramientas/${h.slug}`)]);
 for (const g of [...GUIAS_PRESUPUESTO, ...GUIAS_COMPRA_DOCUMENTOS]) {
   assert.equal(g.fecha, GUIAS.find((o) => o.slug === g.slug).fecha, "Debe conservarse la fecha original");

@@ -6,16 +6,16 @@ const {imagenDe}=require("../lib/guias-imagenes.ts");
 const {HERRAMIENTAS,cuotaMensual,sumaIntereses,cuadro}=require("../lib/herramientas.ts");
 const sitemap=require("../app/sitemap.ts").default();
 const rutas=new Set(["/","/guias","/herramientas","/simulacion-gratuita","/metodologia",...GUIAS_TODAS.map(g=>`/guias/${g.slug}`),...HERRAMIENTAS.map(h=>`/herramientas/${h.slug}`)]);
-assert.equal(ARTICULOS.length,80);
-assert.deepEqual(ARTICULOS.map(g=>g.numero),Array.from({length:80},(_,i)=>i+1));
-assert.equal(new Set(ARTICULOS.map(g=>g.title)).size,80);
-assert.equal(new Set(ARTICULOS.map(g=>g.description)).size,80);
+assert.equal(ARTICULOS.length,100);
+assert.deepEqual(ARTICULOS.map(g=>g.numero),Array.from({length:100},(_,i)=>i+1));
+assert.equal(new Set(ARTICULOS.map(g=>g.title)).size,100);
+assert.equal(new Set(ARTICULOS.map(g=>g.description)).size,100);
 assert.equal(CATEGORIAS.length,8);
-assert.equal(sitemap.filter(g=>g.url.includes("/guias/")).length,127);
+assert.equal(sitemap.filter(g=>g.url.includes("/guias/")).length,147);
 const resultado=[];
 for(const g of ARTICULOS){
  assert.match(g.slug,/^[a-z0-9]+(?:-[a-z0-9]+)*$/);
- assert.equal(g.fecha,"2026-11-16");
+ assert.equal(g.fecha,g.numero<=80?"2026-11-16":"2026-11-17");
  assert.ok(g.secciones.length>=3&&g.faq.length>=2&&g.sources.length>0,g.slug);
  assert.ok(contarPalabras({...g,larga:true})>=200,`Contenido incompleto: ${g.slug}`);
  assert.ok(g.description.length>=80&&g.description.length<=200,g.slug);
@@ -28,14 +28,16 @@ for(const g of ARTICULOS){
  assert.ok(img&&img.alt&&img.pie,g.slug);
  for(const ruta of [img.src,img.mini])assert.ok(fs.statSync(path.join(__dirname,"../public",ruta)).size>1000,ruta);
  for(const f of g.sources)assert.match(f.url,/^https:\/\//);
- assert.ok(sitemap.some(x=>x.url.endsWith(`/guias/${g.slug}`)&&x.lastModified==="2026-11-16"),g.slug);
- resultado.push({numero:g.numero,categoria:g.categoria,intencion:g.intencion,titulo:g.title,url:`/guias/${g.slug}`,palabras:contarPalabras({...g,larga:true})});
+ assert.ok(sitemap.some(x=>x.url.endsWith(`/guias/${g.slug}`)&&x.lastModified===g.fecha),g.slug);
+ resultado.push({numero:g.numero,categoria:g.categoria,intencion:g.intencion,titulo:g.title,url:`/guias/${g.slug}`,fecha:g.fecha,palabras:contarPalabras({...g,larga:true})});
 }
 // Referencias independientes para las comparaciones numéricas publicadas.
 assert.ok(Math.abs(cuotaMensual(180000,3,240)-998.28)<.01);
 assert.ok(Math.abs(cuotaMensual(180000,3,360)-758.89)<.01);
 assert.ok(sumaIntereses(cuadro(180000,3,360))>sumaIntereses(cuadro(180000,3,240)));
-const dir=path.join(os.tmpdir(),"thf-articulos-20261116");fs.mkdirSync(dir,{recursive:true});
+const dir=path.join(os.tmpdir(),"thf-articulos-20261117");fs.mkdirSync(dir,{recursive:true});
 fs.writeFileSync(path.join(dir,"catalogo.json"),JSON.stringify(resultado,null,2));
+fs.writeFileSync(path.join(dir,"catalogo-nuevos.json"),JSON.stringify(resultado.filter(g=>g.numero>80),null,2));
 fs.writeFileSync(path.join(dir,"fuentes.json"),JSON.stringify([...new Map(ARTICULOS.flatMap(g=>g.sources).map(f=>[f.url,f])).values()],null,2));
-console.log(JSON.stringify({ok:true,nuevos:80,total:127,palabras:resultado.reduce((n,g)=>n+g.palabras,0),minimo:Math.min(...resultado.map(g=>g.palabras)),categorias:CATEGORIAS.map(c=>({id:c.id,nuevos:ARTICULOS.filter(g=>g.categoria===c.id).length}))},null,2));
+fs.writeFileSync(path.join(dir,"fuentes-nuevas.json"),JSON.stringify([...new Map(ARTICULOS.filter(g=>g.numero>80).flatMap(g=>g.sources).map(f=>[f.url,f])).values()],null,2));
+console.log(JSON.stringify({ok:true,articulos:100,lote:20,total:147,palabras:resultado.reduce((n,g)=>n+g.palabras,0),minimo:Math.min(...resultado.map(g=>g.palabras)),categorias:CATEGORIAS.map(c=>({id:c.id,articulos:ARTICULOS.filter(g=>g.categoria===c.id).length}))},null,2));

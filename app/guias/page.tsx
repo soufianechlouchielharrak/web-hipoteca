@@ -8,7 +8,7 @@ import { imagenDe } from "@/lib/guias-imagenes";
 import { CATEGORIAS, GUIAS_TODAS } from "@/lib/guias-todas";
 import { HERRAMIENTAS } from "@/lib/herramientas";
 import { pageMetadata } from "@/lib/site";
-import { PUBLICACION_ARTICULOS } from "@/lib/articulos";
+import { PUBLICACION_ARTICULOS, ARTICULOS_RECIENTES } from "@/lib/articulos";
 
 const TOTAL = GUIAS_TODAS.length;
 
@@ -45,7 +45,7 @@ export default function Page() {
   return <Article title="Guías para comprar vivienda con hipoteca" intro={`Tu compra, con las cuentas claras: ${TOTAL} guías con ejemplos, tablas, listas prácticas y preguntas frecuentes para preparar la compra y entender tu hipoteca.`} path="/guias" crumb="Guías" ads>
     <BuscadorGuias indice={indice}>
       <nav className="guias-categorias" aria-label="Categorías de guías">{CATEGORIAS.map(c => <a key={c.id} href={`#cat-${c.id}`}>{c.titulo}<span>{GUIAS_TODAS.filter(g => g.categoria === c.id).length}</span></a>)}</nav>
-      <p className="editorial-meta">80 artículos nuevos publicados el {new Date(`${PUBLICACION_ARTICULOS}T12:00:00Z`).toLocaleDateString("es-ES", {day:"numeric",month:"long",year:"numeric",timeZone:"UTC"})}.</p>
+      <p className="editorial-meta">{ARTICULOS_RECIENTES.length} artículos nuevos publicados el {new Date(`${PUBLICACION_ARTICULOS}T12:00:00Z`).toLocaleDateString("es-ES", {day:"numeric",month:"long",year:"numeric",timeZone:"UTC"})}.</p>
       <RecorridosCompra />
       <GuideLinks />
     </BuscadorGuias>
