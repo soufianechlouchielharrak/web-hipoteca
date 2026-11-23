@@ -2,7 +2,7 @@
 // Cada campo vacío se oculta en la web.
 export const CONTACTO = {
   nombre: "Maribel Molero", // Nombre del broker
-  titulo: "Broker hipotecaria licenciada", // Cargo tal y como se muestra en la web
+  titulo: "Broker hipotecaria", // Cargo tal y como se muestra en la web. «Licenciada» se retiró el 23-nov-2026: no hay registro ni licencia verificados. Restituir solo con el número de inscripción.
   // Poner a true SOLO si Maribel revisa de verdad las guías antes de publicarlas: añade «revisado por» a cada una.
   revisaContenidos: false,
   registro: "", // Número de inscripción como intermediaria, si aplica. PENDIENTE: pedírselo a Maribel

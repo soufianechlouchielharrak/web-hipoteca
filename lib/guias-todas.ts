@@ -50,6 +50,8 @@ export interface GuiaVista {
   /** Guía larga (con resumen, figuras y preguntas frecuentes) frente a las originales, más breves. */
   larga: boolean;
   relacionadas?: string[];
+  /** false = la página existe pero lleva noindex y no entra en el sitemap (contenido pendiente de ampliar). */
+  indexable?: boolean;
 }
 
 const nuevas = new Set(GUIAS_LARGAS.map((g) => g.slug));
@@ -66,7 +68,7 @@ const originales: GuiaVista[] = GUIAS.filter((g) => !nuevas.has(g.slug)).map((g)
 const largas: GuiaVista[] = GUIAS_LARGAS.map((g) => ({ ...g, larga: true }));
 
 /** Guías largas primero dentro de cada categoría: son las más completas. */
-export const GUIAS_TODAS: GuiaVista[] = [...largas, ...originales, ...ARTICULOS.map(g => ({ ...g, larga: true }))];
+export const GUIAS_TODAS: GuiaVista[] = [...largas, ...originales, ...ARTICULOS.map(g => ({ ...g, larga: true, indexable: g.profundo }))];
 
 export function guiasDe(categoria: CategoriaId) {
   return GUIAS_TODAS.filter((g) => g.categoria === categoria);

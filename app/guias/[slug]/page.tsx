@@ -16,7 +16,8 @@ export async function generateMetadata({ params }: Props) {
   const { slug } = await params;
   const g = GUIAS_TODAS.find(g => g.slug === slug);
   if (!g) notFound();
-  const meta = pageMetadata(g.title, g.description, `/guias/${g.slug}`, "article");
+  const base = pageMetadata(g.title, g.description, `/guias/${g.slug}`, "article");
+  const meta = g.indexable === false ? { ...base, robots: { index: false, follow: true } } : base;
   const img = imagenDe(g.slug);
   if (!img) return meta;
   const imagen = { url: img.src, width: 1200, height: 750, alt: img.alt };

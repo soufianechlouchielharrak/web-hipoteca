@@ -50,6 +50,8 @@ function SobreNosotros() {
     <h2>Qué hacemos y qué no hacemos</h2>
     <p>La calculadora estima tu presupuesto con un motor de cálculo determinista y unas hipótesis que puedes consultar y modificar. El asistente con inteligencia artificial ayuda a interpretar los resultados, pero no hace las cuentas ni decide nada.</p>
     <p>{SITE_NAME} no es una entidad financiera, no concede préstamos y no garantiza aprobaciones. Si quieres un estudio de tu caso real, puedes pedir una <a href="/simulacion-gratuita">simulación gratuita</a>: tu solicitud la atiende un broker hipotecario colaborador, que revisa tu situación con tu documentación y te dice si la operación es viable. La decisión final siempre corresponde a la entidad financiera.</p>
+    <h2>Quién edita las guías</h2>
+    <p>Las guías y las herramientas las edita {RESPONSABLE.nombre}, titular del sitio y profesional autónomo del sector inmobiliario; sus datos identificativos figuran en el <a href="/aviso-legal">aviso legal</a>. Las solicitudes de simulación las atiende {CONTACTO.nombre}, {CONTACTO.titulo.toLowerCase()}. Los textos no están firmados por expertos externos ni revisados por un profesional colegiado: son contenido informativo, no asesoramiento.</p>
     <h2>Cómo elaboramos el contenido</h2>
     <p>Las <a href="/guias">guías</a> explican conceptos y procesos con ejemplos calculados y enlazan a fuentes públicas, como el Banco de España o el BOE, para que puedas contrastarlos. No atribuimos los textos a expertos que no hayan participado ni publicamos testimonios ficticios. Los supuestos de la calculadora figuran en la <a href="/metodologia">metodología</a>.</p>
     <p>El proceso es el mismo para cada contenido: partimos de una fuente oficial, calculamos los ejemplos con el motor de la web (el mismo que usan las <a href="/herramientas">herramientas</a>), indicamos la fecha de la última revisión y señalamos los límites de cada dato. Los tipos fiscales y de interés son valores de referencia: los revisamos periódicamente y siempre recomendamos contrastarlos con la administración o la entidad correspondiente.</p>
@@ -68,6 +70,15 @@ function Contacto() {
     <p>La forma más rápida es rellenar la <a href="/simulacion-gratuita">solicitud de simulación gratuita</a>: así el broker hipotecario recibe los datos que necesita para llamarte preparada.</p>
     <BrokerPerfil id="broker-contacto" compacta />
 
+    <h2>Qué puedes escribirnos</h2>
+    <ul>
+      <li><strong>Correcciones de contenido:</strong> indica la dirección de la guía, la frase o cifra que consideras incorrecta y una fuente oficial (BOE, Banco de España, Agencia Tributaria o la administración autonómica) donde podamos comprobarla.</li>
+      <li><strong>Errores de la calculadora o de las herramientas:</strong> cuéntanos qué datos introdujiste, qué resultado esperabas y cuál obtuviste.</li>
+      <li><strong>Datos personales y cookies:</strong> para ejercer tus derechos, retirar un consentimiento o preguntar por el tratamiento de tus datos.</li>
+      <li><strong>Publicidad:</strong> si un anuncio te parece engañoso o aparece en un lugar inadecuado, indícanos la página y una captura si puedes.</li>
+    </ul>
+    <h2>Qué hacemos con una corrección</h2>
+    <p>Comprobamos lo que nos indicas con la fuente oficial. Si el error es real, corregimos el texto o el cálculo y actualizamos la fecha de revisión de la página; si no lo es, te explicamos en qué se basa la cifra. No podemos darte asesoramiento personalizado por correo: para estudiar tu caso concreto, utiliza la <a href="/simulacion-gratuita">simulación gratuita</a>.</p>
     <h2>Para comunicar un error</h2>
     <p>Indica la página, el dato que consideras incorrecto y una fuente que permita comprobarlo. Para un fallo técnico, añade el navegador y los pasos que lo reproducen. No envíes documentación bancaria, contraseñas ni datos identificativos innecesarios por correo.</p>
     <h2>Para ejercer tus derechos sobre tus datos</h2>

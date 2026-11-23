@@ -18,7 +18,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ["/herramientas", REVISION_HERRAMIENTAS, 0.8],
     ["/glosario", "2026-11-14", 0.7],
     ...HERRAMIENTAS.map((h): [string, string, number] => [`/herramientas/${h.slug}`, h.slug === "impuestos-compra-vivienda" ? REVISION_FISCAL : REVISION_HERRAMIENTAS, 0.8]),
-    ...GUIAS_TODAS.map((g): [string, string, number] => [`/guias/${g.slug}`, g.actualizada ?? (g.fecha > ACTUALIZADO ? g.fecha : ACTUALIZADO), g.larga ? 0.9 : 0.8]),
+    ...GUIAS_TODAS.filter(g => g.indexable !== false).map((g): [string, string, number] => [`/guias/${g.slug}`, g.actualizada ?? (g.fecha > ACTUALIZADO ? g.fecha : ACTUALIZADO), g.larga ? 0.9 : 0.8]),
     ["/como-funciona", ACTUALIZADO, 0.6],
     ["/metodologia", REVISION_EXPERIENCIA, 0.5],
     ["/sobre-nosotros", ACTUALIZADO, 0.4],

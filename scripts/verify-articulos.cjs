@@ -11,7 +11,9 @@ assert.deepEqual(ARTICULOS.map(g=>g.numero),Array.from({length:100},(_,i)=>i+1))
 assert.equal(new Set(ARTICULOS.map(g=>g.title)).size,100);
 assert.equal(new Set(ARTICULOS.map(g=>g.description)).size,100);
 assert.equal(CATEGORIAS.length,8);
-assert.equal(sitemap.filter(g=>g.url.includes("/guias/")).length,147);
+const profundos=ARTICULOS.filter(g=>g.profundo);
+assert.equal(sitemap.filter(g=>g.url.includes("/guias/")).length,47+profundos.length);
+assert.ok(profundos.length>=30,"Debe haber al menos 30 artículos ampliados e indexables");
 const resultado=[];
 for(const g of ARTICULOS){
  assert.match(g.slug,/^[a-z0-9]+(?:-[a-z0-9]+)*$/);
@@ -28,7 +30,7 @@ for(const g of ARTICULOS){
  assert.ok(img&&img.alt&&img.pie,g.slug);
  for(const ruta of [img.src,img.mini])assert.ok(fs.statSync(path.join(__dirname,"../public",ruta)).size>1000,ruta);
  for(const f of g.sources)assert.match(f.url,/^https:\/\//);
- assert.ok(sitemap.some(x=>x.url.endsWith(`/guias/${g.slug}`)&&x.lastModified===g.fecha),g.slug);
+ if(g.profundo){assert.ok(sitemap.some(x=>x.url.endsWith(`/guias/${g.slug}`)),g.slug);assert.ok(contarPalabras({...g,larga:true})>=600,`Ampliación insuficiente: ${g.slug} (${contarPalabras({...g,larga:true})})`);}else assert.ok(!sitemap.some(x=>x.url.endsWith(`/guias/${g.slug}`)),`noindex fuera del sitemap: ${g.slug}`);
  resultado.push({numero:g.numero,categoria:g.categoria,intencion:g.intencion,titulo:g.title,url:`/guias/${g.slug}`,fecha:g.fecha,palabras:contarPalabras({...g,larga:true})});
 }
 // Referencias independientes para las comparaciones numéricas publicadas.
