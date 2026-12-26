@@ -1,7 +1,8 @@
 ﻿"use client";
 import { useEffect, useRef, useState } from "react";
+import { INMOBI_ACTIVO } from "@/lib/consent";
 
-type DatosConsentimiento = { gdprApplies?: boolean; eventStatus?: string; listenerId?: number };
+type DatosConsentimiento = { gdprApplies?: boolean; eventStatus?: string; listenerId?: number; cmpLoaded?: boolean };
 type TcfApi = (accion: string, version: number, callback: (datos: DatosConsentimiento, correcto: boolean) => void, id?: number) => void;
 type GoogleFC = { callbackQueue?: { push: (callback: { CONSENT_API_READY: () => void }) => unknown }; showRevocationMessage?: () => void };
 
@@ -15,6 +16,25 @@ export default function CookieSettings() {
   return <>
     <a href="/cookies" aria-disabled={abriendo || undefined} onClick={(e) => {
       const w = window as unknown as { googlefc?: GoogleFC; __tcfapi?: TcfApi };
+      if (INMOBI_ACTIVO) {
+        e.preventDefault();
+        const api = w.__tcfapi;
+        if (!api) {
+          setEstado("El panel de cookies no está disponible. Comprueba tu conexión y vuelve a intentarlo.");
+          return;
+        }
+        api("ping", 2, (datos) => {
+          if (!datos?.cmpLoaded) {
+            setEstado("El panel de cookies sigue cargando. Vuelve a intentarlo en unos segundos.");
+            return;
+          }
+          setEstado("");
+          api("displayConsentUi", 2, (_datos, correcto) => {
+            if (correcto === false) setEstado("No se pudo abrir el panel de cookies. Vuelve a intentarlo.");
+          });
+        });
+        return;
+      }
       if (!w.googlefc && window.location.pathname !== "/cookies") return;
       e.preventDefault();
       if (abriendo) return;

@@ -1,4 +1,6 @@
 import type { Metadata, Viewport } from "next";
+import Script from "next/script";
+import { INMOBI_ACTIVO, INMOBI_PCODE } from "@/lib/consent";
 import { OG_IMAGE, SITE_NAME, SITE_URL } from "@/lib/site";
 import { ADSENSE_ACTIVO, ADSENSE_CLIENT } from "@/lib/adsense";
 import "./globals.css";
@@ -33,7 +35,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     // `w-mod-js` lo pone Webflow con un script en el <head>; `w-mod-ix` lo añade Interactions al arrancar.
     <html lang="es" className="w-mod-js" suppressHydrationWarning>
-      <body className="body-2">{children}<RegistroOrigen /><ContactoMovil /></body>
+      <body className="body-2">
+        {INMOBI_ACTIVO && <Script id="inmobi-choice" src="/consent/inmobi.js" data-pcode={INMOBI_PCODE} strategy="beforeInteractive" />}
+        {children}<RegistroOrigen /><ContactoMovil />
+      </body>
     </html>
   );
 }

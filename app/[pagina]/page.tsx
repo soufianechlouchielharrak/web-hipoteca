@@ -1,3 +1,4 @@
+import { INMOBI_ACTIVO } from "@/lib/consent";
 import { notFound } from "next/navigation";
 import Article from "@/components/editorial/Article";
 import CookieSettings from "@/components/CookieSettings";
@@ -10,7 +11,7 @@ const PAGES = {
   contacto: ["Contacto", "Cómo contactar con TuHipotecaFácil.es para dudas, correcciones de contenido o el ejercicio de tus derechos sobre tus datos personales."],
   "aviso-legal": ["Aviso legal", "Datos identificativos del titular de TuHipotecaFácil.es y condiciones de uso del sitio web y de la calculadora hipotecaria."],
   privacidad: ["Política de privacidad", "Qué datos personales tratamos en TuHipotecaFácil.es, con qué finalidad, durante cuánto tiempo y cómo puedes ejercer tus derechos."],
-  cookies: ["Política de cookies", "Qué cookies y tecnologías similares se utilizan en TuHipotecaFácil.es, incluida la publicidad de Google, y cómo gestionar tu consentimiento."],
+  cookies: ["Política de cookies", "Qué cookies y tecnologías similares se utilizan en TuHipotecaFácil.es y cómo gestionar tu consentimiento."],
 } as const;
 const ACTUALIZADO = "14 de noviembre de 2026";
 type Props = { params: Promise<{ pagina: string }> };
@@ -108,7 +109,7 @@ function AvisoLegal() {
 }
 
 function Privacidad() {
-  const ACTUALIZADO = "15 de noviembre de 2026";
+  const ACTUALIZADO = INMOBI_ACTIVO ? "9 de diciembre de 2026" : "15 de noviembre de 2026";
   return <>
     <h2>Responsable del tratamiento</h2>
     <p>El responsable del tratamiento de tus datos es el titular de {SITE_NAME}. Puedes contactar con él en:</p>
@@ -128,8 +129,8 @@ function Privacidad() {
     <p>Si nos escribes por WhatsApp o nos llamas al número publicado, trataremos tu número de teléfono y el contenido de la conversación para atender tu consulta. WhatsApp es un servicio de Meta, que trata los datos según sus propias condiciones. La base legal es tu consentimiento, que das al iniciar la conversación.</p>
     <h3>Correo electrónico</h3>
     <p>Si nos escribes, usaremos tu dirección y el contenido del mensaje para responderte. La base legal es tu consentimiento y nuestro interés legítimo en atender las consultas que recibimos.</p>
-    <h3>Publicidad</h3>
-    <p>En las páginas de contenido pueden mostrarse anuncios de Google AdSense. Google y sus socios pueden usar cookies e identificadores para mostrar anuncios y medir su rendimiento. Cuando la ley lo exige, solo lo hacen si das tu consentimiento en el banner de cookies. Más información en la <a href="/cookies">política de cookies</a>.</p>
+    <h3>Consentimiento y publicidad</h3>
+    {INMOBI_ACTIVO ? <p>InMobi Choice muestra el aviso de cookies y registra tus preferencias. Al cargar el aviso, InMobi recibe datos de conexión como la dirección IP, información del navegador y la dirección de la página. La publicidad está desactivada. Consulta la <a href="/cookies">política de cookies</a> y la <a href="https://www.inmobi.com/privacy-policy/">política de privacidad de InMobi</a>.</p> : <p>En las páginas de contenido pueden mostrarse anuncios de Google AdSense. Google y sus socios pueden usar cookies e identificadores para mostrar anuncios y medir su rendimiento. Cuando la ley lo exige, solo lo hacen si das tu consentimiento en el banner de cookies. Más información en la <a href="/cookies">política de cookies</a>.</p>}
     <h2>Destinatarios y proveedores</h2>
     <p>Las solicitudes de simulación las recibe el titular y se comunican al broker hipotecario colaborador que estudia tu caso. No vendemos tus datos ni los cedemos a terceros para fines distintos de los descritos.</p>
     <p>Para prestar el servicio utilizamos proveedores que tratan datos por cuenta nuestra: Vercel (alojamiento de la web), servicios de envío de correo para hacernos llegar los formularios (FormSubmit o Resend), Google (correo electrónico y, en su caso, publicidad) y Anthropic (asistente de IA, cuando está activo). Algunos están situados fuera del Espacio Económico Europeo. En esos casos, las transferencias se amparan en las garantías previstas en el Reglamento General de Protección de Datos, como decisiones de adecuación o cláusulas contractuales tipo de la Comisión Europea.</p>
@@ -144,13 +145,19 @@ function Privacidad() {
 }
 
 function Cookies() {
-  const ACTUALIZADO = "15 de noviembre de 2026";
+  const ACTUALIZADO = INMOBI_ACTIVO ? "9 de diciembre de 2026" : "15 de noviembre de 2026";
   return <>
     <h2>Qué son las cookies</h2>
     <p>Las cookies son pequeños archivos que un sitio web guarda en tu navegador para recordar información sobre tu visita. Tecnologías similares, como el almacenamiento local o los identificadores de dispositivo, cumplen funciones parecidas. En esta política, «cookies» incluye todas ellas.</p>
     <h2>Cookies propias</h2>
     <p>{SITE_NAME} no utiliza cookies propias de análisis ni de publicidad. La calculadora permite comparar escenarios en la memoria de la página. Si solicitas «Guardar en este dispositivo», utiliza el almacenamiento local del navegador para conservar la simulación actual y hasta tres comparaciones, sin datos de contacto. Es una función opcional que se activa al pulsar ese botón; puedes recuperar o borrar el guardado desde la calculadora. Permanece hasta que lo eliminas o borras los datos del sitio y no se transmite al guardar. No se usa para publicidad ni para seguirte entre webs.</p>
     <p>Por separado, se guarda temporalmente en la sesión del navegador la última guía o herramienta leída y la web de procedencia. Se borra al cerrar la pestaña y solo acompaña al formulario o al mensaje de WhatsApp si utilizas esos canales. Consulta el detalle en <a href="/privacidad">Privacidad</a>.</p>
+    {INMOBI_ACTIVO ? <>
+      <h2>Gestor de consentimiento: InMobi Choice</h2>
+      <p>InMobi recuerda y comunica tus preferencias. Según la región, puede guardar registros como euconsent-v2, addtl_consent, usprivacy o IABGPP_HDR_GppString. El panel muestra los fines, proveedores y duraciones aplicables. Estos registros también pueden guardar un rechazo. Actualmente la web no carga etiquetas de anuncios ni de analítica.</p>
+      <h2>Cómo gestionar tu consentimiento</h2>
+      <p>En el aviso puedes aceptar, rechazar o elegir fines concretos. Abre <CookieSettings /> para revisar tus preferencias o retirar el consentimiento con Rechazar todo. También puedes borrar los datos del sitio desde tu navegador.</p>
+    </> : <>
     <h2>Cookies de terceros: Google</h2>
     <p>En las páginas de contenido (guías, cómo funciona y metodología) se pueden mostrar anuncios de Google AdSense. Para ello, Google y sus socios pueden instalar cookies con estas finalidades:</p>
     <ul>
@@ -161,6 +168,7 @@ function Cookies() {
     <p>Las cookies de publicidad solo se instalan si das tu consentimiento en el banner. Si no lo das, Google puede mostrar anuncios limitados que no usan cookies con esa finalidad. La calculadora, el formulario de simulación y las páginas legales no cargan publicidad. Puedes consultar cómo usa Google la información en su página sobre <a href="https://policies.google.com/technologies/ads?hl=es">cómo utiliza Google las cookies en publicidad</a>.</p>
     <h2>Cómo gestionar tu consentimiento</h2>
     <p>Puedes aceptar, rechazar o configurar las cookies en el banner que aparece en tu primera visita a una página con publicidad, y cambiar tu decisión cuando quieras desde aquí: <CookieSettings />. También puedes bloquear o borrar las cookies desde la configuración de tu navegador; si lo haces, es posible que vuelva a aparecer el banner.</p>
+    </>}
     <p>Para cualquier duda sobre esta política, escribe a {mail}.</p>
     <p className="editorial-meta">Última actualización: {ACTUALIZADO}.</p>
   </>;
